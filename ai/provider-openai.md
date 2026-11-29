@@ -21,7 +21,7 @@ The **OpenAI** provider sends ALive AI's requests to OpenAI's models through the
    |---|---|
    | **Endpoint** | `https://api.openai.com/v1` (the default). |
    | **Model** | The name of an OpenAI model that supports tool calling. There's no default: OpenAI offers many models, so you choose one. |
-   | **Max Output Tokens** | 0 leaves the limit to OpenAI. Enter a number to cap the length of each answer. |
+   | **Max Output Tokens** | 0 leaves the limit to OpenAI. Enter a number to cap the length of each answer. Keep 0 for a reasoning model (GPT-5, the o series): those refuse this limit. |
 
 3. Choose **Set Key** and enter your OpenAI API key.
 4. In the **Provider** field, choose **OpenAI**.

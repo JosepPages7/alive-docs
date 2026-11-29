@@ -21,9 +21,10 @@ Set the caps on the **ALive AI Setup** page. Before each request, ALive AI check
 
 Things to know:
 
-- The caps count the entries of the request log in the current calendar month. If **Log Retention (Days)** is shorter than a month, older entries of the month are deleted and the caps count fewer requests.
+- The caps count the entries of the request log in the current calendar month. If **Log Retention (Days)** is shorter than 30 days, older entries of the month are deleted and the caps count fewer requests. While a cap is set with such a retention, the **ALive AI Setup** page shows: "The monthly caps count the requests in the request log, and the log keeps them for `<n>` days only." Keep the log for at least 30 days, or set 0.
 - A conversation with the assistant can take several requests: up to 20 to describe or improve a workspace or to write, fix or explain a script, and up to 10 to suggest views. **Test Connection** takes two.
 - A request that a cap or any other check stops is not logged, and the provider isn't called.
+- When the provider answers that it's busy (HTTP 429, 503 or 529), ALive AI sends the request once more after two seconds. That retry is a request of its own: it's logged and counts toward the caps.
 
 ## The request log
 

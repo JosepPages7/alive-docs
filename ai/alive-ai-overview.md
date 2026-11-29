@@ -40,7 +40,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 - It doesn't answer questions about your figures. It never sees them, so it can't tell you a total or a trend, or notice that a result looks wrong.
 - It doesn't post documents or change data, and users who only run workspaces never see it.
 - A proposal can be wrong: a table that doesn't answer your question, a filter that is too broad, a period you didn't mean. Review the datasets and run the workspace before you save and share it.
-- It works within 27 standard tables, plus the tables a workspace already uses when you ask to improve it.
+- It designs with the tables an administrator lists (27 standard tables by default), plus the tables a workspace or script already uses when you ask to improve, explain or fix it.
 - Results, speed and cost depend on the provider and model your administrator chose.
 
 ## Related information

@@ -50,7 +50,7 @@ To fix or explain a script, the **Values** option decides how the script is sent
 ## Things to know
 
 - The assistant compiles scripts but never runs them. Workspace scripts run in a sandbox that can't change data, so a script that writes data doesn't compile.
-- A script may read the database tables the assistant can use (see [Describe a workspace](describe-a-workspace.md)). It may use temporary records of other standard tables.
+- A new script may read the tables for new designs (see [Set up ALive AI](set-up-alive-ai.md#tables-for-new-designs)). To fix or explain a script, the tables it already reads can be used too. A script may use temporary records of any table.
 - Up to 20 requests per **Generate**. If the model can't make the script compile after three attempts, it stops and shows what the last compile said.
 - Never type business data in the dialog. Your text is sent to the AI provider.
 
