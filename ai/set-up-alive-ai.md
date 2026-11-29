@@ -59,7 +59,7 @@ The **Tables for New Designs** page lists the tables the assistant finds when yo
 - To keep the assistant from finding a table, delete its row.
 - **Restore Defaults** replaces the list with the 27 standard tables. The tables you added are removed from it.
 
-The list doesn't limit what is sent about a workspace or script that already exists. When you ask the assistant to improve, explain or fix one, it's sent with the tables it already reads, in the list or not. Reports aren't in the list: the assistant can use any report that returns data. Only ALive AI administrators can change the list.
+The list doesn't limit what is sent about a workspace or script that already exists. When you ask the assistant to improve, explain or fix one, it's sent with the tables it already reads, in the list or not. Reports aren't in the list: the assistant can use any report that returns data. Only ALive AI administrators can change the list, and to add a table they also need the **ALV Workspace Admin** permission set of ALive Analysis. Without it, adding a table shows: "To add a table, you also need the ALV Workspace Admin permission set of ALive Analysis: the tables a workspace can use are offered to workspace administrators only."
 
 ## Sandbox environments
 
