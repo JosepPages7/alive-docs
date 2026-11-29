@@ -39,9 +39,14 @@ For a script, you can choose **Send as written** in the **Values** option of the
 
 When the last run of a script failed, its error message can quote a value. When you ask the assistant to fix that script, ALive AI shows the error and asks whether to send it. The default answer is no.
 
-## Names of custom objects
+## Names of tables, fields and reports
 
-The names of custom tables, fields and reports (IDs 50000 to 99999 and from 1,000,000) are sent by default. An administrator can turn on **Standard Objects Only** on the **ALive AI Setup** page. The assistant then leaves custom tables, fields and reports out. When you improve or explain a workspace, a dataset that uses a custom object is sent as its name only, and the assistant doesn't change it.
+The names and definitions of tables, fields and reports are sent, custom ones included:
+
+- For a new design, those of the tables on the **Tables for New Designs** list. To learn more, see [Set up ALive AI](set-up-alive-ai.md#tables-for-new-designs).
+- For a workspace or script you ask the assistant to improve, explain or fix, those it already uses, in the list or not.
+
+Never a record value.
 
 ## Where data goes and is stored
 

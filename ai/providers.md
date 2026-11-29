@@ -33,7 +33,7 @@ The **Providers** list on the **ALive AI Setup** page has one row per provider.
 | **Provider** | The AI provider. |
 | **Endpoint** | The https:// base address of the provider, for example `https://api.anthropic.com` or `https://api.openai.com/v1`. Only https:// addresses are accepted. A trailing slash is removed. |
 | **Model** | The model or deployment name the requests ask for. The model must support tool calling. |
-| **Max Output Tokens** | The longest answer the provider may return, in tokens. 0 leaves it to the provider (for Anthropic, 0 means 16000). |
+| **Max Output Tokens** | The longest answer the provider may return, in tokens. 0 leaves it to the provider (for Anthropic, 0 means 16000). Keep 0 for an OpenAI reasoning model (GPT-5, the o series): those refuse this limit. |
 | **Key** | Shows **Set** or **Not set**. The key is kept in isolated storage and never shown again. |
 | **Notice** | Shows **Agreed** or **Not agreed**: whether an administrator agreed to the provider's notice for its endpoint. Choose the value to open the notice. |
 

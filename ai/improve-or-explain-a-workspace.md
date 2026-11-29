@@ -33,7 +33,7 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 - An added dataset runs once a view of the viewer shows it.
 - The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Review the views before you save: a view the assistant leaves out is removed.
 - The assistant doesn't remove datasets.
-- Besides its 27 standard tables, the assistant can use the tables the workspace already reads. With **Standard Objects Only** turned on, a dataset that uses a custom table, field or report is sent as its name only and stays as it is.
+- Besides the tables for new designs, the assistant can use the tables the workspace already reads, custom ones included. The workspace is sent with all its datasets.
 
 ## Explain a workspace
 

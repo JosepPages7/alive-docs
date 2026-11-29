@@ -14,7 +14,7 @@ The notice opens on the **Before ALive AI Sends Anything** page. It has three se
 | Section | What it says |
 |---|---|
 | **Where the requests go** | The provider and the host of its endpoint, outside Business Central, with your organization's key and under your organization's agreement with the provider. A note about the provider when one matters, and a link to the provider's terms on the data it receives. |
-| **What a request holds** | What a request can contain and what it never contains, whether the names of custom tables, fields and reports are sent (as **Standard Objects Only** decides), and a link to learn more about ALive AI. |
+| **What a request holds** | What a request can contain and what it never contains, which table, field and report names are sent, and a link to learn more about ALive AI. |
 | **Your agreement** | That you agree on behalf of your organization and can withdraw at any time, and whether, by whom and when the notice was agreed. |
 
 The provider notes:

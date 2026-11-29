@@ -21,7 +21,7 @@ An ALive AI administrator sets up ALive AI once per environment on the **ALive A
 4. On the same row, choose **Set Key**, enter the key in the **Provider Key** dialog, and then choose **OK**. The **Key** column changes to **Set**.
 5. In the **General** section, choose the provider in the **Provider** field.
 6. Turn on **Enabled**. The **Before ALive AI Sends Anything** page opens with the provider's notice. Read it and choose **Agree**. To learn more, see [The provider notice](provider-notice.md).
-7. Optionally, set the caps, **Standard Objects Only** and **Log Retention (Days)**. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
+7. Optionally, set the caps and **Log Retention (Days)**, and choose **Tables for New Designs** to change the tables the assistant designs with. To learn more, see [Usage caps and the request log](caps-and-request-log.md) and [Tables for new designs](#tables-for-new-designs).
 8. Choose **Test Connection**. ALive AI sends two short, fixed requests. When they succeed, a message names the model, the number of requests and the tokens.
 9. Check that the **Status** field shows: "Ready: requests are sent to the chosen provider."
 10. Give the users who design workspaces the **ALV AI User** permission set. They also need **ALV Workspace Admin** from ALive Analysis.
@@ -36,8 +36,9 @@ Users who have the Workspace Studio open must close and reopen it to see the ass
 | **Provider** | The AI provider every request goes to. Its endpoint, model and key are set in the **Providers** list. |
 | **Copilot Capability** | Shows whether **ALive Workspace Assistant** is active. When it isn't, nothing is sent. Choose the value to open the **Copilot & agent capabilities** page. |
 | **Status** | Shows whether a request would be sent now, or what is missing. |
+| **Tables for New Designs** | How many tables the assistant can find and design with. Choose the value to add or remove tables. To learn more, see [Tables for new designs](#tables-for-new-designs). |
 
-The caps, **Standard Objects Only**, **Log Retention (Days)**, **Requests This Month** and **Tokens This Month** are described in [Usage caps and the request log](caps-and-request-log.md) and [What ALive AI sends to the AI provider](what-alive-ai-sends.md).
+The caps, **Log Retention (Days)**, **Requests This Month** and **Tokens This Month** are described in [Usage caps and the request log](caps-and-request-log.md).
 
 ## Actions
 
@@ -49,10 +50,21 @@ The caps, **Standard Objects Only**, **Log Retention (Days)**, **Requests This M
 | **AI Instructions** | Shows the instructions ALive AI gives the AI model, the tools it offers and the tables it may use. |
 | **Copilot and Agent Capabilities** | Opens the **Copilot & agent capabilities** page. |
 
+## Tables for new designs
+
+The **Tables for New Designs** page lists the tables the assistant finds when you describe a new workspace, when it adds a dataset, and when it writes a script. To open it, choose the value of **Tables for New Designs** on the **ALive AI Setup** page.
+
+- The list starts with the 27 standard tables described in [Describe a workspace](describe-a-workspace.md#tables-the-assistant-can-use).
+- To let the assistant design over another table, a custom one or another standard one, choose **New** and enter its **Table No.**. Only a table that can be used in a workspace can be added. Any other gets: "Table `<n>` cannot be used in a workspace, so the assistant cannot design with it either."
+- To keep the assistant from finding a table, delete its row.
+- **Restore Defaults** replaces the list with the 27 standard tables. The tables you added are removed from it.
+
+The list doesn't limit what is sent about a workspace or script that already exists. When you ask the assistant to improve, explain or fix one, it's sent with the tables it already reads, in the list or not. Reports aren't in the list: the assistant can use any report that returns data. Only ALive AI administrators can change the list.
+
 ## Sandbox environments
 
 - A sandbox blocks outbound calls from extensions until they are allowed. On the **Extension Management** page, select **ALive AI**, choose **Configure**, and turn on **Allow HttpClient Requests**.
-- In an environment copied into a sandbox, ALive AI is off, the keys are deleted and the notice agreements withdrawn. Endpoints, models, caps and the request log stay.
+- In an environment copied into a sandbox, ALive AI is off, the keys are deleted and the notice agreements withdrawn. Endpoints, models, caps, the tables for new designs and the request log stay.
 
 The setup applies to all companies in the environment.
 
