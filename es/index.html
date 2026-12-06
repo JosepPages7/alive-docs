@@ -35,6 +35,7 @@ a { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 h1, h2, h3 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
 [id] { scroll-margin-top: 6rem; } /* covers the top bar when its links wrap to a second row */
 .skip { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; }
 .skip:focus { top: 8px; }
@@ -61,7 +62,7 @@ nav.top .links a:hover { color: var(--accent); opacity: 1; }
 h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); line-height: 1.1; margin: 0 0 18px; font-weight: 600; letter-spacing: -.015em; }
 .lead { font-size: 1.125rem; color: var(--dim); margin: 0 0 26px; max-width: 52ch; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.free { font-size: 0.875rem; color: var(--dim); margin: 16px 0 0; display: flex; gap: 6px; align-items: center; }
+.free { font-size: 1rem; font-weight: 600; color: var(--fg); margin: 16px 0 0; display: flex; gap: 6px; align-items: center; }
 .free .ico { width: 18px; height: 18px; color: var(--ok); }
 
 /* the one bold moment of the page */
@@ -93,10 +94,13 @@ h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2rem); font-weight: 600; margin: 0
 .card p { margin: 0; color: var(--dim); font-size: 0.9375rem; }
 
 .cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
-.cat h3 { font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 600; }
-.cat ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 6px; font-size: 0.875rem; }
+.cat { margin: 0 0 22px; }
+.cat summary { cursor: pointer; }
+.cat .count { color: var(--dim); font-weight: 400; }
+.cat summary { font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 600; }
+.cat ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.875rem; }
 
-.cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
 .more { margin: 20px 0 0; font-weight: 600; }
 #roles h2 { margin-bottom: 16px; }
 
@@ -136,9 +140,21 @@ footer a { color: var(--dim); }
 footer small { flex-basis: 100%; font-size: 0.75rem; }
 
 /* clips */
-.videos { display: grid; gap: 40px; margin-bottom: 40px; }
-.vid { width: 100%; max-width: 960px; margin-inline: auto; }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.videos > :first-child { grid-column: 1 / -1; }
+.vid { width: 100%; margin: 0; }
 .vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid #c8c8c8; border-radius: 6px; box-shadow: 0 12px 36px rgba(13,52,56,.14); }
+
+/* plan questions and the closing call */
+.faq { margin-top: 40px; max-width: 760px; }
+.faq h3 { font-size: 1.125rem; margin: 0 0 8px; }
+.faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 8px 0 0; color: var(--dim); max-width: 62ch; }
+.closing .inner { text-align: center; }
+.closing .sub { margin-inline: auto; }
+.closing .ctas { justify-content: center; }
 
 /* screenshots */
 .shot-fig { margin: 0; min-width: 0; }
@@ -149,10 +165,10 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
 
 @media (max-width: 60em) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 53.75em) {
-  .hero .inner, .split, .pain ul, .steps, .cards, .cards.four, .security .checks, .prices { grid-template-columns: 1fr; }
+  .hero .inner, .split, .pain ul, .steps, .cards, .cards.two, .videos, .security .checks, .prices { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  nav.top .links { display: none; }
+  nav.top .links a:not(.keep) { display: none; }
   .hero .inner { padding-block: 36px 44px; gap: 32px; }
   .block .inner { padding-block: 48px; }
 }
@@ -175,7 +191,7 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
 <a class="skip" href="#content">Saltar al contenido</a>
 <nav class="top"><div class="inner">
   <a class="mark" href="../"><svg aria-hidden="true"><use href="#mark"/></svg>ALive Analysis</a>
-  <span class="links"><a href="#how">Cómo funciona</a><a href="#features">Funcionalidades</a><a href="#templates">Plantillas</a><a href="#security">Seguridad</a><a href="#prices">Precios</a><a href="../analysis/">Documentación (en inglés)</a></span>
+  <span class="links"><a href="#how">Cómo funciona</a><a href="#features">Funcionalidades</a><a href="#templates">Plantillas</a><a href="#security">Seguridad</a><a class="keep" href="#prices">Precios</a><a href="../analysis/">Documentación (en inglés)</a></span>
   <span class="lang"><a href="../" hreflang="en" lang="en">English</a> · <b>Español</b></span>
 </div></nav>
 
@@ -191,14 +207,11 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
     </div>
     <p class="free"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Plan gratuito: todas las plantillas, para todos los usuarios.</p>
   </div>
-  <figure class="shot-fig"><!-- shortcut: a drawn stand-in for the CEO dashboard screenshot (illustrative figures); removed once assets/landing/ceo-dashboard-1600.webp exists -->
-<style>.mock{container-type:inline-size;background:#fff;color:#212121;font:12px/1.4 "Segoe UI",-apple-system,Arial,sans-serif;border:1px solid #c8c8c8;border-radius:6px;overflow:hidden;box-shadow:0 12px 36px rgba(13,52,56,.14)}.mock-top{background:#00706b;color:#fff;padding:7px 12px;display:flex;gap:10px;font-weight:600}.mock-top span{margin-left:auto;font-weight:400;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mock-title{padding:10px 14px 6px;font-size:16px;font-weight:600}.mock-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 14px 10px}.mock-kpis div,.mock-panel{border:1px solid #e1e1e1;border-radius:4px;padding:8px 10px;min-width:0}.mock-kpis b{display:block;font-size:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.mock-kpis small{color:#616161;display:block}.mock-kpis .up{color:#107c10}.mock-kpis .warn{color:#a4262c}.mock-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;padding:0 14px 14px}.mock-panel h4{margin:0 0 4px;font-size:12px}.mock-panel svg{display:block;width:100%;height:auto}.mock-panel svg text{fill:#616161;font-size:9px}.mock-panel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.mock-panel td{padding:4px 0;border-top:1px solid #efefef;white-space:nowrap}.mock-panel td:last-child{text-align:right}@container (max-width:560px){.mock-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mock-body{grid-template-columns:1fr}}</style>
-<div class="mock" role="img" aria-label="Placeholder: CEO dashboard"><div class="mock-top">Dynamics 365 Business Central<span>CRONUS USA, Inc.</span></div><div class="mock-title">CEO dashboard</div>
-<div class="mock-kpis"><div><small>Sales this year</small><b>$1,284,560</b><small class="up">+8.4% vs last year</small></div><div><small>Gross margin</small><b>31.2%</b><small class="up">+1.1 pts</small></div><div><small>Overdue receivables</small><b>$96,410</b><small class="warn">14 customers</small></div><div><small>Cash position</small><b>$412,880</b><small>4 bank accounts</small></div></div>
-<div class="mock-body"><div class="mock-panel"><h4>Sales by month</h4><svg viewBox="0 0 480 150" aria-hidden="true"><line x1="32" x2="476" y1="125" y2="125" stroke="#ececec"/><text x="27" y="128" text-anchor="end">0</text><line x1="32" x2="476" y1="83.9" y2="83.9" stroke="#ececec"/><text x="27" y="86.9" text-anchor="end">50k</text><line x1="32" x2="476" y1="42.9" y2="42.9" stroke="#ececec"/><text x="27" y="45.9" text-anchor="end">100k</text><rect x="38" y="60.9" width="12" height="64.1" fill="#9bc9cc"/><rect x="51" y="57.6" width="12" height="67.4" fill="#00706b"/><text x="50.5" y="142" text-anchor="middle">J</text><rect x="75" y="56" width="12" height="69" fill="#9bc9cc"/><rect x="88" y="50.3" width="12" height="74.7" fill="#00706b"/><text x="87.5" y="142" text-anchor="middle">F</text><rect x="112" y="47" width="12" height="78" fill="#9bc9cc"/><rect x="125" y="39.6" width="12" height="85.4" fill="#00706b"/><text x="124.5" y="142" text-anchor="middle">M</text><rect x="149" y="49.4" width="12" height="75.6" fill="#9bc9cc"/><rect x="162" y="44.5" width="12" height="80.5" fill="#00706b"/><text x="161.5" y="142" text-anchor="middle">A</text><rect x="186" y="42" width="12" height="83" fill="#9bc9cc"/><rect x="199" y="33" width="12" height="92" fill="#00706b"/><text x="198.5" y="142" text-anchor="middle">M</text><rect x="223" y="36.3" width="12" height="88.7" fill="#9bc9cc"/><rect x="236" y="26.4" width="12" height="98.6" fill="#00706b"/><text x="235.5" y="142" text-anchor="middle">J</text><rect x="260" y="51.1" width="12" height="73.9" fill="#9bc9cc"/><rect x="273" y="46.1" width="12" height="78.9" fill="#00706b"/><text x="272.5" y="142" text-anchor="middle">J</text><rect x="297" y="56" width="12" height="69" fill="#9bc9cc"/><rect x="310" y="52.7" width="12" height="72.3" fill="#00706b"/><text x="309.5" y="142" text-anchor="middle">A</text><rect x="334" y="37.9" width="12" height="87.1" fill="#9bc9cc"/><rect x="347" y="28.1" width="12" height="96.9" fill="#00706b"/><text x="346.5" y="142" text-anchor="middle">S</text><rect x="371" y="28.9" width="12" height="96.1" fill="#9bc9cc"/><rect x="384" y="21.5" width="12" height="103.5" fill="#00706b"/><text x="383.5" y="142" text-anchor="middle">O</text><rect x="408" y="25.6" width="12" height="99.4" fill="#9bc9cc"/><rect x="421" y="17.4" width="12" height="107.6" fill="#00706b"/><text x="420.5" y="142" text-anchor="middle">N</text><rect x="445" y="35.5" width="12" height="89.5" fill="#9bc9cc"/><rect x="458" y="28.1" width="12" height="96.9" fill="#00706b"/><text x="457.5" y="142" text-anchor="middle">D</text></svg></div><div class="mock-panel"><h4>Top customers</h4><table><tr><td>Adatum Corporation</td><td>$214,300</td></tr><tr><td>Trey Research</td><td>$186,950</td></tr><tr><td>Alpine Ski House</td><td>$142,780</td></tr><tr><td>Relecloud</td><td>$121,400</td></tr><tr><td>School of Fine Art</td><td>$98,640</td></tr></table></div></div></div><figcaption>La plantilla Panel de dirección, ejecutándose en la empresa de demostración CRONUS.</figcaption></figure>
+  <figure class="shot-fig"><img src="../assets/landing/ceo-dashboard-1600.webp" srcset="../assets/landing/ceo-dashboard-800.webp 800w, ../assets/landing/ceo-dashboard-1600.webp 1600w" sizes="(max-width: 53.75em) calc(100vw - 32px), 560px" width="1600" height="900" alt="La plantilla Panel de dirección, ejecutándose en la empresa de demostración CRONUS." fetchpriority="high"><figcaption>La plantilla Panel de dirección, ejecutándose en la empresa de demostración CRONUS.</figcaption></figure>
 </div></header>
 
-<section class="pain" aria-label="¿Le resulta familiar?"><div class="inner">
+<section class="pain"><div class="inner">
+  <h2 class="vh">¿Le resulta familiar?</h2>
   <p class="quote">Sus cifras viven en Business Central. <span>Su análisis vive en la exportación a Excel de ayer.</span></p>
   <ul>
     <li><strong><s><span class="vh">Antes: </span>Exportar, pegar, actualizar</s> <span class="vh">Ahora: </span>Cifras en vivo</strong><p>Cada ejecución lee los movimientos registrados hoy. Nada que actualizar, nada que pegar.</p></li>
@@ -217,30 +230,61 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
   </ol>
 </div></section>
 
-<section class="block alt" id="features"><div class="inner">
+<section class="block alt" id="templates"><div class="inner">
+  <div class="split">
+    <div>
+      <h2>46 plantillas, listas desde el primer día</h2>
+      <p class="sub">Cada plantilla se ejecuta sobre sus propios datos el mismo día de la instalación, con el plan gratuito. Una prueba automática compara sus cifras con los movimientos de Business Central. Todas las plantillas están disponibles en inglés y en español.</p>
+    </div>
+    <figure class="shot-fig"><img src="../assets/landing/templates-1600.webp" srcset="../assets/landing/templates-800.webp 800w, ../assets/landing/templates-1600.webp 1600w" sizes="(max-width: 53.75em) calc(100vw - 32px), 560px" width="1600" height="900" alt="La lista ALive Workspaces: elija una plantilla y ejecútela." loading="lazy"><figcaption>La lista ALive Workspaces: elija una plantilla y ejecútela.</figcaption></figure>
+  </div>
+  <div class="gallery">
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-ceo-dashboard-1600.webp"><img src="../assets/landing/tpl-ceo-dashboard-800.webp" width="800" height="450" alt="Panel de dirección" loading="lazy"></a><figcaption>Panel de dirección</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-actual-vs-budget-1600.webp"><img src="../assets/landing/tpl-actual-vs-budget-800.webp" width="800" height="450" alt="Real frente a presupuesto" loading="lazy"></a><figcaption>Real frente a presupuesto</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-aging-1600.webp"><img src="../assets/landing/tpl-aging-800.webp" width="800" height="450" alt="Antigüedad de cobros y pagos" loading="lazy"></a><figcaption>Antigüedad de cobros y pagos</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-sales-analysis-1600.webp"><img src="../assets/landing/tpl-sales-analysis-800.webp" width="800" height="450" alt="Análisis de ventas" loading="lazy"></a><figcaption>Análisis de ventas</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-sales-scorecard-1600.webp"><img src="../assets/landing/tpl-sales-scorecard-800.webp" width="800" height="450" alt="Cuadro de mando de ventas" loading="lazy"></a><figcaption>Cuadro de mando de ventas</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-abc-analysis-1600.webp"><img src="../assets/landing/tpl-abc-analysis-800.webp" width="800" height="450" alt="Análisis ABC" loading="lazy"></a><figcaption>Análisis ABC</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-purchase-analysis-1600.webp"><img src="../assets/landing/tpl-purchase-analysis-800.webp" width="800" height="450" alt="Análisis de compras" loading="lazy"></a><figcaption>Análisis de compras</figcaption></figure>
+    <figure class="shot-fig thumb"><a href="../assets/landing/tpl-projects-1600.webp"><img src="../assets/landing/tpl-projects-800.webp" width="800" height="450" alt="Proyectos" loading="lazy"></a><figcaption>Proyectos</figcaption></figure>
+  </div>
+  <p class="price-note">Capturas en inglés; todas las plantillas están disponibles también en español.</p>
+  <div class="cats">
+    <div><details class="cat" open><summary>Dirección <span class="count">1</span></summary><ul><li>Panel de dirección</li></ul></details><details class="cat" open><summary>Sistema <span class="count">1</span></summary><ul><li>Estado del sistema</li></ul></details></div>
+    <div><details class="cat" open><summary>Finanzas <span class="count">14</span></summary><ul><li>Real frente a presupuesto</li><li>Previsión de flujo de caja</li><li>Posición de tesorería</li><li>Detalle de movimientos de clientes y proveedores</li><li>Ratios financieros</li><li>Activos fijos</li><li>Detalle de movimientos contables</li><li>Contabilidad por dimensión</li><li>Contabilidad por periodo</li><li>Comportamiento de pago</li><li>Antigüedad de cobros y pagos</li><li>Devoluciones sin abonar</li><li>Enviado y recibido sin facturar</li><li>Fondo de maniobra</li></ul></details></div>
+    <div><details class="cat" open><summary>Ventas <span class="count">13</span></summary><ul><li>Retención de clientes</li><li>Clientes por quintil</li><li>Ventas diarias</li><li>Clientes inactivos</li><li>Ventas y margen por producto</li><li>Ventas de productos por categoría</li><li>Ventas de productos por cliente</li><li>Pedidos y ofertas abiertos</li><li>Devoluciones</li><li>Análisis de ventas</li><li>Ventas por vendedor</li><li>Embudo de ventas</li><li>Cuadro de mando de ventas</li></ul></details></div>
+    <div><details class="cat" open><summary>Compras <span class="count">5</span></summary><ul><li>Análisis de compras</li><li>Compras por producto y almacén</li><li>Reaprovisionamiento por proveedor</li><li>Proveedores al alza y a la baja</li><li>Cumplimiento de entregas de proveedores</li></ul></details><details class="cat" open><summary>Inventario <span class="count">6</span></summary><ul><li>Análisis ABC</li><li>Contenido de ubicaciones</li><li>Inventario por almacén</li><li>Existencias de baja rotación</li><li>Existencias por lote y número de serie</li><li>Oferta y demanda</li></ul></details></div>
+    <div><details class="cat" open><summary>Fabricación <span class="count">2</span></summary><ul><li>Órdenes de producción</li><li>Carga de centros de trabajo y de máquina</li></ul></details><details class="cat" open><summary>Proyectos <span class="count">2</span></summary><ul><li>Proyectos</li><li>Consumo y facturación de proyectos por tipo</li></ul></details><details class="cat" open><summary>Servicio <span class="count">2</span></summary><ul><li>Contratos y productos de servicio</li><li>Pedidos de servicio</li></ul></details></div>
+  </div>
+</div></section>
+
+<section class="block" id="features"><div class="inner">
   <h2>Habla el idioma de Business Central</h2>
   <p class="sub">Hecho para los datos de Business Central: lo que ve coincide con lo que BC registra e imprime.</p>
   <div class="videos">
-    <figure class="shot-fig vid"><div class="shot-ph" role="img" aria-label="Haga clic en un valor: todos los gráficos, el mapa de árbol y la tabla dinámica lo siguen.">Vídeo pendiente</div><figcaption>Haga clic en un valor: todos los gráficos, el mapa de árbol y la tabla dinámica lo siguen.</figcaption></figure>
-    <figure class="shot-fig vid"><div class="shot-ph" role="img" aria-label="De una cifra de una tabla dinámica a las filas que hay detrás, y de ahí al registro de Business Central.">Vídeo pendiente</div><figcaption>De una cifra de una tabla dinámica a las filas que hay detrás, y de ahí al registro de Business Central.</figcaption></figure>
+    <figure class="shot-fig vid"><video src="../assets/landing/video/slice.mp4" poster="../assets/landing/video/slice.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-auto></video><figcaption>Haga clic en un valor: todos los gráficos, el mapa de árbol y la tabla dinámica lo siguen.</figcaption></figure>
+    <figure class="shot-fig vid"><video src="../assets/landing/video/drill.mp4" poster="../assets/landing/video/drill.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-auto></video><figcaption>De una cifra de una tabla dinámica a las filas que hay detrás, y de ahí al registro de Business Central.</figcaption></figure>
     <figure class="shot-fig vid"><div class="shot-ph" role="img" aria-label="Un Workspace abierto desde la ficha de un cliente, ya filtrado por ese cliente.">Vídeo pendiente</div><figcaption>Un Workspace abierto desde la ficha de un cliente, ya filtrado por ese cliente.</figcaption></figure>
   </div>
-  <div class="cards four">
-    <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-drill"/></svg><h3>Desglose hasta el registro</h3><p>De cualquier cifra a la página y los registros de Business Central que hay detrás.</p></div>
-    <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg><h3>Abrir en contexto</h3><p>Abra un Workspace desde la ficha de un cliente, un proveedor, un producto o una cuenta, ya filtrado por ese registro.</p></div>
+  <div class="cards two">
     <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><h3>Sus informes como origen</h3><p>Consultas visuales sobre las tablas de BC, sus informes de BC e informes financieros calculados por el propio motor de BC.</p></div>
     <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>Lo que espera un usuario de BI</h3><p>Tablas dinámicas, gráficos, mosaicos de KPI con objetivos, segmentaciones, una Sheet con fórmulas y exportación a Excel y CSV.</p></div>
   </div>
 </div></section>
 
-<section class="block" id="sheet"><div class="inner split">
+<section class="block alt" id="sheet"><div class="inner split">
   <div>
     <h2>Una hoja de cálculo dentro del Workspace</h2>
     <p class="sub">La vista Sheet pone hojas de fórmulas junto a las tablas dinámicas y los gráficos, con los datos en vivo del Workspace.</p>
     <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las fórmulas leen directamente cada Dataset del Workspace: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS y más.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nada que pegar ni actualizar: cada ejecución llena las fórmulas con las cifras de hoy.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La edición, los formatos de número y las fórmulas de una hoja de cálculo, dentro de Business Central.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tres plantillas ya incluyen una, con el plan gratuito: Ratios financieros, Cuadro de mando de ventas y Fondo de maniobra.</span></li></ul>
     <p class="more"><a href="../analysis/workspace-sheet-view.html">Cómo funciona la vista Sheet (en inglés)</a></p>
   </div>
-  <figure class="shot-fig"><div class="shot-ph" role="img" aria-label="Una vista Sheet: fórmulas sobre los Datasets del Workspace.">Captura pendiente</div><figcaption>Una vista Sheet: fórmulas sobre los Datasets del Workspace.</figcaption></figure>
+  <figure class="shot-fig"><img src="../assets/landing/sheet-1600.webp" srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w" sizes="(max-width: 53.75em) calc(100vw - 32px), 560px" width="1600" height="900" alt="Una vista Sheet: fórmulas sobre los Datasets del Workspace." loading="lazy"><figcaption>Una vista Sheet: fórmulas sobre los Datasets del Workspace.</figcaption></figure>
+</div></section>
+
+<section class="block" id="roles"><div class="inner split">
+  <div><h2>Para el administrador</h2><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñe visualmente en el ALive Workspace Studio: consultas sobre las tablas de BC con combinaciones, FlowFields y dimensiones, sus informes e informes financieros de BC, o un script de solo lectura.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Asigne cada Workspace a conjuntos de permisos. No hay una segunda lista de usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Permita que los usuarios programen sus propias instantáneas desde la cola de proyectos, para que los Workspaces pesados se abran al instante.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Abra Workspaces desde las fichas de clientes, proveedores, productos y otras, filtrados por ese registro.</span></li></ul></div>
+  <figure class="shot-fig vid"><div class="shot-ph" role="img" aria-label="El ALive Workspace Studio: Datasets, el ALive Query Designer y vistas.">Vídeo pendiente</div><figcaption>El ALive Workspace Studio: Datasets, el ALive Query Designer y vistas.</figcaption></figure>
 </div></section>
 
 <section class="block alt" id="extensions"><div class="inner split">
@@ -250,50 +294,18 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
     <p class="sub">La mayoría de las empresas usan Business Central con aplicaciones y personalizaciones. ALive Analysis ve sus tablas y campos igual que los estándar.</p>
     <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Combínelos, fíltrelos y totalícelos como cualquier otra tabla.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que una extensión marca como internos nunca se ofrecen: la extensión mantiene su propia decisión de privacidad.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñe y previsualice esas consultas con el plan gratuito; ejecute sus propios Workspaces con ellas con Pro.</span></li></ul>
   </div>
-  <figure class="shot-fig"><div class="shot-ph" role="img" aria-label="El ALive Query Designer con una tabla de otra extensión.">Captura pendiente</div><figcaption>El ALive Query Designer con una tabla de otra extensión.</figcaption></figure>
+  <figure class="shot-fig"><img src="../assets/landing/extension-fields-1600.webp" srcset="../assets/landing/extension-fields-800.webp 800w, ../assets/landing/extension-fields-1600.webp 1600w" sizes="(max-width: 53.75em) calc(100vw - 32px), 560px" width="1600" height="900" alt="El ALive Query Designer con una tabla de otra extensión." loading="lazy"><figcaption>El ALive Query Designer con una tabla de otra extensión.</figcaption></figure>
 </div></section>
 
 <section class="block" id="scripts"><div class="inner split">
   <div>
+    <p class="eyebrow">Pro</p>
     <h2>Cuando una consulta no basta, un script</h2>
     <p class="sub">Un Dataset también puede ser un script escrito con la sintaxis de AL, el lenguaje de los desarrolladores de Business Central, para la lógica que una consulta visual no puede expresar.</p>
     <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sintaxis de AL con IntelliSense, ejecutada sobre sus datos en vivo desde el Studio.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>De solo lectura y aislado: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nueve plantillas ya usan scripts, con el plan gratuito; escriba los suyos con Pro.</span></li></ul>
     <p class="more"><a href="../analysis/workspace-script-dataset.html">Cómo funcionan los Datasets de script (en inglés)</a></p>
   </div>
-  <figure class="shot-fig"><div class="shot-ph" role="img" aria-label="Un Dataset de script en el editor del Studio.">Captura pendiente</div><figcaption>Un Dataset de script en el editor del Studio.</figcaption></figure>
-</div></section>
-
-<section class="block alt" id="templates"><div class="inner">
-  <div class="split">
-    <div>
-      <h2>46 plantillas, listas desde el primer día</h2>
-      <p class="sub">Cada plantilla se ejecuta sobre sus propios datos el mismo día de la instalación, con el plan gratuito. Una prueba automática compara sus cifras con los movimientos de Business Central. Todas las plantillas están disponibles en inglés y en español.</p>
-    </div>
-    <figure class="shot-fig"><div class="shot-ph" role="img" aria-label="La lista ALive Workspaces: elija una plantilla y ejecútela.">Captura pendiente</div><figcaption>La lista ALive Workspaces: elija una plantilla y ejecútela.</figcaption></figure>
-  </div>
-  <div class="gallery">
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Panel de dirección">Captura pendiente</div><figcaption>Panel de dirección</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Real frente a presupuesto">Captura pendiente</div><figcaption>Real frente a presupuesto</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Antigüedad de cobros y pagos">Captura pendiente</div><figcaption>Antigüedad de cobros y pagos</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Análisis de ventas">Captura pendiente</div><figcaption>Análisis de ventas</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Cuadro de mando de ventas">Captura pendiente</div><figcaption>Cuadro de mando de ventas</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Análisis ABC">Captura pendiente</div><figcaption>Análisis ABC</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Análisis de compras">Captura pendiente</div><figcaption>Análisis de compras</figcaption></figure>
-    <figure class="shot-fig thumb"><div class="shot-ph" role="img" aria-label="Proyectos">Captura pendiente</div><figcaption>Proyectos</figcaption></figure>
-  </div>
-  <p class="price-note">Haga clic en una captura para verla a tamaño completo. Capturas en inglés; todas las plantillas están disponibles también en español.</p>
-  <div class="cats">
-    <div class="cat"><h3>Dirección</h3><ul><li>Panel de dirección</li></ul><h3>Sistema</h3><ul><li>Estado del sistema</li></ul></div>
-    <div class="cat"><h3>Finanzas</h3><ul><li>Real frente a presupuesto</li><li>Previsión de flujo de caja</li><li>Posición de tesorería</li><li>Detalle de movimientos de clientes y proveedores</li><li>Ratios financieros</li><li>Activos fijos</li><li>Detalle de movimientos contables</li><li>Contabilidad por dimensión</li><li>Contabilidad por periodo</li><li>Comportamiento de pago</li><li>Antigüedad de cobros y pagos</li><li>Devoluciones sin abonar</li><li>Enviado y recibido sin facturar</li><li>Fondo de maniobra</li></ul></div>
-    <div class="cat"><h3>Ventas</h3><ul><li>Retención de clientes</li><li>Clientes por quintil</li><li>Ventas diarias</li><li>Clientes inactivos</li><li>Ventas y margen por producto</li><li>Ventas de productos por categoría</li><li>Ventas de productos por cliente</li><li>Pedidos y ofertas abiertos</li><li>Devoluciones</li><li>Análisis de ventas</li><li>Ventas por vendedor</li><li>Embudo de ventas</li><li>Cuadro de mando de ventas</li></ul></div>
-    <div class="cat"><h3>Compras</h3><ul><li>Análisis de compras</li><li>Compras por producto y almacén</li><li>Reaprovisionamiento por proveedor</li><li>Proveedores al alza y a la baja</li><li>Cumplimiento de entregas de proveedores</li></ul><h3>Inventario</h3><ul><li>Análisis ABC</li><li>Contenido de ubicaciones</li><li>Inventario por almacén</li><li>Existencias de baja rotación</li><li>Existencias por lote y número de serie</li><li>Oferta y demanda</li></ul></div>
-    <div class="cat"><h3>Fabricación</h3><ul><li>Órdenes de producción</li><li>Carga de centros de trabajo y de máquina</li></ul><h3>Proyectos</h3><ul><li>Proyectos</li><li>Consumo y facturación de proyectos por tipo</li></ul><h3>Servicio</h3><ul><li>Contratos y productos de servicio</li><li>Pedidos de servicio</li></ul></div>
-  </div>
-</div></section>
-
-<section class="block" id="roles"><div class="inner split">
-  <div><h2>Para el administrador</h2><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñe visualmente en el ALive Workspace Studio: consultas sobre las tablas de BC con combinaciones, FlowFields y dimensiones, sus informes e informes financieros de BC, o un script de solo lectura.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Asigne cada Workspace a conjuntos de permisos. No hay una segunda lista de usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Permita que los usuarios programen sus propias instantáneas desde la cola de proyectos, para que los Workspaces pesados se abran al instante.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Abra Workspaces desde las fichas de clientes, proveedores, productos y otras, filtrados por ese registro.</span></li></ul></div>
-  <figure class="shot-fig vid"><div class="shot-ph" role="img" aria-label="El ALive Workspace Studio: Datasets, el ALive Query Designer y vistas.">Vídeo pendiente</div><figcaption>El ALive Workspace Studio: Datasets, el ALive Query Designer y vistas.</figcaption></figure>
+  <figure class="shot-fig"><img src="../assets/landing/script-editor-1600.webp" srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w" sizes="(max-width: 53.75em) calc(100vw - 32px), 560px" width="1600" height="900" alt="Un Dataset de script en el editor del Studio." loading="lazy"><figcaption>Un Dataset de script en el editor del Studio.</figcaption></figure>
 </div></section>
 
 <section class="security" id="security"><div class="inner">
@@ -316,13 +328,29 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
 
 <section class="block alt" id="prices"><div class="inner">
   <h2>Precios</h2>
-  <p class="sub">Por usuario y mes, a través de Microsoft AppSource. Empiece gratis, y siga gratis si le bastan las plantillas.</p>
+  <p class="sub">Por usuario y mes, a través de Microsoft AppSource, con una prueba gratuita de un mes de cada plan de pago. Solo para Business Central online.</p>
   <div class="prices">
-    <div class="price"><h3>Free</h3><div class="amount">$0</div><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todas las plantillas de Workspace</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Para todos los usuarios, para siempre</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñar y previsualizar consultas</span></li></ul></div>
-    <div class="price main"><h3>Pro <em>Para sus propios Workspaces</em></h3><div class="amount">$9 <small>/ usuario / mes</small></div><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo del plan Free</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cree y ejecute sus propios Workspaces</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Las tablas y los campos de sus extensiones y de terceros</strong></span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Consultas visuales sobre cualquier tabla de Business Central</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Scripts de solo lectura con sintaxis de AL</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sus informes de Business Central como origen</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Informes financieros, calculados por Business Central</span></li></ul></div>
+    <div class="price"><h3>Free</h3><div class="amount">$0</div><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todas las plantillas de Workspace, con todas las funciones del visor, la exportación y las instantáneas programadas</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Para todos los usuarios, para siempre</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cambie las vistas, el diseño y la configuración de una plantilla</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñar y previsualizar consultas</span></li></ul></div>
+    <div class="price main"><h3>Pro <em>Para cada usuario de sus propios Workspaces</em></h3><div class="amount">$9 <small>/ usuario / mes</small></div><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo del plan Free</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cree y ejecute sus propios Workspaces</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Las tablas y los campos de sus extensiones y de terceros</strong></span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Consultas visuales sobre cualquier tabla de Business Central</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Scripts de solo lectura con sintaxis de AL</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sus informes de Business Central como origen</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Informes financieros, calculados por Business Central</span></li></ul></div>
     <div class="price"><h3>Pro + AI</h3><div class="amount">$14 <small>/ usuario / mes</small></div><ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo del plan Pro</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Un asistente que diseña Workspaces</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Solo metadatos, con la clave de su propio proveedor de IA</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Una aplicación aparte: sin ella, ALive no envía nada a ninguna IA</span></li></ul></div>
   </div>
-  <p class="price-note">Precios orientativos en dólares estadounidenses. AppSource muestra el precio en su moneda local. Solo para Business Central online.</p>
+  <p class="price-note">Precios orientativos en dólares estadounidenses. AppSource muestra el precio en su moneda local.</p>
+  <div class="faq">
+    <h3>Preguntas sobre los planes</h3>
+    <details><summary>¿Quién necesita Pro?</summary><p>Cada usuario que ejecuta uno de sus propios Workspaces: quien lo crea y todos los que lo consultan. Las plantillas se ejecutan con el plan gratuito para todos los usuarios.</p></details>
+    <details><summary>¿Puedo cambiar una plantilla y seguir en el plan gratuito?</summary><p>Sí: su nombre, sus vistas, su diseño y su configuración. Si cambia sus datos, como una consulta, un script o un Dataset, pasa a ser un Workspace propio, que se ejecuta con Pro.</p></details>
+    <details><summary>¿Hay una prueba gratuita?</summary><p>Sí. AppSource ofrece una prueba de un mes de cada plan de pago, y Microsoft se encarga de la facturación.</p></details>
+    <details><summary>¿Qué pasa si un plan termina?</summary><p>No se elimina nada. Sus propios Workspaces siguen en la lista y vuelven a ejecutarse en cuanto un plan cubre al usuario; las plantillas siguen funcionando con el plan gratuito.</p></details>
+  </div>
+</div></section>
+
+<section class="block closing"><div class="inner">
+  <h2>Empiece con las plantillas</h2>
+  <p class="sub">46 Workspaces que se ejecutan sobre sus propios datos, gratis para todos los usuarios desde el día de la instalación.</p>
+  <div class="ctas">
+    <a class="btn" href="../analysis/">Leer la documentación (en inglés)</a>
+    <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>Próximamente en Microsoft AppSource</span>
+  </div>
 </div></section>
 </main>
 
@@ -334,6 +362,8 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
   <small>Microsoft, Dynamics 365 y Business Central son marcas comerciales del grupo de empresas Microsoft.</small>
 </div></footer>
 <script>
+// Template groups start open (the full list); on a phone they start folded, the counts in view.
+if (matchMedia('(max-width: 30em)').matches) document.querySelectorAll('details.cat').forEach(d => { d.open = false; });
 // Clips play while on screen, unless the reader asked for less motion or paused one.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {

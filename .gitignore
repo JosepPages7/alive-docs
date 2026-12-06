@@ -1,1 +1,7 @@
 site/footage/
+site/clips/*/assets/
+site/clips/*/renders/
+site/clips/*/.hyperframes/
+site/clips/*/node_modules/
+site/clips/*/AGENTS.md
+site/clips/*/CLAUDE.md

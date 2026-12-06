@@ -10,10 +10,15 @@ screenshots on their own screen, and Claude crops, edits and converts.
 
 ## Recording setup (all clips)
 
-- The Docker container `bconprem`: `http://bconprem/BC/?tenant=default`,
-  company CRONUS International Ltd., English, light theme.
-- Run every workspace with the period **Last 24 months**: the container's
-  sales data is thin (67 customer ledger entries, Dec 2027 - Jan 2028).
+- The Docker container `bcserver`: `http://bcserver/BC/?tenant=default`,
+  company CRONUS International Ltd., English, light theme. It has 22 months
+  of sales (Jan 2025 - Nov 2026) plus demo data added for these shots: a G/L
+  budget "2026", bank balances, project usage and the demo extension
+  "Customer Segments (demo)" (2026-12-06).
+- Run the CEO dashboard with the period **Fiscal year**; the other
+  templates with their default period.
+- Press F11, then wait about 3 seconds before capturing: the browser's
+  full-screen notice shows until then.
 - Browser maximized, zoom 100 %, bookmarks bar and extensions hidden, nothing
   personal on screen (the user menu stays closed).
 - Snipping Tool, **Win + Shift + R**, drag the region over the page area (not

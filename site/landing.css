@@ -16,6 +16,7 @@ a { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 h1, h2, h3 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
 [id] { scroll-margin-top: 6rem; } /* covers the top bar when its links wrap to a second row */
 .skip { position: absolute; left: 16px; top: -100px; z-index: 10; padding: 10px 16px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; }
 .skip:focus { top: 8px; }
@@ -42,7 +43,7 @@ nav.top .links a:hover { color: var(--accent); opacity: 1; }
 h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 3rem); line-height: 1.1; margin: 0 0 18px; font-weight: 600; letter-spacing: -.015em; }
 .lead { font-size: 1.125rem; color: var(--dim); margin: 0 0 26px; max-width: 52ch; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.free { font-size: 0.875rem; color: var(--dim); margin: 16px 0 0; display: flex; gap: 6px; align-items: center; }
+.free { font-size: 1rem; font-weight: 600; color: var(--fg); margin: 16px 0 0; display: flex; gap: 6px; align-items: center; }
 .free .ico { width: 18px; height: 18px; color: var(--ok); }
 
 /* the one bold moment of the page */
@@ -74,10 +75,13 @@ h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2rem); font-weight: 600; margin: 0
 .card p { margin: 0; color: var(--dim); font-size: 0.9375rem; }
 
 .cats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
-.cat h3 { font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 600; }
-.cat ul { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 6px; font-size: 0.875rem; }
+.cat { margin: 0 0 22px; }
+.cat summary { cursor: pointer; }
+.cat .count { color: var(--dim); font-weight: 400; }
+.cat summary { font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight: 600; }
+.cat ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.875rem; }
 
-.cards.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
 .more { margin: 20px 0 0; font-weight: 600; }
 #roles h2 { margin-bottom: 16px; }
 
@@ -117,9 +121,21 @@ footer a { color: var(--dim); }
 footer small { flex-basis: 100%; font-size: 0.75rem; }
 
 /* clips */
-.videos { display: grid; gap: 40px; margin-bottom: 40px; }
-.vid { width: 100%; max-width: 960px; margin-inline: auto; }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.videos > :first-child { grid-column: 1 / -1; }
+.vid { width: 100%; margin: 0; }
 .vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid #c8c8c8; border-radius: 6px; box-shadow: 0 12px 36px rgba(13,52,56,.14); }
+
+/* plan questions and the closing call */
+.faq { margin-top: 40px; max-width: 760px; }
+.faq h3 { font-size: 1.125rem; margin: 0 0 8px; }
+.faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 8px 0 0; color: var(--dim); max-width: 62ch; }
+.closing .inner { text-align: center; }
+.closing .sub { margin-inline: auto; }
+.closing .ctas { justify-content: center; }
 
 /* screenshots */
 .shot-fig { margin: 0; min-width: 0; }
@@ -130,10 +146,10 @@ footer small { flex-basis: 100%; font-size: 0.75rem; }
 
 @media (max-width: 60em) { .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 53.75em) {
-  .hero .inner, .split, .pain ul, .steps, .cards, .cards.four, .security .checks, .prices { grid-template-columns: 1fr; }
+  .hero .inner, .split, .pain ul, .steps, .cards, .cards.two, .videos, .security .checks, .prices { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  nav.top .links { display: none; }
+  nav.top .links a:not(.keep) { display: none; }
   .hero .inner { padding-block: 36px 44px; gap: 32px; }
   .block .inner { padding-block: 48px; }
 }

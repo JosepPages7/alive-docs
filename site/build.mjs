@@ -93,6 +93,7 @@ for (const l of langs) {
     }
     if (!(arg in t)) { errors.push(`template: unknown text "${arg}"`); return whole; }
     if (kind === 'text') return esc(t[arg]);
+    if (kind === 'count') return String(t[arg].split('|').length);
     if (kind === 'list') return t[arg].split('|').map(i => `<li>${esc(i)}</li>`).join('');
     // a leading * marks the one item to stress (bold)
     if (kind === 'checks') return t[arg].split('|').map(i => `<li>${check}<span>${i.startsWith('*') ? `<strong>${esc(i.slice(1))}</strong>` : esc(i)}</span></li>`).join('');
