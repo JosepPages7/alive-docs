@@ -121,7 +121,7 @@
   "ai.title": "Un asistente que nunca ve sus cifras",
   "ai.lead": "ALive AI es una aplicación aparte y opcional. Describa el análisis que necesita y diseña el Workspace. También puede mejorar o explicar un Workspace y sugerir vistas.",
   "ai.list": "Trabaja solo con metadatos: definiciones de tablas y campos, nunca una fila que devuelva una consulta, un informe o un script.|Los valores de un Workspace o un script existentes se ocultan tras marcadores antes de enviarlos, salvo que decida enviar un script tal cual.|Su administrador elige el proveedor de IA y usa la clave propia de la empresa, con límites mensuales.|Cada solicitud queda en un registro que puede leer. Un Workspace diseñado se abre sin guardar, para que una persona lo revise.",
-  "ai.shot": "El registro de solicitudes muestra lo que se envió: definiciones, ninguna cifra.",
+  "ai.shot": "Una frase y sale un Workspace. Antes de conservarlo, ve su plan y lo que se envió al proveedor de IA.",
 
   "prices.title": "Precios",
   "prices.sub": "Por usuario y mes, a través de Microsoft AppSource, con una prueba gratuita de un mes de cada plan de pago. Solo para Business Central online.",

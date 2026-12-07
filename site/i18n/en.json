@@ -121,7 +121,7 @@
   "ai.title": "An assistant that never sees your figures",
   "ai.lead": "ALive AI is a separate, optional app. Describe the analysis you need and it designs the workspace. It can also improve or explain a workspace and suggest views.",
   "ai.list": "It works from metadata only: table and field definitions, never a row that a query, report or script returns.|Values inside an existing workspace or script are hidden behind placeholders before it is sent, unless you choose to send a script as written.|Your administrator chooses the AI provider and uses the company's own key, with monthly caps.|Every request is in a log you can read. A designed workspace opens unsaved, for a person to review.",
-  "ai.shot": "The request log shows what was sent: definitions, no figures.",
+  "ai.shot": "One sentence in, a workspace out. Before you keep it, you see its plan and what was sent to the AI provider.",
 
   "prices.title": "Prices",
   "prices.sub": "Per user, per month, through Microsoft AppSource, with a one-month free trial of each paid plan. Business Central online only.",

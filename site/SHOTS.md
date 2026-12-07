@@ -33,14 +33,15 @@ HyperFrames, and writes `assets/landing/video/<clip>.mp4` (H.264, 1600 × 900)
 plus a `<clip>.webp` poster. No text is burned in: the page's caption under
 each clip is translated, so one clip serves every language.
 
-## The four clips
+## The clips
 
 | Clip | Length | Page section | What to do |
 |---|---|---|---|
 | `slice` | 10-15 s | Features | CEO dashboard, **Sales** page. Click salesperson **JO** in the Salesperson slicer; wait. Click **The Cannon Group PLC** in the By country treemap; wait. Click **Clear** in the slicer. |
 | `drill` | 15-20 s | Features | Same page, the **Customers** pivot by Country/Region. Right-click **DE**'s sales, choose **Show source rows**; wait. Click a customer number in the rows; Business Central opens the Customers list; wait. |
-| `context` | 10-15 s | Features | Customers list, open **Autohaus Mielberg KG** (49633663, it has sales in the data). Use the **ALive Workspaces** action, open a sales workspace; wait on the result with the customer in the context chip. |
-| `design` | 15-20 s | For the administrator | Workspace Studio on the CEO dashboard copy. Select the **Customer sales** dataset, open its query in the Query Designer (joined tables visible), **Run**; wait on the result; close it. |
+| `context` | 15-20 s | Features | DONE 2026-12-07: **Adatum Corporation**'s card, Related > **ALive Workspaces**, **Sales analysis**, OK in its run dialog; the result with the customer in the context chip. |
+| `design` | 15-20 s | For the administrator | DONE 2026-12-07: Workspace Studio on **Inventory by location** (its query joins Location, Item and Item Category; the CEO dashboard's has no join). Open the **Stock by location** query, **Run** in the Query Designer, close it, **Run** the workspace. |
+| `ai` | 20-25 s | ALive AI | DONE 2026-12-07 (replaces the request log still): Studio, Add > Describe a workspace, a prompt, Generate, the plan and "Sent to the AI provider", Keep it, Run. |
 
 The hero clip is cut from `slice` and `drill`, so it needs no recording of
 its own.
@@ -55,7 +56,6 @@ saved as PNG in `site/footage/`; Claude crops to 1600 × 900 and converts to
 |---|---|---|---|
 | `ceo-dashboard` | CEO dashboard, Overview page, run | The KPI tiles and the charts, no dialog open. Also the hero clip's poster. | Hero |
 | `templates` | ALive Workspaces list, with the Get started row | Several templates in different categories. Delete the `ZROLE-*` test workspaces first (Claude can list them). | Templates |
-| `ai-request-log` | ALive AI Requests, one request opened | What was sent: table and field definitions, no record values. Hide or crop the provider key setting. | ALive AI |
 | `sheet` | Sales scorecard (template, it has a Sheet view), run | The Sheet view with formulas showing figures; a cell selected so its `DATASET.*` formula shows in the formula bar. | Sheet |
 | `extension-fields` | Workspace Studio, a query dataset, Query Designer | A table that another extension adds (an AppSource app or your own, not Microsoft's), joined to a standard table, its fields in the grid. Install a small demo extension in Docker if none exists. | Your extensions' tables |
 | `script-editor` | Workspace Studio, a template copy with a script dataset (for example ABC analysis) | The script in the editor, with the IntelliSense list open on a record variable. | Scripts |
