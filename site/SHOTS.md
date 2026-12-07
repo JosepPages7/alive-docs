@@ -55,7 +55,7 @@ saved as PNG in `site/footage/`; Claude crops to 1600 × 900 and converts to
 | File name | Where | What must be visible | Page section |
 |---|---|---|---|
 | `ceo-dashboard` | CEO dashboard, Overview page, run | The KPI tiles and the charts, no dialog open. Also the hero clip's poster. | Hero |
-| `templates` | ALive Workspaces list, with the Get started row | Several templates in different categories. Delete the `ZROLE-*` test workspaces first (Claude can list them). | Templates |
+| `templates` | Workspace Studio, Add > New from a template (retaken 2026-12-07) | The gallery: the areas with their counts, several template cards with their Fast / Reads entries badges. | Templates |
 | `sheet` | Sales scorecard (template, it has a Sheet view), run | The Sheet view with formulas showing figures; a cell selected so its `DATASET.*` formula shows in the formula bar. | Sheet |
 | `extension-fields` | Workspace Studio, a query dataset, Query Designer | A table that another extension adds (an AppSource app or your own, not Microsoft's), joined to a standard table, its fields in the grid. Install a small demo extension in Docker if none exists. | Your extensions' tables |
 | `script-editor` | Workspace Studio, a template copy with a script dataset (for example ABC analysis) | The script in the editor, with the IntelliSense list open on a record variable. | Scripts |

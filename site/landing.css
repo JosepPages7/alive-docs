@@ -113,6 +113,8 @@ h2 { font-size: clamp(1.625rem, 1.2rem + 1vw, 2rem); font-weight: 600; margin: 0
 .amount { font-size: 2.375rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .amount small { font-size: 0.875rem; font-weight: 400; color: var(--dim); }
 .price .checks { font-size: 0.9375rem; gap: 8px; }
+/* a fact about the plan, not a feature: pinned to the card's foot */
+.card-note { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--dim); }
 .price-note { font-size: 0.8125rem; color: var(--dim); margin: 18px 0 0; }
 
 footer { border-top: 1px solid var(--line); }

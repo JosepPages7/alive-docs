@@ -79,7 +79,7 @@
 
   "tpl.title": "46 templates, ready on day one",
   "tpl.sub": "Every template runs on your own data the day you install it, on the Free plan. An automated test compares their figures with the Business Central ledgers. Every template comes in English and Spanish.",
-  "tpl.shot": "The ALive Workspaces list: pick a template and run it.",
+  "tpl.shot": "New from a template: 46 templates by area, each marked Fast or Reads entries.",
   "tpl.cat.management": "Management",
   "tpl.cat.system": "System",
   "tpl.cat.finance": "Finance",
@@ -128,8 +128,9 @@
   "prices.per": "/ user / month",
   "prices.free.list": "Every template workspace, with every viewer feature, export and scheduled snapshots|For every user, for ever|Change a template's views, layout and settings|Design and preview queries",
   "prices.pro.badge": "For every user of your own workspaces",
-  "prices.pro.list": "Everything in Free|Create and run your own workspaces|*Your own and third-party extension tables and fields|Visual queries over any Business Central table|Read-only scripts in AL syntax|Your Business Central reports as sources|Financial reports, calculated by Business Central",
-  "prices.ai.list": "Everything in Pro|An assistant that designs workspaces|Metadata only, with your own AI provider key|A separate app: without it, ALive sends nothing to any AI",
+  "prices.pro.list": "Everything in Free|Create and run your own workspaces|*Your own and third-party extension tables and fields|Visual queries over any Business Central table|Read-only scripts in AL syntax|Your Business Central reports as sources|Financial reports, calculated by Business Central|Queries and financial reports across several companies",
+  "prices.ai.list": "Everything in Pro|An assistant that designs workspaces|Metadata only, with your own AI provider key",
+  "prices.ai.note": "ALive AI is installed as its own app: ALive Analysis alone never contacts an AI.",
   "prices.note": "Indicative prices in US dollars. AppSource shows the price in your local currency.",
 
   "faq.title": "Questions about the plans",
@@ -140,6 +141,8 @@
   "faq.3.q": "Is there a free trial?",
   "faq.3.a": "Yes. AppSource gives each paid plan a one-month trial, and Microsoft handles the billing.",
   "faq.4.q": "What happens if a plan ends?",
+  "faq.5.q": "Can one workspace read several companies?",
+  "faq.5.a": "Yes, on Pro. A query or a financial report runs in every company, in the ones you filter, or in the ones the user picks at run time, and each row says its company. Every user reads only the companies they have rights in; the others are skipped and counted. A financial report needs the same chart of accounts in every company. It is not a consolidation: amounts stay in each company's currency and nothing is eliminated.",
   "faq.4.a": "Nothing is deleted. Your own workspaces stay in the list and run again as soon as a plan covers the user; templates keep running on Free.",
 
   "closing.title": "Start with the templates",
