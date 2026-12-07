@@ -14,210 +14,804 @@
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:locale" content="{{meta.locale}}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='6' fill='%230e7c86'/%3E%3Crect x='6' y='14' width='3.4' height='6' rx='1' fill='%23fff'/%3E%3Crect x='11.3' y='10' width='3.4' height='10' rx='1' fill='%23fff'/%3E%3Crect x='16.6' y='6' width='3.4' height='14' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 {{css}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg width="0" height="0" class="vh" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="6" fill="currentColor"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-drill" viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h5"/><path d="M14 13l6 6M20 14v5h-5"/></symbol>
-  <symbol id="i-open" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M8 13.5h4M8 16h7"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 6l10 6-10 6z"/></symbol>
+  <symbol id="i-cat-finance" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M3 18h18M12 4l9 4v2H3V8z"/></symbol>
+  <symbol id="i-cat-sales" viewBox="0 0 24 24"><path d="M4 19h16M5 15l4.5-4.5 3.5 3.5L19 8M15 8h4v4"/></symbol>
+  <symbol id="i-cat-inventory" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-cat-purchasing" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7zM9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-cat-production" viewBox="0 0 24 24"><path d="M3 20V10l6 4V10l6 4V5h6v15zM7 17h2M12 17h2M17 17h2"/></symbol>
+  <symbol id="i-cat-projects" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M10 12h7M7 15h5"/></symbol>
+  <symbol id="i-cat-service" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L4 17l3 3 4.8-4.8a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2-2z"/></symbol>
+  <symbol id="i-cat-management" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4" rx="1.5"/><rect x="13" y="10" width="7" height="10" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cat-system" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+  <symbol id="i-step-install" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-step-template" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
+  <symbol id="i-step-share" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16.5 3.6a3.5 3.5 0 0 1 0 6.8"/></symbol>
 </svg>
 
 <a class="skip" href="#content">{{nav.skip}}</a>
-<nav class="top"><div class="inner">
-  <a class="mark" href="{{root}}"><svg aria-hidden="true"><use href="#mark"/></svg>ALive Analysis</a>
-  <span class="links"><a href="#how">{{nav.how}}</a><a href="#features">{{nav.features}}</a><a href="#templates">{{nav.templates}}</a><a href="#security">{{nav.security}}</a><a class="keep" href="#prices">{{nav.prices}}</a><a href="{{root}}analysis/">{{nav.docs}}</a></span>
-  <span class="lang">{{langswitch}}</span>
-</div></nav>
+<div id="top-sentinel" aria-hidden="true"></div>
+
+<nav class="top" aria-label="Primary">
+  <div class="inner">
+    <a class="mark" href="{{root}}"><svg aria-hidden="true"><use href="#mark"/></svg><span>ALive Analysis</span></a>
+    <div class="links" id="primary-links">
+      <a href="#demos">{{nav.demos}}</a>
+      <a href="#templates">{{nav.templates}}</a>
+      <a href="#capabilities">{{nav.capabilities}}</a>
+      <a href="#compare">{{nav.compare}}</a>
+      <a href="#security">{{nav.security}}</a>
+      <a href="#ai">{{nav.ai}}</a>
+      <a href="#prices">{{nav.prices}}</a>
+      <a href="{{root}}analysis/">{{nav.docs}}</a>
+    </div>
+    <div class="nav-end">
+      <span class="lang">{{langswitch}}</span>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="{{nav.menu}}">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="inner">
+      <a href="#demos">{{nav.demos}}</a>
+      <a href="#templates">{{nav.templates}}</a>
+      <a href="#capabilities">{{nav.capabilities}}</a>
+      <a href="#compare">{{nav.compare}}</a>
+      <a href="#security">{{nav.security}}</a>
+      <a href="#ai">{{nav.ai}}</a>
+      <a href="#prices">{{nav.prices}}</a>
+      <a href="{{root}}analysis/">{{nav.docs}}</a>
+    </div>
+  </div>
+</nav>
 
 <main id="content">
-<header class="hero"><div class="inner">
-  <div>
-    <p class="eyebrow">{{hero.eyebrow}}</p>
-    <h1>{{hero.title}}</h1>
-    <p class="lead">{{hero.lead}}</p>
-    <div class="ctas">
+<header class="hero">
+  <div class="inner">
+    <div class="hero-copy">
+      <h1>{{hero.title}}</h1>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="hero-action">
+        <a class="btn" href="#templates">{{hero.cta}}</a>
+        <p class="hero-meta"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>{{hero.meta}}</span></p>
+      </div>
+    </div>
+
+    <div class="hero-stage" aria-roledescription="carousel" aria-label="{{hero.stage.label}}">
+      <div class="stage-controls">
+        <div class="seg-bar" role="tablist" aria-label="{{hero.stage.label}}">
+          <button type="button" role="tab" id="hero-tab-1" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">{{hero.stage.tab1}}</button>
+          <button type="button" role="tab" id="hero-tab-2" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">{{hero.stage.tab2}}</button>
+          <button type="button" role="tab" id="hero-tab-3" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">{{hero.stage.tab3}}</button>
+        </div>
+        <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="{{hero.stage.pause}}" data-label-play="{{hero.stage.play}}" aria-label="{{hero.stage.pause}}" title="{{hero.stage.pause}}">
+          <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+      <div class="stage-frame">
+        <div id="hero-panel-1" role="tabpanel" aria-labelledby="hero-tab-1">{{shot:ceo-dashboard|hero.shot}}</div>
+        <div id="hero-panel-2" role="tabpanel" aria-labelledby="hero-tab-2" hidden>{{shot:sheet|sheet.shot}}</div>
+        <div id="hero-panel-3" role="tabpanel" aria-labelledby="hero-tab-3" hidden>{{shot:query-designer|hero.stage.shot3}}</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="inner">
+    <h2 class="quote">{{pain.quote1}} <span>{{pain.quote2}}</span></h2>
+    <ul class="pain-grid">
+      <li>
+        <strong><s><span class="vh">{{pain.before}} </span>{{pain.1.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.1.new}}</strong>
+        <p>{{pain.1.text}}</p>
+      </li>
+      <li>
+        <strong><s><span class="vh">{{pain.before}} </span>{{pain.2.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.2.new}}</strong>
+        <p>{{pain.2.text}}</p>
+      </li>
+      <li>
+        <strong><s><span class="vh">{{pain.before}} </span>{{pain.3.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.3.new}}</strong>
+        <p>{{pain.3.text}}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="demos">
+  <div class="inner">
+    <div class="section-head">
+      <h2>{{demos.title}}</h2>
+      <p class="sub">{{demos.sub}}</p>
+    </div>
+    <div class="demo-theater">
+      <div class="seg-bar demo-tabs" role="tablist" aria-label="{{demos.tabs.label}}">
+        <button type="button" role="tab" id="demo-tab-slice" aria-selected="true" aria-controls="demo-panel-slice" data-tab-group="demo" data-tab-target="demo-panel-slice">{{demos.tab.slice}}</button>
+        <button type="button" role="tab" id="demo-tab-drill" aria-selected="false" aria-controls="demo-panel-drill" data-tab-group="demo" data-tab-target="demo-panel-drill">{{demos.tab.drill}}</button>
+        <button type="button" role="tab" id="demo-tab-context" aria-selected="false" aria-controls="demo-panel-context" data-tab-group="demo" data-tab-target="demo-panel-context">{{demos.tab.context}}</button>
+        <button type="button" role="tab" id="demo-tab-financial" aria-selected="false" aria-controls="demo-panel-financial" data-tab-group="demo" data-tab-target="demo-panel-financial">{{demos.tab.financial}}</button>
+      </div>
+
+      <div class="demo-stage">
+        <div id="demo-panel-slice" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-slice">
+          <h3>{{demos.title.slice}}</h3>
+          {{video:slice|vid.slice}}
+        </div>
+        <div id="demo-panel-drill" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-drill" hidden>
+          <h3>{{demos.title.drill}}</h3>
+          {{video:drill|vid.drill}}
+        </div>
+        <div id="demo-panel-context" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-context" hidden>
+          <h3>{{demos.title.context}}</h3>
+          {{video:context|vid.context}}
+        </div>
+        <div id="demo-panel-financial" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-financial" hidden>
+          <h3>{{demos.title.financial}}</h3>
+          {{video:financial-report|sources.shot}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block surface" id="templates">
+  <div class="inner">
+    <div class="split">
+      <div>
+        <h2>{{tpl.title}}</h2>
+        <p class="sub">{{tpl.sub}}</p>
+      </div>
+      {{shot:templates|tpl.shot}}
+    </div>
+
+    <div class="gallery">
+      {{thumb:tpl-ceo-dashboard|tpl.g.1}}
+      {{thumb:tpl-actual-vs-budget|tpl.g.2}}
+      {{thumb:tpl-aging|tpl.g.3}}
+      {{thumb:tpl-sales-analysis|tpl.g.4}}
+      {{thumb:tpl-sales-scorecard|tpl.g.5}}
+      {{thumb:tpl-abc-analysis|tpl.g.6}}
+      {{thumb:tpl-purchase-analysis|tpl.g.7}}
+      {{thumb:tpl-projects|tpl.g.8}}
+    </div>
+    <p class="note">{{tpl.g.note}}</p>
+
+    <div class="tpl-explorer">
+      <div class="seg-bar tpl-tabs" role="tablist" aria-label="{{tpl.filter.label}}">
+        <button type="button" role="tab" aria-selected="true" data-tpl-filter="all">{{tpl.filter.all}} <span class="tab-count">46</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="finance">{{tpl.cat.finance}} <span class="tab-count">{{count:tpl.list.finance}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="sales">{{tpl.cat.sales}} <span class="tab-count">{{count:tpl.list.sales}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="inventory">{{tpl.cat.inventory}} <span class="tab-count">{{count:tpl.list.inventory}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="purchasing">{{tpl.cat.purchasing}} <span class="tab-count">{{count:tpl.list.purchasing}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="production">{{tpl.cat.production}} <span class="tab-count">{{count:tpl.list.production}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="projects">{{tpl.cat.projects}} <span class="tab-count">{{count:tpl.list.projects}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="service">{{tpl.cat.service}} <span class="tab-count">{{count:tpl.list.service}}</span></button>
+        <button type="button" role="tab" aria-selected="false" data-tpl-filter="mgmt-system">{{tpl.filter.other}} <span class="tab-count">2</span></button>
+      </div>
+
+      <div class="tpl-directory" id="tpl-directory">
+        <div class="tpl-group" data-tpl-cat="finance">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-finance"/></svg><span>{{tpl.cat.finance}}</span></span><span class="tpl-count">{{count:tpl.list.finance}}</span></h3>
+          <ul>{{list:tpl.list.finance}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="sales">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-sales"/></svg><span>{{tpl.cat.sales}}</span></span><span class="tpl-count">{{count:tpl.list.sales}}</span></h3>
+          <ul>{{list:tpl.list.sales}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="inventory">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-inventory"/></svg><span>{{tpl.cat.inventory}}</span></span><span class="tpl-count">{{count:tpl.list.inventory}}</span></h3>
+          <ul>{{list:tpl.list.inventory}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="purchasing">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-purchasing"/></svg><span>{{tpl.cat.purchasing}}</span></span><span class="tpl-count">{{count:tpl.list.purchasing}}</span></h3>
+          <ul>{{list:tpl.list.purchasing}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="production">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-production"/></svg><span>{{tpl.cat.production}}</span></span><span class="tpl-count">{{count:tpl.list.production}}</span></h3>
+          <ul>{{list:tpl.list.production}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="projects">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-projects"/></svg><span>{{tpl.cat.projects}}</span></span><span class="tpl-count">{{count:tpl.list.projects}}</span></h3>
+          <ul>{{list:tpl.list.projects}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="service">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-service"/></svg><span>{{tpl.cat.service}}</span></span><span class="tpl-count">{{count:tpl.list.service}}</span></h3>
+          <ul>{{list:tpl.list.service}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="mgmt-system">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>{{tpl.cat.management}}</span></span><span class="tpl-count">{{count:tpl.list.management}}</span></h3>
+          <ul>{{list:tpl.list.management}}</ul>
+        </div>
+        <div class="tpl-group" data-tpl-cat="mgmt-system">
+          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>{{tpl.cat.system}}</span></span><span class="tpl-count">{{count:tpl.list.system}}</span></h3>
+          <ul>{{list:tpl.list.system}}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="capabilities">
+  <div class="inner">
+    <div class="section-head">
+      <h2>{{cap.title}}</h2>
+      <p class="sub">{{cap.sub}}</p>
+    </div>
+
+    <div class="cap-row split">
+      <div>
+        <h3>{{sheet.title}}</h3>
+        <p class="sub">{{sheet.lead}}</p>
+        <ul class="checks">{{checks:sheet.list}}</ul>
+        <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
+      </div>
+      {{shot:sheet|sheet.shot}}
+    </div>
+
+    <div class="cap-row split split-rev">
+      <div>
+        <h3>{{ext.title}}</h3>
+        <p class="sub">{{ext.lead}}</p>
+        <ul class="checks">{{checks:ext.list}}</ul>
+      </div>
+      {{shot:extension-fields|ext.shot}}
+    </div>
+
+    <div class="cap-row split">
+      <div>
+        <h3>{{scripts.title}}</h3>
+        <p class="sub">{{scripts.lead}}</p>
+        <ul class="checks">{{checks:scripts.list}}</ul>
+        <p class="more"><a href="{{root}}analysis/workspace-script-dataset.html">{{scripts.more}}</a></p>
+      </div>
+      {{shot:script-editor|scripts.shot}}
+    </div>
+
+    <div class="cap-row split split-rev">
+      <div>
+        <h3>{{sources.title}}</h3>
+        <p class="sub">{{sources.lead}}</p>
+        <ul class="checks">{{checks:sources.list}}</ul>
+        <p class="cap-action"><a class="btn" href="#demos" data-open-demo="demo-tab-financial"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></a></p>
+      </div>
+      {{shot:financial-report|sources.still}}
+    </div>
+  </div>
+</section>
+
+<section class="block surface" id="compare">
+  <div class="inner">
+    <div class="section-head">
+      <h2>{{compare.title}}</h2>
+      <p class="sub">{{compare.sub}}</p>
+    </div>
+    <div class="table-wrap">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th scope="col">{{compare.col.dim}}</th>
+            <th scope="col" class="col-alive">{{compare.col.alive}}</th>
+            <th scope="col">{{compare.col.bi}}</th>
+            <th scope="col">{{compare.col.excel}}</th>
+          </tr>
+        </thead>
+        <tbody>{{compare:compare.rows}}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="security" id="security">
+  <div class="inner sec-grid">
+    <div class="sec-intro">
+      <svg class="ico big" aria-hidden="true"><use href="#i-shield"/></svg>
+      <h2>{{sec.title}}</h2>
+      <p class="sub">{{sec.lead}}</p>
+      <p class="more"><a href="{{root}}analysis/workspace-permissions.html">{{sec.more}}</a></p>
+    </div>
+    <ul class="checks sec-list">{{checks:sec.list}}</ul>
+  </div>
+</section>
+
+<section class="block ai-band" id="ai">
+  <div class="inner">
+    <div class="split ai-split">
+      <div>
+        <h2>{{ai.title}}</h2>
+        <p class="sub">{{ai.lead}}</p>
+        <div class="ai-callout">
+          <p class="ai-callout-title">{{ai.plan.lead}}</p>
+          <p>{{ai.plan.body}}</p>
+        </div>
+        <ul class="checks">{{checks:ai.list}}</ul>
+        <div class="ai-actions">
+          <button type="button" class="btn" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ai.watch}}</span></button>
+          <a class="ai-doc-link" href="{{root}}ai/">{{ai.more}}</a>
+        </div>
+      </div>
+      <figure class="shot-fig">
+        <button type="button" class="ai-visual" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot}}" aria-label="{{ai.watch}}">
+          <svg viewBox="0 0 800 450" role="img" aria-label="{{ai.visual.alt}}">
+            <defs>
+              <radialGradient id="ai-glow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#149ba8" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#0b2c30" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="ai-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="1" fill="#a6c9cd" fill-opacity="0.18"/>
+              </pattern>
+            </defs>
+            <rect width="800" height="450" fill="#0b2c30"/>
+            <rect width="800" height="450" fill="url(#ai-dots)"/>
+            <rect width="800" height="450" fill="url(#ai-glow)"/>
+            <!-- Left: table & field metadata schema cards -->
+            <g stroke="#a6c9cd" stroke-opacity="0.38" stroke-width="1.5">
+              <rect x="64" y="88" width="196" height="122" rx="10" fill="#103a3f"/>
+              <line x1="64" y1="124" x2="260" y2="124"/>
+              <rect x="64" y="240" width="196" height="122" rx="10" fill="#103a3f"/>
+              <line x1="64" y1="276" x2="260" y2="276"/>
+            </g>
+            <g fill="#a6c9cd">
+              <rect x="82" y="101" width="76" height="10" rx="5" fill-opacity="0.85"/>
+              <rect x="82" y="140" width="118" height="8" rx="4" fill-opacity="0.45"/>
+              <rect x="82" y="160" width="96" height="8" rx="4" fill-opacity="0.35"/>
+              <rect x="82" y="180" width="134" height="8" rx="4" fill-opacity="0.35"/>
+              <rect x="82" y="253" width="92" height="10" rx="5" fill-opacity="0.85"/>
+              <rect x="82" y="292" width="110" height="8" rx="4" fill-opacity="0.45"/>
+              <rect x="82" y="312" width="138" height="8" rx="4" fill-opacity="0.35"/>
+              <rect x="82" y="332" width="88" height="8" rx="4" fill-opacity="0.35"/>
+            </g>
+            <!-- Connectors through metadata shield + AI spark -->
+            <path d="M260 149 C308 149 318 225 348 225" fill="none" stroke="#4bc2cd" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M260 301 C308 301 318 225 348 225" fill="none" stroke="#4bc2cd" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M452 225 L532 225" fill="none" stroke="#4bc2cd" stroke-width="2"/>
+            <!-- Center AI Shield + Spark -->
+            <circle cx="400" cy="225" r="56" fill="#0e7c86" fill-opacity="0.24" stroke="#4bc2cd" stroke-opacity="0.55" stroke-width="1.5"/>
+            <path d="M400 175 L440 192 V222 C440 248 423 270 400 280 C377 270 360 248 360 222 V192 Z" fill="#0e7c86" stroke="#f4fafa" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M400 202 C402 216 408 222 422 224 C408 226 402 232 400 246 C398 232 392 226 378 224 C392 222 398 216 400 202 Z" fill="#f4fafa"/>
+            <!-- Right: generated workspace blueprint -->
+            <rect x="532" y="88" width="204" height="274" rx="12" fill="#103a3f" stroke="#a6c9cd" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="550" y="108" width="78" height="44" rx="6" fill="#0e7c86" fill-opacity="0.55" stroke="#4bc2cd" stroke-opacity="0.5"/>
+            <rect x="638" y="108" width="80" height="44" rx="6" fill="#0e7c86" fill-opacity="0.35" stroke="#a6c9cd" stroke-opacity="0.3"/>
+            <rect x="560" y="120" width="38" height="8" rx="4" fill="#f4fafa" fill-opacity="0.85"/>
+            <rect x="648" y="120" width="42" height="8" rx="4" fill="#a6c9cd" fill-opacity="0.7"/>
+            <!-- Mini bar chart inside generated workspace -->
+            <rect x="550" y="168" width="168" height="104" rx="8" fill="#0b2c30" stroke="#a6c9cd" stroke-opacity="0.22"/>
+            <rect x="572" y="218" width="18" height="38" rx="3" fill="#4bc2cd"/>
+            <rect x="602" y="196" width="18" height="60" rx="3" fill="#0e7c86"/>
+            <rect x="632" y="208" width="18" height="48" rx="3" fill="#4bc2cd"/>
+            <rect x="662" y="186" width="18" height="70" rx="3" fill="#f4fafa" fill-opacity="0.9"/>
+            <!-- Mini grid rows -->
+            <rect x="550" y="286" width="168" height="58" rx="8" fill="#0b2c30" stroke="#a6c9cd" stroke-opacity="0.22"/>
+            <rect x="564" y="300" width="140" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.55"/>
+            <rect x="564" y="316" width="116" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.35"/>
+            <rect x="564" y="330" width="130" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.25"/>
+          </svg>
+        </button>
+        <figcaption>{{ai.shot}}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block surface" id="prices">
+  <div class="inner">
+    <div class="section-head">
+      <h2>{{prices.title}}</h2>
+      <p class="sub">{{prices.sub}}</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <div class="price-head">
+          <h3>Free</h3>
+          <p class="price-sub">{{prices.free.sub}}</p>
+        </div>
+        <div class="amount">$0</div>
+        <ul class="checks">{{checks:prices.free.list}}</ul>
+      </div>
+      <div class="price main">
+        <div class="price-head">
+          <h3>Pro</h3>
+          <p class="price-sub">{{prices.pro.sub}}</p>
+        </div>
+        <div class="amount">$9 <small>{{prices.per}}</small></div>
+        <ul class="checks">{{checks:prices.pro.list}}</ul>
+      </div>
+      <div class="price">
+        <div class="price-head">
+          <h3>Pro + AI</h3>
+          <p class="price-sub">{{prices.ai.sub}}</p>
+        </div>
+        <div class="amount">$14 <small>{{prices.per}}</small></div>
+        <ul class="checks">{{checks:prices.ai.list}}</ul>
+        <p class="card-note">{{prices.ai.note}}</p>
+      </div>
+    </div>
+    <p class="note">{{prices.note}}</p>
+
+    <div class="faq">
+      <h3>{{faq.title}}</h3>
+      <details><summary>{{faq.1.q}}</summary><p>{{faq.1.a}}</p></details>
+      <details><summary>{{faq.2.q}}</summary><p>{{faq.2.a}}</p></details>
+      <details><summary>{{faq.3.q}}</summary><p>{{faq.3.a}}</p></details>
+      <details><summary>{{faq.4.q}}</summary><p>{{faq.4.a}}</p></details>
+      <details><summary>{{faq.5.q}}</summary><p>{{faq.5.a}}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="block start-band" id="start">
+  <div class="inner">
+    <div class="section-head">
+      <h2>{{how.title}}</h2>
+      <p class="sub">{{how.sub}}</p>
+    </div>
+    <ol class="steps">
+      <li class="step-card">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">1</span>
+          <svg class="ico step-ico" aria-hidden="true"><use href="#i-step-install"/></svg>
+        </div>
+        <h3>{{how.1.title}}</h3>
+        <p>{{how.1.text}}</p>
+      </li>
+      <li class="step-card">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">2</span>
+          <svg class="ico step-ico" aria-hidden="true"><use href="#i-step-template"/></svg>
+        </div>
+        <h3>{{how.2.title}}</h3>
+        <p>{{how.2.text}}</p>
+      </li>
+      <li class="step-card">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">3</span>
+          <svg class="ico step-ico" aria-hidden="true"><use href="#i-step-share"/></svg>
+        </div>
+        <h3>{{how.3.title}}</h3>
+        <p>{{how.3.text}}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="block surface closing">
+  <div class="inner">
+    <h2>{{closing.title}}</h2>
+    <p class="sub">{{closing.sub}}</p>
+    <div class="closing-action">
       <a class="btn" href="{{root}}analysis/">{{cta.docs}}</a>
-      <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>{{cta.appsource}}</span>
+      <p class="hero-meta">{{cta.appsource}}</p>
     </div>
-    <p class="free"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>{{hero.free}}</p>
   </div>
-  {{shot:ceo-dashboard|hero.shot}}
-</div></header>
-
-<section class="pain"><div class="inner">
-  <h2 class="vh">{{pain.label}}</h2>
-  <p class="quote">{{pain.quote1}} <span>{{pain.quote2}}</span></p>
-  <ul>
-    <li><strong><s><span class="vh">{{pain.before}} </span>{{pain.1.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.1.new}}</strong><p>{{pain.1.text}}</p></li>
-    <li><strong><s><span class="vh">{{pain.before}} </span>{{pain.2.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.2.new}}</strong><p>{{pain.2.text}}</p></li>
-    <li><strong><s><span class="vh">{{pain.before}} </span>{{pain.3.old}}</s> <span class="vh">{{pain.now}} </span>{{pain.3.new}}</strong><p>{{pain.3.text}}</p></li>
-  </ul>
-</div></section>
-
-<section class="block" id="how"><div class="inner">
-  <h2>{{how.title}}</h2>
-  <p class="sub">{{how.sub}}</p>
-  <ol class="steps">
-    <li><h3>{{how.1.title}}</h3><p>{{how.1.text}}</p></li>
-    <li><h3>{{how.2.title}}</h3><p>{{how.2.text}}</p></li>
-    <li><h3>{{how.3.title}}</h3><p>{{how.3.text}}</p></li>
-  </ol>
-</div></section>
-
-<section class="block alt" id="templates"><div class="inner">
-  <div class="split">
-    <div>
-      <h2>{{tpl.title}}</h2>
-      <p class="sub">{{tpl.sub}}</p>
-    </div>
-    {{shot:templates|tpl.shot}}
-  </div>
-  <div class="gallery">
-    {{thumb:tpl-ceo-dashboard|tpl.g.1}}
-    {{thumb:tpl-actual-vs-budget|tpl.g.2}}
-    {{thumb:tpl-aging|tpl.g.3}}
-    {{thumb:tpl-sales-analysis|tpl.g.4}}
-    {{thumb:tpl-sales-scorecard|tpl.g.5}}
-    {{thumb:tpl-abc-analysis|tpl.g.6}}
-    {{thumb:tpl-purchase-analysis|tpl.g.7}}
-    {{thumb:tpl-projects|tpl.g.8}}
-  </div>
-  <p class="price-note">{{tpl.g.note}}</p>
-  <div class="cats">
-    <div><details class="cat" open><summary>{{tpl.cat.management}} <span class="count">{{count:tpl.list.management}}</span></summary><ul>{{list:tpl.list.management}}</ul></details><details class="cat" open><summary>{{tpl.cat.system}} <span class="count">{{count:tpl.list.system}}</span></summary><ul>{{list:tpl.list.system}}</ul></details></div>
-    <div><details class="cat" open><summary>{{tpl.cat.finance}} <span class="count">{{count:tpl.list.finance}}</span></summary><ul>{{list:tpl.list.finance}}</ul></details></div>
-    <div><details class="cat" open><summary>{{tpl.cat.sales}} <span class="count">{{count:tpl.list.sales}}</span></summary><ul>{{list:tpl.list.sales}}</ul></details></div>
-    <div><details class="cat" open><summary>{{tpl.cat.purchasing}} <span class="count">{{count:tpl.list.purchasing}}</span></summary><ul>{{list:tpl.list.purchasing}}</ul></details><details class="cat" open><summary>{{tpl.cat.inventory}} <span class="count">{{count:tpl.list.inventory}}</span></summary><ul>{{list:tpl.list.inventory}}</ul></details></div>
-    <div><details class="cat" open><summary>{{tpl.cat.production}} <span class="count">{{count:tpl.list.production}}</span></summary><ul>{{list:tpl.list.production}}</ul></details><details class="cat" open><summary>{{tpl.cat.projects}} <span class="count">{{count:tpl.list.projects}}</span></summary><ul>{{list:tpl.list.projects}}</ul></details><details class="cat" open><summary>{{tpl.cat.service}} <span class="count">{{count:tpl.list.service}}</span></summary><ul>{{list:tpl.list.service}}</ul></details></div>
-  </div>
-</div></section>
-
-<section class="block" id="features"><div class="inner">
-  <h2>{{feat.title}}</h2>
-  <p class="sub">{{feat.sub}}</p>
-  <div class="videos">
-    {{video:slice|vid.slice}}
-    {{video:drill|vid.drill}}
-    {{video:context|vid.context}}
-  </div>
-  <div class="cards two">
-    <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><h3>{{feat.3.title}}</h3><p>{{feat.3.text}}</p></div>
-    <div class="card"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg><h3>{{feat.5.title}}</h3><p>{{feat.5.text}}</p></div>
-  </div>
-</div></section>
-
-<section class="block alt" id="sheet"><div class="inner split">
-  <div>
-    <h2>{{sheet.title}}</h2>
-    <p class="sub">{{sheet.lead}}</p>
-    <ul class="checks">{{checks:sheet.list}}</ul>
-    <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
-  </div>
-  {{shot:sheet|sheet.shot}}
-</div></section>
-
-<section class="block" id="roles"><div class="inner split">
-  <div><h2>{{roles.admin.title}}</h2><ul class="checks">{{checks:roles.admin.list}}</ul></div>
-  {{video:design|roles.shot}}
-</div></section>
-
-<section class="block alt" id="extensions"><div class="inner split">
-  <div>
-    <p class="eyebrow">{{ext.eyebrow}}</p>
-    <h2>{{ext.title}}</h2>
-    <p class="sub">{{ext.lead}}</p>
-    <ul class="checks">{{checks:ext.list}}</ul>
-  </div>
-  {{shot:extension-fields|ext.shot}}
-</div></section>
-
-<section class="block" id="scripts"><div class="inner split">
-  <div>
-    <p class="eyebrow">{{ext.eyebrow}}</p>
-    <h2>{{scripts.title}}</h2>
-    <p class="sub">{{scripts.lead}}</p>
-    <ul class="checks">{{checks:scripts.list}}</ul>
-    <p class="more"><a href="{{root}}analysis/workspace-script-dataset.html">{{scripts.more}}</a></p>
-  </div>
-  {{shot:script-editor|scripts.shot}}
-</div></section>
-
-<section class="security" id="security"><div class="inner">
-  <svg class="ico big" aria-hidden="true"><use href="#i-shield"/></svg>
-  <h2>{{sec.title}}</h2>
-  <p class="sub">{{sec.lead}}</p>
-  <ul class="checks">{{checks:sec.list}}</ul>
-  <p class="more"><a href="{{root}}analysis/workspace-permissions.html">{{sec.more}}</a></p>
-</div></section>
-
-<section class="block" id="ai"><div class="inner split">
-  <div>
-    <p class="eyebrow">{{ai.eyebrow}}</p>
-    <h2>{{ai.title}}</h2>
-    <p class="sub">{{ai.lead}}</p>
-    <ul class="checks">{{checks:ai.list}}</ul>
-  </div>
-  {{video:ai|ai.shot}}
-</div></section>
-
-<section class="block alt" id="prices"><div class="inner">
-  <h2>{{prices.title}}</h2>
-  <p class="sub">{{prices.sub}}</p>
-  <div class="prices">
-    <div class="price"><h3>Free</h3><div class="amount">$0</div><ul class="checks">{{checks:prices.free.list}}</ul></div>
-    <div class="price main"><h3>Pro <em>{{prices.pro.badge}}</em></h3><div class="amount">$9 <small>{{prices.per}}</small></div><ul class="checks">{{checks:prices.pro.list}}</ul></div>
-    <div class="price"><h3>Pro + AI</h3><div class="amount">$14 <small>{{prices.per}}</small></div><ul class="checks">{{checks:prices.ai.list}}</ul><p class="card-note">{{prices.ai.note}}</p></div>
-  </div>
-  <p class="price-note">{{prices.note}}</p>
-  <div class="faq">
-    <h3>{{faq.title}}</h3>
-    <details><summary>{{faq.1.q}}</summary><p>{{faq.1.a}}</p></details>
-    <details><summary>{{faq.2.q}}</summary><p>{{faq.2.a}}</p></details>
-    <details><summary>{{faq.3.q}}</summary><p>{{faq.3.a}}</p></details>
-    <details><summary>{{faq.4.q}}</summary><p>{{faq.4.a}}</p></details>
-    <details><summary>{{faq.5.q}}</summary><p>{{faq.5.a}}</p></details>
-  </div>
-</div></section>
-
-<section class="block closing"><div class="inner">
-  <h2>{{closing.title}}</h2>
-  <p class="sub">{{closing.sub}}</p>
-  <div class="ctas">
-    <a class="btn" href="{{root}}analysis/">{{cta.docs}}</a>
-    <span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>{{cta.appsource}}</span>
-  </div>
-</div></section>
+</section>
 </main>
 
-<footer><div class="inner">
-  <span>{{footer.by}}</span>
-  <a href="{{root}}analysis/">{{nav.docs}}</a>
-  <a href="{{root}}help/">{{footer.help}}</a>
-  <span>{{langswitch}}</span>
-  <small>{{footer.tm}}</small>
-</div></footer>
+<footer>
+  <div class="inner">
+    <span>{{footer.by}}</span>
+    <a href="{{root}}analysis/">{{nav.docs}}</a>
+    <a href="{{root}}help/">{{footer.help}}</a>
+    <span class="lang">{{langswitch}}</span>
+    <small>{{footer.tm}}</small>
+  </div>
+</footer>
+
+<dialog id="lightbox" class="lightbox" aria-label="{{ui.zoom}}">
+  <div class="lb-bar">
+    <p class="lb-caption" id="lb-caption"></p>
+    <div class="lb-controls">
+      <span class="lb-counter" id="lb-counter" hidden></span>
+      <button type="button" class="lb-btn" id="lb-prev" aria-label="{{ui.prev}}" hidden><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button type="button" class="lb-btn" id="lb-next" aria-label="{{ui.next}}" hidden><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="{{ui.close}}"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <img id="lb-img" src="" alt="">
+  </div>
+</dialog>
+
+<dialog id="video-modal" class="lightbox video-modal" aria-label="{{ai.watch}}">
+  <div class="lb-bar">
+    <p class="lb-caption" id="vm-caption"></p>
+    <div class="lb-controls">
+      <button type="button" class="lb-btn" id="vm-close" aria-label="{{ui.close}}"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <video id="vm-video" width="1600" height="900" controls playsinline></video>
+  </div>
+</dialog>
+
 <script>
-// Template groups start open (the full list); on a phone they start folded, the counts in view.
-if (matchMedia('(max-width: 30em)').matches) document.querySelectorAll('details.cat').forEach(d => { d.open = false; });
-// Clips play while on screen, unless the reader asked for less motion or paused one.
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-const seen = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
-  if (isIntersecting && !still.matches && !v.dataset.paused) v.play().catch(() => {});
-  else if (!isIntersecting && !v.paused) { v.ours = true; v.pause(); }
-}), { threshold: 0.5 });
-document.querySelectorAll('video[data-auto]').forEach(v => {
-  v.addEventListener('pause', () => { if (!v.ours) v.dataset.paused = '1'; v.ours = false; });
-  v.addEventListener('play', () => { delete v.dataset.paused; });
-  seen.observe(v);
-});
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 1. Sticky header surface separation on scroll
+  const nav = document.querySelector('nav.top');
+  const sentinel = document.getElementById('top-sentinel');
+  if (nav && sentinel) {
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-scrolled', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
+  }
+
+  // 2. Scroll-spy active nav link
+  const navLinks = [...document.querySelectorAll('nav.top .links a[href^="#"]')];
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (sections.length) {
+    const spy = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === id ? 'location' : 'false'));
+        }
+      }
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(s => spy.observe(s));
+  }
+
+  // 3. Mobile menu drawer
+  const menuBtn = document.querySelector('.nav-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      drawer.hidden = true;
+    }));
+  }
+
+  // 4. Segmented tablists (Hero Carousel & Live Demos)
+  const heroStage = document.querySelector('.hero-stage');
+  const heroTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="hero"]')];
+  const heroPauseBtn = document.getElementById('hero-pause');
+  let heroIdx = 0;
+  let heroManualPause = still.matches;
+  let heroHover = false;
+  let heroFocus = false;
+  let heroModal = false;
+  let heroInView = true;
+  let heroTimer = 0;
+
+  function selectTab(group, tab) {
+    const tabs = [...document.querySelectorAll(`[role="tab"][data-tab-group="${group}"]`)];
+    tabs.forEach((t, i) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      const panel = document.getElementById(t.dataset.tabTarget);
+      if (panel) panel.hidden = !selected;
+      if (group === 'hero' && selected) heroIdx = i;
+    });
+  }
+
+  function updateHeroPauseBtn() {
+    if (!heroPauseBtn) return;
+    heroPauseBtn.setAttribute('aria-pressed', String(heroManualPause));
+    const label = heroManualPause ? heroPauseBtn.dataset.labelPlay : heroPauseBtn.dataset.labelPause;
+    heroPauseBtn.setAttribute('aria-label', label);
+    heroPauseBtn.setAttribute('title', label);
+    const use = heroPauseBtn.querySelector('use');
+    if (use) use.setAttribute('href', heroManualPause ? '#i-play' : '#i-pause');
+  }
+
+  function syncHeroCarousel() {
+    if (!heroStage || !heroTabs.length) return;
+    const held = !heroManualPause && (heroHover || heroFocus || heroModal || !heroInView);
+    heroStage.classList.toggle('is-paused', heroManualPause);
+    heroStage.classList.toggle('is-hold', held);
+    clearTimeout(heroTimer);
+    heroTimer = 0;
+    if (!heroManualPause && !held) {
+      heroTimer = setTimeout(() => {
+        const next = heroTabs[(heroIdx + 1) % heroTabs.length];
+        selectTab('hero', next);
+        syncHeroCarousel();
+      }, 5500);
+    }
+  }
+
+  if (heroStage && heroTabs.length) {
+    updateHeroPauseBtn();
+    if (heroPauseBtn) {
+      heroPauseBtn.addEventListener('click', () => {
+        heroManualPause = !heroManualPause;
+        updateHeroPauseBtn();
+        syncHeroCarousel();
+      });
+    }
+    heroStage.addEventListener('mouseenter', () => { heroHover = true; syncHeroCarousel(); });
+    heroStage.addEventListener('mouseleave', () => { heroHover = false; syncHeroCarousel(); });
+    heroStage.addEventListener('focusin', e => {
+      if (e.target && e.target.matches(':focus-visible')) { heroFocus = true; syncHeroCarousel(); }
+    });
+    heroStage.addEventListener('focusout', e => {
+      if (!heroStage.contains(e.relatedTarget)) { heroFocus = false; syncHeroCarousel(); }
+    });
+    new IntersectionObserver(([e]) => {
+      heroInView = e.isIntersecting;
+      syncHeroCarousel();
+    }, { threshold: 0.25 }).observe(heroStage);
+    syncHeroCarousel();
+  }
+
+  const demoStage = document.querySelector('.demo-stage');
+  let demoInView = false;
+  function pauseAllDemos() {
+    document.querySelectorAll('video[data-demo-video]').forEach(v => {
+      if (!v.paused) { v.ours = true; v.pause(); }
+    });
+  }
+  function syncActiveDemo() {
+    const activeVideo = document.querySelector('.demo-panel:not([hidden]) video[data-demo-video]');
+    if (!activeVideo) return;
+    if (demoInView && !still.matches && !activeVideo.dataset.paused) {
+      activeVideo.play().catch(() => {});
+    } else if (!demoInView && !activeVideo.paused) {
+      activeVideo.ours = true;
+      activeVideo.pause();
+    }
+  }
+  document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const group = tab.dataset.tabGroup;
+      const targetId = tab.dataset.tabTarget;
+      selectTab(group, tab);
+      if (group === 'hero') syncHeroCarousel();
+      if (group === 'demo') {
+        pauseAllDemos();
+        const nextPanel = document.getElementById(targetId);
+        const v = nextPanel?.querySelector('video[data-demo-video]');
+        if (v) { delete v.dataset.paused; v.currentTime = 0; }
+        syncActiveDemo();
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-open-demo]').forEach(link => {
+    link.addEventListener('click', () => {
+      const tab = document.getElementById(link.dataset.openDemo);
+      if (tab) tab.click();
+    });
+  });
+
+  if (demoStage) {
+    new IntersectionObserver(([e]) => {
+      demoInView = e.isIntersecting;
+      syncActiveDemo();
+    }, { threshold: 0.35 }).observe(demoStage);
+  }
+  document.querySelectorAll('video[data-demo-video]').forEach(v => {
+    v.addEventListener('pause', () => { if (!v.ours) v.dataset.paused = '1'; v.ours = false; });
+    v.addEventListener('play', () => { delete v.dataset.paused; });
+    if (!v.closest('.demo-stage')) {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !still.matches && !v.dataset.paused) v.play().catch(() => {});
+        else if (!e.isIntersecting && !v.paused) { v.ours = true; v.pause(); }
+      }, { threshold: 0.4 }).observe(v);
+    }
+  });
+
+  // 5. Template explorer category filter
+  const tplTabs = [...document.querySelectorAll('[data-tpl-filter]')];
+  const tplDir = document.getElementById('tpl-directory');
+  const tplGroups = [...document.querySelectorAll('.tpl-group[data-tpl-cat]')];
+  tplTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.tplFilter;
+      tplTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      tplGroups.forEach(g => { g.hidden = cat !== 'all' && g.dataset.tplCat !== cat; });
+      if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
+    });
+  });
+
+  // 6. Accessible screenshot lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCap = document.getElementById('lb-caption');
+  const lbCount = document.getElementById('lb-counter');
+  const lbPrev = document.getElementById('lb-prev');
+  const lbNext = document.getElementById('lb-next');
+  const lbClose = document.getElementById('lb-close');
+  const galleryTriggers = [...document.querySelectorAll('[data-lightbox-group="gallery"]')];
+  let activeList = [];
+  let activeIdx = -1;
+  let lastTrigger = null;
+
+  function renderLightbox(idx) {
+    const trigger = activeList[idx];
+    if (!trigger) return;
+    activeIdx = idx;
+    lbImg.src = trigger.dataset.lightboxSrc;
+    lbImg.alt = trigger.dataset.lightboxCaption || '';
+    lbCap.textContent = trigger.dataset.lightboxCaption || '';
+    const multi = activeList.length > 1;
+    lbPrev.hidden = !multi;
+    lbNext.hidden = !multi;
+    lbCount.hidden = !multi;
+    if (multi) lbCount.textContent = `${idx + 1} / ${activeList.length}`;
+  }
+
+  if (lb && lbImg) {
+    document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lastTrigger = btn;
+        activeList = btn.dataset.lightboxGroup === 'gallery' ? galleryTriggers : [btn];
+        renderLightbox(Math.max(0, activeList.indexOf(btn)));
+        heroModal = true;
+        syncHeroCarousel();
+        lb.showModal();
+      });
+    });
+    lbPrev.addEventListener('click', () => renderLightbox((activeIdx - 1 + activeList.length) % activeList.length));
+    lbNext.addEventListener('click', () => renderLightbox((activeIdx + 1) % activeList.length));
+    lbClose.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', e => {
+      if (activeList.length > 1 && e.key === 'ArrowLeft') renderLightbox((activeIdx - 1 + activeList.length) % activeList.length);
+      if (activeList.length > 1 && e.key === 'ArrowRight') renderLightbox((activeIdx + 1) % activeList.length);
+    });
+    lb.addEventListener('close', () => {
+      lbImg.removeAttribute('src');
+      heroModal = false;
+      syncHeroCarousel();
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
+  // 7. Accessible video modal for ALive AI
+  const vm = document.getElementById('video-modal');
+  const vmVid = document.getElementById('vm-video');
+  const vmCap = document.getElementById('vm-caption');
+  const vmClose = document.getElementById('vm-close');
+  let lastVideoTrigger = null;
+
+  if (vm && vmVid) {
+    document.querySelectorAll('[data-video-src]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lastVideoTrigger = btn;
+        vmVid.src = btn.dataset.videoSrc;
+        vmVid.poster = btn.dataset.videoPoster || '';
+        vmCap.textContent = btn.dataset.videoCaption || '';
+        heroModal = true;
+        syncHeroCarousel();
+        vm.showModal();
+        if (!still.matches) vmVid.play().catch(() => {});
+      });
+    });
+    vmClose.addEventListener('click', () => vm.close());
+    vm.addEventListener('click', e => { if (e.target === vm) vm.close(); });
+    vm.addEventListener('close', () => {
+      vmVid.pause();
+      vmVid.removeAttribute('src');
+      vmVid.removeAttribute('poster');
+      vmVid.load();
+      heroModal = false;
+      syncHeroCarousel();
+      if (lastVideoTrigger) lastVideoTrigger.focus();
+    });
+  }
+})();
 </script>
 </body>
 </html>
