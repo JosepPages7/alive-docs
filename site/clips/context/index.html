@@ -24,7 +24,6 @@
         height: 100%;
         overflow: hidden;
       }
-      /* the camera: punch-ins move this wrapper, never the timed videos */
       #cam {
         position: absolute;
         inset: 0;
@@ -41,40 +40,28 @@
   </head>
   <body>
     <!--
-      Landing page clip "context": a workspace opened from a customer card (bcserver CRONUS).
-      Source: site/footage/context-take.mp4 from 0:00.5, downscaled to assets/context.mp4.
-      Part A (take 0:01-0:18, at 1.5x): Adatum's card, Related > ALive Workspaces, the list
-        for Customer 10000, Sales analysis, its run dialog, OK.
-      Part B (take 0:18-0:25.1, real speed; it ends before the mouse reaches the top bar): Sales analysis with the customer in the context chip.
+      Landing page clip "context": continuous end-to-end flow from Vendor 30000 card (bcserver CRONUS).
+      Source: site/footage/financial-open-in-context.mkv (3840x2160 yuv444p), 3.5s-52.7s at 1.2x (41.0s).
+      No jump cuts, no camera pans: Vendors -> Vendor Card 30000 -> Related > ALive Workspaces -> Purchase analysis ->
+      Main page -> What we buy page -> maximize pivot & Show source rows -> BC Item 1920-S -> close back to Vendors.
     -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="18.4"
+      data-duration="41"
       data-width="1920"
       data-height="1080"
     >
-      <div id="cam" data-layout-allow-overflow>
+      <div id="cam">
         <video
-          id="part-a"
+          id="take"
           class="clip take"
           src="assets/context.mp4"
           data-start="0"
-          data-duration="11.3"
-          data-media-start="0.5"
-          data-playback-rate="1.5"
-          data-track-index="0"
-          muted
-          playsinline
-        ></video>
-        <video
-          id="part-b"
-          class="clip take"
-          src="assets/context.mp4"
-          data-start="11.3"
-          data-duration="7.1"
-          data-media-start="17.5"
+          data-duration="41"
+          data-media-start="3.5"
+          data-playback-rate="1.2"
           data-track-index="0"
           muted
           playsinline
@@ -82,13 +69,8 @@
       </div>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // A push that keeps the point of interest in place: x/y = (point - centre) * (1 - scale).
-      const push = (px, py, s) => ({ scale: s, x: (px - 960) * (1 - s), y: (py - 540) * (1 - s) });
-      const rest = { scale: 1, x: 0, y: 0 };
-      // the workspace is open: lean in on its title and the context chip, then back out
-      tl.fromTo("#cam", rest, { ...push(420, 170, 1.18), duration: 0.9, ease: "power2.inOut" }, 12.2)
-        .to("#cam", { ...rest, duration: 0.8, ease: "power2.inOut" }, 16.8);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

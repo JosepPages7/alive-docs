@@ -41,18 +41,20 @@
   </head>
   <body>
     <!--
-      Landing page clip "slice": the CEO dashboard (bcserver CRONUS, Fiscal year).
-      Source: site/footage/slice-take.mp4, 0:02-0:16, downscaled to assets/slice.mp4.
-      1.5 s  click on January in "Monthly sales & margin": every KPI and chart follows
-      5.5 s  cleared
-      8.5 s  click on April in "Result vs budget by month"
-      11.5 s cleared
+      Landing page clip "slice": the CEO dashboard (bcserver CRONUS).
+      Source: site/footage/financial-cross-filtering.mkv (3840x2160 yuv444p), 6.5s-31.1s at 1.2x.
+      0.0-1.2 s  Overview unfiltered
+      1.2-6.2 s  Click 2026-10 bar: every KPI, chart and pivot cross-filters
+      6.2-8.2 s  Cleared, then click 2026-10 and open context menu
+      8.2-11.2 s Drill through -> Sales
+      11.2-17.5s Sales page filtered to 2026-10
+      17.5-20.5s Back to Overview and clear filter
     -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="14"
+      data-duration="20.5"
       data-width="1920"
       data-height="1080"
     >
@@ -62,7 +64,9 @@
           class="clip"
           src="assets/slice.mp4"
           data-start="0"
-          data-duration="14"
+          data-duration="20.5"
+          data-media-start="6.5"
+          data-playback-rate="1.2"
           data-track-index="0"
           muted
           playsinline
@@ -70,16 +74,13 @@
       </div>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // A 12 % push that keeps the clicked chart in place: x/y = (point - centre) * (1 - scale).
       const push = (px, py, s) => ({ scale: s, x: (px - 960) * (1 - s), y: (py - 540) * (1 - s) });
       const rest = { scale: 1, x: 0, y: 0 };
-      const leftChart = push(518, 756, 1.12);
-      const rightChart = push(1440, 756, 1.12);
-      tl.fromTo("#cam", rest, { ...leftChart, duration: 0.8, ease: "power2.inOut" }, 0.6)
-        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 4.6)
-        .to("#cam", { ...rightChart, duration: 0.8, ease: "power2.inOut" }, 7.6)
-        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 10.6);
+      const drillFocus = push(1060, 760, 1.1);
+      tl.fromTo("#cam", rest, { ...drillFocus, duration: 0.7, ease: "power2.inOut" }, 8.2)
+        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 10.8);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
