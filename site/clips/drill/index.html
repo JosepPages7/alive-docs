@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f3f3f3;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      /* the camera: punch-ins move this wrapper, never the timed videos */
+      #cam {
+        position: absolute;
+        inset: 0;
+      }
+      .take {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Landing page clip "drill": from a figure to the record behind it (bcserver CRONUS).
+      Source: site/footage/slice-take.mp4 0:20-0:53, downscaled to assets/drill.mp4.
+      Part A (0:20.0-0:28.5 of the take): right-click Adatum's bar in Top 10 customers,
+        Drill through > Profit & loss: the page opens filtered to Adatum.
+      Part B (0:42.0-0:52.5): double-click an income statement row, its source rows show;
+        double-click account 7170: BC's G/L Account List, then the G/L Account Card.
+      The 13 s between them stay on the same Profit & loss page, so the cut is a hard cut.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="19"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="cam" data-layout-allow-overflow>
+        <video
+          id="part-a"
+          class="clip take"
+          src="assets/drill.mp4"
+          data-start="0"
+          data-duration="8.5"
+          data-media-start="0"
+          data-track-index="0"
+          muted
+          playsinline
+        ></video>
+        <video
+          id="part-b"
+          class="clip take"
+          src="assets/drill.mp4"
+          data-start="8.5"
+          data-duration="10.5"
+          data-media-start="22"
+          data-track-index="0"
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // A push that keeps the point of interest in place: x/y = (point - centre) * (1 - scale).
+      const push = (px, py, s) => ({ scale: s, x: (px - 960) * (1 - s), y: (py - 540) * (1 - s) });
+      const rest = { scale: 1, x: 0, y: 0 };
+      tl.fromTo("#cam", rest, { ...push(780, 190, 1.15), duration: 0.8, ease: "power2.inOut" }, 0.3)
+        // back out before the Profit & loss page opens (about 6.5 s)
+        .to("#cam", { ...rest, duration: 0.8, ease: "power2.inOut" }, 5.2)
+        // the source rows appear at the bottom (about 9.5 s)
+        .to("#cam", { ...push(420, 820, 1.12), duration: 0.8, ease: "power2.inOut" }, 9.6)
+        // back out before Business Central's own pages open (about 13.5 s)
+        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 12.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
