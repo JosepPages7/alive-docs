@@ -198,8 +198,8 @@
   "how.2.text": "Empiece con una de las 46 plantillas o diseñe la suya en el ALive Workspace Studio.",
   "how.3.title": "Compártalo con su equipo",
   "how.3.text": "Asigne cada Workspace a los conjuntos de permisos que deben verlo.",
-  "compat.editions.title": "Ediciones compatibles",
-  "compat.editions.text": "Compatible con las ediciones Essential y Premium de Microsoft Dynamics 365 Business Central.",
+  "compat.editions.title": "Versión y ediciones compatibles",
+  "compat.editions.text": "Business Central online, versión 29 o posterior, en las ediciones Essential y Premium.",
   "compat.countries.title": "Países compatibles",
   "compat.countries.text": "Compatible con todos los países donde Business Central está disponible.",
   "compat.languages.title": "Idiomas disponibles",
@@ -269,6 +269,7 @@
 
   "footer.by": "ALive Analysis, de Pages'7",
   "footer.help": "Ayuda de todas las aplicaciones ALive (en inglés)",
+  "footer.privacy": "Privacidad",
   "footer.tm": "Microsoft, Dynamics 365 y Business Central son marcas comerciales del grupo de empresas Microsoft.",
 
   "shot.pending": "Captura pendiente"

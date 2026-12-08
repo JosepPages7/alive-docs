@@ -198,8 +198,8 @@
   "how.2.text": "Start from one of the 46 templates, or design your own in the Workspace Studio.",
   "how.3.title": "Share it with your team",
   "how.3.text": "Grant each workspace to the permission sets that should see it.",
-  "compat.editions.title": "Supported editions",
-  "compat.editions.text": "Supports the Essential and Premium editions of Microsoft Dynamics 365 Business Central.",
+  "compat.editions.title": "Supported version and editions",
+  "compat.editions.text": "Business Central online, version 29 or later, in the Essential and Premium editions.",
   "compat.countries.title": "Supported countries",
   "compat.countries.text": "Supports all countries where Business Central is available.",
   "compat.languages.title": "Supported languages",
@@ -269,6 +269,7 @@
 
   "footer.by": "ALive Analysis by Pages'7",
   "footer.help": "Help for all ALive apps",
+  "footer.privacy": "Privacy",
   "footer.tm": "Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies.",
 
   "shot.pending": "Screenshot to come"
