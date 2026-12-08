@@ -349,7 +349,8 @@ h1 .hero-accent {
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 .seg-bar button:hover { color: var(--fg); }
-.seg-bar button[aria-selected="true"] {
+.seg-bar button[aria-selected="true"],
+.seg-bar button[aria-pressed="true"] {
   background: var(--card);
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(11, 44, 48, 0.12);
@@ -528,6 +529,12 @@ h1 .hero-accent {
 }
 .ai-visual { cursor: pointer; background: var(--ink); }
 .ai-visual svg { display: block; width: 100%; height: auto; }
+/* the diagram's labels, in SVG units (800 wide) */
+.ai-visual text { font-family: var(--font-body); font-weight: 600; }
+.ai-vis-prompt { font-size: 15px; }
+.ai-vis-label { font-size: 16px; font-weight: 700; }
+.ai-vis-table { font-size: 14px; font-weight: 700; }
+.ai-vis-small { font-size: 14px; font-weight: 500; }
 .shot-btn:hover, .thumb-btn:hover, .ai-visual:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
