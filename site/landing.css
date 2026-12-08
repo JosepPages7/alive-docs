@@ -1125,8 +1125,15 @@ h3 {
   color: var(--muted);
 }
 .price .checks { font-size: var(--fs-sm); gap: 9px; }
+/* the card's foot: an optional plan fact, then where to read more */
+.card-foot {
+  margin-top: auto;
+  display: grid;
+  gap: 14px;
+}
+.price .more { margin: 0; font-size: var(--fs-sm); }
 .card-note {
-  margin: auto 0 0;
+  margin: 0;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: var(--fs-sm);
