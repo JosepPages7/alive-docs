@@ -29,7 +29,7 @@
   "hero.stage.tab4": "Workspace Studio",
   "hero.stage.pause": "Pause preview",
   "hero.stage.play": "Resume preview",
-  "hero.stage.shot3": "The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables.",
+  "hero.stage.shot3": "The Query Designer: join Business Central tables visually, then filter, group and total them.",
   "hero.stage.shot4": "Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central.",
   "hero.shot": "The CEO dashboard template, running on the CRONUS demo company.",
 
@@ -84,7 +84,7 @@
 
   "tpl.title": "46 templates, ready on day one",
   "tpl.sub": "Every template runs on your own data the day you install it, on the Free plan. An automated test compares their figures with the Business Central ledgers. Every template comes in English and Spanish.",
-  "tpl.shot": "New from a template: 46 templates by area, each marked Fast or Reads entries.",
+  "tpl.shot": "New from a template: the 46 templates by area, each showing whether it opens at once or reads many ledger entries.",
   "tpl.g.1": "Financial ratios",
   "tpl.g.1.q": "How healthy are our margins, returns and balance sheet against a year earlier?",
   "tpl.g.2": "Actual vs budget",
@@ -101,7 +101,7 @@
   "tpl.g.7.q": "Who do we buy from, what do we buy, and what does it cost us?",
   "tpl.g.8": "Projects",
   "tpl.g.8.q": "Is each project on budget, and what is left to invoice?",
-  "tpl.g.note": "Click any template screenshot to inspect it full size. Every template ships in English and Spanish.",
+  "tpl.g.note": "Click any template screenshot to inspect it full size.",
   "tpl.cat.management": "Management",
   "tpl.cat.system": "System",
   "tpl.cat.finance": "Finance",
@@ -221,7 +221,7 @@
 
   "sec.title": "Your data stays in Business Central",
   "sec.lead": "ALive Analysis is an extension inside Business Central, not a service beside it. There is nowhere else for your data to go.",
-  "sec.list": "Rows go from the Business Central server to the user's page and nowhere else. There is no copy in another cloud.|Every run reads with the user's own Business Central permissions; each workspace is granted to permission sets.|Tables and fields an extension marks as internal are never offered.|Read-only by design: the analysis has no code path that writes business data.|Business Central telemetry holds counts and durations only, never a value, a filter or a name.|ALive Analysis makes no calls of its own to any server.|A file leaves only when a user exports it to Excel or CSV, under Business Central's own export permission.|The optional AI assistant receives definitions only, never a figure.",
+  "sec.list": "Rows go from the Business Central server to the user's page and nowhere else. There is no copy in another cloud.|Every run reads with the user's own Business Central permissions; each workspace is granted to permission sets.|Read-only by design: the analysis has no code path that writes business data.|Business Central telemetry holds counts and durations only, never a value, a filter or a name.|ALive Analysis makes no calls of its own to any server.|A file leaves only when a user exports it to Excel or CSV, under Business Central's own export permission.",
   "sec.more": "Permissions and access in the documentation",
   "sec.arch.summary": "For Business Central partners and AL developers: how it is built",
   "sec.arch.lead": "No hidden cloud backend, no external API: ALive Analysis is AL code plus control add-ins bundled inside the app.",

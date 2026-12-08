@@ -29,7 +29,7 @@
   "hero.stage.tab4": "Workspace Studio",
   "hero.stage.pause": "Pausar vista previa",
   "hero.stage.play": "Reanudar vista previa",
-  "hero.stage.shot3": "El ALive Query Designer: combinaciones visuales, FlowFilters y FlowFields sobre las tablas de Business Central.",
+  "hero.stage.shot3": "El ALive Query Designer: combine tablas de Business Central de forma visual y fíltrelas, agrúpelas y totalícelas.",
   "hero.stage.shot4": "El ALive Workspace Studio: configure tablas dinámicas, gráficos, KPI, segmentaciones y columnas calculadas dentro de Business Central.",
   "hero.shot": "La plantilla Panel de dirección, ejecutándose en la empresa de demostración CRONUS.",
 
@@ -84,7 +84,7 @@
 
   "tpl.title": "46 plantillas, listas desde el primer día",
   "tpl.sub": "Cada plantilla se ejecuta sobre sus propios datos el mismo día de la instalación, con el plan gratuito. Una prueba automática compara sus cifras con los movimientos de Business Central. Todas las plantillas están disponibles en inglés y en español.",
-  "tpl.shot": "Nuevo desde una plantilla: 46 plantillas por área, cada una marcada como Rápida o Lee movimientos.",
+  "tpl.shot": "Nuevo desde una plantilla: las 46 plantillas por área, cada una indica si se abre al instante o lee muchos movimientos.",
   "tpl.g.1": "Ratios financieros",
   "tpl.g.1.q": "¿Cómo están nuestros márgenes, rentabilidad y balance frente al año anterior?",
   "tpl.g.2": "Real frente a presupuesto",
@@ -101,7 +101,7 @@
   "tpl.g.7.q": "¿A quién compramos, qué compramos y cuánto nos cuesta?",
   "tpl.g.8": "Proyectos",
   "tpl.g.8.q": "¿Va cada proyecto dentro del presupuesto y qué queda por facturar?",
-  "tpl.g.note": "Haga clic en cualquier captura para verla a tamaño completo. Todas las plantillas incluyen versión en español e inglés.",
+  "tpl.g.note": "Haga clic en cualquier captura para verla a tamaño completo.",
   "tpl.cat.management": "Dirección",
   "tpl.cat.system": "Sistema",
   "tpl.cat.finance": "Finanzas",
@@ -221,7 +221,7 @@
 
   "sec.title": "Sus datos se quedan en Business Central",
   "sec.lead": "ALive Analysis es una extensión dentro de Business Central, no un servicio a su lado. Sus datos no tienen otro sitio adonde ir.",
-  "sec.list": "Las filas van del servidor de Business Central a la página del usuario y a ningún otro sitio. No hay ninguna copia en otra nube.|Cada ejecución lee con los permisos de Business Central del propio usuario; cada Workspace se asigna a conjuntos de permisos.|Las tablas y los campos que una extensión marca como internos nunca se ofrecen.|De solo lectura por diseño: el análisis no tiene ningún camino que escriba datos del negocio.|La telemetría de Business Central solo contiene recuentos y duraciones, nunca un valor, un filtro ni un nombre.|ALive Analysis no hace ninguna llamada propia a ningún servidor.|Un archivo solo sale cuando un usuario lo exporta a Excel o CSV, con el propio permiso de exportación de Business Central.|El asistente de IA opcional solo recibe definiciones, nunca una cifra.",
+  "sec.list": "Las filas van del servidor de Business Central a la página del usuario y a ningún otro sitio. No hay ninguna copia en otra nube.|Cada ejecución lee con los permisos de Business Central del propio usuario; cada Workspace se asigna a conjuntos de permisos.|De solo lectura por diseño: el análisis no tiene ningún camino que escriba datos del negocio.|La telemetría de Business Central solo contiene recuentos y duraciones, nunca un valor, un filtro ni un nombre.|ALive Analysis no hace ninguna llamada propia a ningún servidor.|Un archivo solo sale cuando un usuario lo exporta a Excel o CSV, con el propio permiso de exportación de Business Central.",
   "sec.more": "Permisos y acceso en la documentación (en inglés)",
   "sec.arch.summary": "Para partners de Business Central y desarrolladores AL: cómo está construido",
   "sec.arch.lead": "Sin backend oculto en la nube ni API externa: ALive Analysis es código AL más complementos de control incluidos en la propia aplicación.",
