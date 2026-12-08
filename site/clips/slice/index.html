@@ -41,20 +41,15 @@
   </head>
   <body>
     <!--
-      Landing page clip "slice": the CEO dashboard (bcserver CRONUS).
-      Source: site/footage/financial-cross-filtering.mkv (3840x2160 yuv444p), 6.5s-31.1s at 1.2x.
-      0.0-1.2 s  Overview unfiltered
-      1.2-6.2 s  Click 2026-10 bar: every KPI, chart and pivot cross-filters
-      6.2-8.2 s  Cleared, then click 2026-10 and open context menu
-      8.2-11.2 s Drill through -> Sales
-      11.2-17.5s Sales page filtered to 2026-10
-      17.5-20.5s Back to Overview and clear filter
+      Landing page clip "slice": Open orders and quotes (bcserver CRONUS).
+      Source: site/footage/cross-filtering-60fps.mkv (1920x1080 yuv444p, 60 fps), 0.0s-36.2s at 1.0x.
+      Encoded directly with FFmpeg at native 60 fps CFR / 1.0x speed, zero cuts and zero zoom.
     -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="20.5"
+      data-duration="36.2"
       data-width="1920"
       data-height="1080"
     >
@@ -64,9 +59,9 @@
           class="clip"
           src="assets/slice.mp4"
           data-start="0"
-          data-duration="20.5"
-          data-media-start="6.5"
-          data-playback-rate="1.2"
+          data-duration="36.2"
+          data-media-start="0"
+          data-playback-rate="1"
           data-track-index="0"
           muted
           playsinline
@@ -76,11 +71,6 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      const push = (px, py, s) => ({ scale: s, x: (px - 960) * (1 - s), y: (py - 540) * (1 - s) });
-      const rest = { scale: 1, x: 0, y: 0 };
-      const drillFocus = push(1060, 760, 1.1);
-      tl.fromTo("#cam", rest, { ...drillFocus, duration: 0.7, ease: "power2.inOut" }, 8.2)
-        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 10.8);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

@@ -14,10 +14,15 @@ const SHOT_WIDTH = {
   'ceo-dashboard': 1120,
   sheet: 1120,
   'query-designer': 1120,
+  'workspace-studio': 1120,
   'extension-fields': 1120,
   'financial-report': 1120,
+  schedule: 1120,
   templates: 640,
   'script-editor': 640
+};
+const SHOT_SIZE = {
+  'financial-report': [2400, 1454]
 };
 
 const template = readFileSync(join(site, 'template.html'), 'utf8');
@@ -63,7 +68,7 @@ function shot(name, captionKey, t, root) {
     const srcset = has2400
       ? `${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w, ${full} 2400w`
       : `${root}${img}-800.webp 800w, ${full} 1600w`;
-    const [w, h] = has2400 ? [2400, 1350] : [1600, 900];
+    const [w, h] = SHOT_SIZE[name] ?? (has2400 ? [2400, 1350] : [1600, 900]);
     body = `<button type="button" class="shot-btn" data-lightbox-src="${full}" data-lightbox-caption="${cap}" aria-label="${zoom}: ${cap}"><img src="${full}" srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${cap}" ${load}></button>`;
   } else {
     const ph = join(site, 'placeholders', `${name}.html`);
@@ -129,6 +134,9 @@ for (const l of langs) {
     }
     if (!(arg in t)) { errors.push(`template: unknown text "${arg}"`); return whole; }
     if (kind === 'text') return esc(t[arg]);
+    if (kind === 'accent') {
+      return esc(t[arg]).replace(/\*([^*]+)\*/g, '<span class="hero-accent">$1</span>');
+    }
     if (kind === 'count') return String(t[arg].split('|').length);
     if (kind === 'list') return t[arg].split('|').map(i => `<li>${esc(i)}</li>`).join('');
     if (kind === 'checks') {
