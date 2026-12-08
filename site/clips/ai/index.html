@@ -42,18 +42,17 @@
   <body>
     <!--
       Landing page clip "ai": ALive AI designs a workspace from a sentence (bcserver CRONUS).
-      Source: site/footage/ai-take.mp4, downscaled to assets/ai.mp4 (no trim).
-      1 (take 0:03-0:12, 1.5x)    Studio, Add > Describe a workspace, the prompt, Generate
-      2 (take 0:12-0:13.5)        Generating (the 10 s wait is cut)
-      3 (take 0:24-0:28.4)        the plan, the datasets and "Sent to the AI provider"; Keep it
-      4 (take 0:28.4-0:34.55, 1.5x) the new workspace in the Studio, Run, its run dialog, OK
-      5 (take 0:35.5-0:41)        Income Statement: Actual vs. Budget by Month
+      Source: site/footage/Workspace-AI-60fps.mkv (1920x1080 yuv444p, 60 fps), 1.0x speed, zero zoom.
+      1 (0.0-6.8 s)    Studio, Add > Describe a workspace
+      2 (9.8-16.8 s)   Prompt pasted (3.0 s empty pause trimmed), Generate -> Generating...
+      3 (44.6-87.6 s)  0.25s crossfade across Generating -> Plan & "Sent to the AI provider" -> Keep it ->
+                       Query Designers -> live generated workspace -> Customer Card drilldown -> back to Studio.
     -->
     <div
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="21.5"
+      data-duration="56.55"
       data-width="1920"
       data-height="1080"
     >
@@ -63,9 +62,8 @@
           class="clip take"
           src="assets/ai.mp4"
           data-start="0"
-          data-duration="6"
-          data-media-start="3.0"
-          data-playback-rate="1.5"
+          data-duration="6.8"
+          data-media-start="0"
           data-track-index="0"
           muted
           playsinline
@@ -74,9 +72,9 @@
           id="s2"
           class="clip take"
           src="assets/ai.mp4"
-          data-start="6"
-          data-duration="1.5"
-          data-media-start="12.0"
+          data-start="6.8"
+          data-duration="7"
+          data-media-start="9.8"
           data-track-index="0"
           muted
           playsinline
@@ -85,32 +83,9 @@
           id="s3"
           class="clip take"
           src="assets/ai.mp4"
-          data-start="7.5"
-          data-duration="4.4"
-          data-media-start="24.0"
-          data-track-index="0"
-          muted
-          playsinline
-        ></video>
-        <video
-          id="s4"
-          class="clip take"
-          src="assets/ai.mp4"
-          data-start="11.9"
-          data-duration="4.1"
-          data-media-start="28.4"
-          data-playback-rate="1.5"
-          data-track-index="0"
-          muted
-          playsinline
-        ></video>
-        <video
-          id="s5"
-          class="clip take"
-          src="assets/ai.mp4"
-          data-start="16"
-          data-duration="5.5"
-          data-media-start="35.5"
+          data-start="13.55"
+          data-duration="43"
+          data-media-start="44.6"
           data-track-index="0"
           muted
           playsinline
@@ -118,15 +93,8 @@
       </div>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // A push that keeps the point of interest in place: x/y = (point - centre) * (1 - scale).
-      const push = (px, py, s) => ({ scale: s, x: (px - 960) * (1 - s), y: (py - 540) * (1 - s) });
-      const rest = { scale: 1, x: 0, y: 0 };
-      // read the plan and what was sent, back out before Keep it
-      tl.fromTo("#cam", rest, { ...push(960, 560, 1.5), duration: 0.9, ease: "power2.inOut" }, 7.8)
-        .to("#cam", { ...rest, duration: 0.7, ease: "power2.inOut" }, 10.8)
-        // the result: lean in on the monthly trend and the pivot, and end there (the KPI tiles show December, still empty)
-        .to("#cam", { ...push(300, 900, 1.4), duration: 1.2, ease: "power2.inOut" }, 17.2);
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>

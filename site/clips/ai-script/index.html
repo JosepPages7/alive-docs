@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #f3f3f3;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      #cam {
+        position: absolute;
+        inset: 0;
+      }
+      .take {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Landing page clip "ai-script": ALive AI writes and compiles a read-only AL script (bcserver CRONUS).
+      Source: site/footage/Workspace-AI-Script-60fps.mkv (1920x1080 yuv444p, 60 fps), 1.0x speed, zero zoom.
+      1 (0.0-17.4 s)   Studio, Add > Describe a workspace, prompt, Generate -> Generating...
+      2 (80.8-135.0 s) 0.25s crossfade across Generating -> Plan & "Sent to the AI provider" -> Keep it ->
+                       AL script editor -> Run dialog -> Customer Balances & Running Balance by Entry -> back to Studio.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="71.35"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="cam" data-layout-allow-overflow>
+        <video
+          id="s1"
+          class="clip take"
+          src="assets/ai-script.mp4"
+          data-start="0"
+          data-duration="17.4"
+          data-media-start="0"
+          data-track-index="0"
+          muted
+          playsinline
+        ></video>
+        <video
+          id="s2"
+          class="clip take"
+          src="assets/ai-script.mp4"
+          data-start="17.15"
+          data-duration="54.2"
+          data-media-start="80.8"
+          data-track-index="0"
+          muted
+          playsinline
+        ></video>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

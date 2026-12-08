@@ -62,7 +62,7 @@ saved as PNG in `site/footage/`; Claude crops to 1600 × 900 and converts to
 
 ### Template gallery (8 shots, same rules)
 
-Each template run, a typical view, no dialog: `tpl-ceo-dashboard`,
+Each template run, a typical view, no dialog: `tpl-financial-ratios`,
 `tpl-actual-vs-budget`, `tpl-aging`, `tpl-sales-analysis`,
 `tpl-sales-scorecard`, `tpl-abc-analysis`, `tpl-purchase-analysis`,
 `tpl-projects`. They open full size from the Templates section.

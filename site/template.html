@@ -44,6 +44,10 @@
   <symbol id="i-step-install" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-step-template" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
   <symbol id="i-step-share" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16.5 3.6a3.5 3.5 0 0 1 0 6.8"/></symbol>
+  <symbol id="i-compat-editions" viewBox="0 0 24 24"><path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5L12 21l9-4.5"/></symbol>
+  <symbol id="i-compat-countries" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-compat-languages" viewBox="0 0 24 24"><path d="M4 6h10M9 4v2m-3 0c0 4 2 7 6 9m-4-5c1.5 2 3.5 3.5 6 4.5"/><path d="M13 20l4-10 4 10m-6.5-3h5"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
 </svg>
 
 <a class="skip" href="#content">{{nav.skip}}</a>
@@ -87,7 +91,7 @@
 <header class="hero">
   <div class="inner">
     <div class="hero-copy">
-      <h1>{{hero.title}}</h1>
+      <h1>{{accent:hero.title}}</h1>
       <p class="lead">{{hero.lead}}</p>
       <div class="hero-action">
         <a class="btn" href="#templates">{{hero.cta}}</a>
@@ -102,6 +106,7 @@
           <button type="button" role="tab" id="hero-tab-1" tabindex="0" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">{{hero.stage.tab1}}</button>
           <button type="button" role="tab" id="hero-tab-2" tabindex="-1" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">{{hero.stage.tab2}}</button>
           <button type="button" role="tab" id="hero-tab-3" tabindex="-1" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">{{hero.stage.tab3}}</button>
+          <button type="button" role="tab" id="hero-tab-4" tabindex="-1" aria-selected="false" aria-controls="hero-panel-4" data-tab-group="hero" data-tab-target="hero-panel-4">{{hero.stage.tab4}}</button>
         </div>
         <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="{{hero.stage.pause}}" data-label-play="{{hero.stage.play}}" aria-label="{{hero.stage.pause}}" title="{{hero.stage.pause}}">
           <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
@@ -111,6 +116,7 @@
         <div id="hero-panel-1" class="stage-slide is-active" role="tabpanel" aria-labelledby="hero-tab-1">{{shot:ceo-dashboard|hero.shot}}</div>
         <div id="hero-panel-2" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-2" aria-hidden="true" inert>{{shot:sheet|sheet.shot}}</div>
         <div id="hero-panel-3" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-3" aria-hidden="true" inert>{{shot:query-designer|hero.stage.shot3}}</div>
+        <div id="hero-panel-4" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-4" aria-hidden="true" inert>{{shot:workspace-studio|hero.stage.shot4}}</div>
       </div>
     </div>
   </div>
@@ -144,28 +150,34 @@
     </div>
     <div class="demo-theater">
       <div class="seg-bar demo-tabs" role="tablist" aria-label="{{demos.tabs.label}}">
-        <button type="button" role="tab" id="demo-tab-slice" aria-selected="true" aria-controls="demo-panel-slice" data-tab-group="demo" data-tab-target="demo-panel-slice">{{demos.tab.slice}}</button>
-        <button type="button" role="tab" id="demo-tab-drill" aria-selected="false" aria-controls="demo-panel-drill" data-tab-group="demo" data-tab-target="demo-panel-drill">{{demos.tab.drill}}</button>
-        <button type="button" role="tab" id="demo-tab-context" aria-selected="false" aria-controls="demo-panel-context" data-tab-group="demo" data-tab-target="demo-panel-context">{{demos.tab.context}}</button>
-        <button type="button" role="tab" id="demo-tab-financial" aria-selected="false" aria-controls="demo-panel-financial" data-tab-group="demo" data-tab-target="demo-panel-financial">{{demos.tab.financial}}</button>
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="demo-tab-slice" tabindex="0" aria-selected="true" aria-controls="demo-panel-slice" data-tab-group="demo" data-tab-target="demo-panel-slice">{{demos.tab.slice}}</button>
+        <button type="button" role="tab" id="demo-tab-drill" tabindex="-1" aria-selected="false" aria-controls="demo-panel-drill" data-tab-group="demo" data-tab-target="demo-panel-drill">{{demos.tab.drill}}</button>
+        <button type="button" role="tab" id="demo-tab-context" tabindex="-1" aria-selected="false" aria-controls="demo-panel-context" data-tab-group="demo" data-tab-target="demo-panel-context">{{demos.tab.context}}</button>
+        <button type="button" role="tab" id="demo-tab-financial" tabindex="-1" aria-selected="false" aria-controls="demo-panel-financial" data-tab-group="demo" data-tab-target="demo-panel-financial">{{demos.tab.financial}}</button>
+        <button type="button" role="tab" id="demo-tab-build" tabindex="-1" aria-selected="false" aria-controls="demo-panel-build" data-tab-group="demo" data-tab-target="demo-panel-build">{{demos.tab.build}}</button>
       </div>
 
       <div class="demo-stage">
-        <div id="demo-panel-slice" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-slice">
+        <div id="demo-panel-slice" class="demo-panel stage-slide is-active" role="tabpanel" aria-labelledby="demo-tab-slice">
           <h3>{{demos.title.slice}}</h3>
           {{video:slice|vid.slice}}
         </div>
-        <div id="demo-panel-drill" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-drill" hidden>
+        <div id="demo-panel-drill" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-drill" aria-hidden="true" inert>
           <h3>{{demos.title.drill}}</h3>
           {{video:drill|vid.drill}}
         </div>
-        <div id="demo-panel-context" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-context" hidden>
+        <div id="demo-panel-context" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-context" aria-hidden="true" inert>
           <h3>{{demos.title.context}}</h3>
           {{video:context|vid.context}}
         </div>
-        <div id="demo-panel-financial" class="demo-panel" role="tabpanel" aria-labelledby="demo-tab-financial" hidden>
+        <div id="demo-panel-financial" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-financial" aria-hidden="true" inert>
           <h3>{{demos.title.financial}}</h3>
           {{video:financial-report|sources.shot}}
+        </div>
+        <div id="demo-panel-build" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-build" aria-hidden="true" inert>
+          <h3>{{demos.title.build}}</h3>
+          {{video:extension-fields|ext.video}}
         </div>
       </div>
     </div>
@@ -183,14 +195,14 @@
     </div>
 
     <div class="gallery">
-      {{thumb:tpl-ceo-dashboard|tpl.g.1}}
+      {{thumb:tpl-financial-ratios|tpl.g.1}}
       {{thumb:tpl-actual-vs-budget|tpl.g.2}}
       {{thumb:tpl-aging|tpl.g.3}}
       {{thumb:tpl-sales-analysis|tpl.g.4}}
-      {{thumb:tpl-sales-scorecard|tpl.g.5}}
+      {{thumb:tpl-projects|tpl.g.8}}
       {{thumb:tpl-abc-analysis|tpl.g.6}}
       {{thumb:tpl-purchase-analysis|tpl.g.7}}
-      {{thumb:tpl-projects|tpl.g.8}}
+      {{thumb:tpl-sales-scorecard|tpl.g.5}}
     </div>
     <p class="note">{{tpl.g.note}}</p>
 
@@ -271,6 +283,7 @@
         <h3>{{ext.title}}</h3>
         <p class="sub">{{ext.lead}}</p>
         <ul class="checks">{{checks:ext.list}}</ul>
+        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/extension-fields.mp4" data-video-poster="{{root}}assets/landing/video/extension-fields.webp" data-video-caption="{{ext.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ext.watch}}</span></button></p>
       </div>
       {{shot:extension-fields|ext.shot}}
     </div>
@@ -280,7 +293,7 @@
         <h3>{{scripts.title}}</h3>
         <p class="sub">{{scripts.lead}}</p>
         <ul class="checks">{{checks:scripts.list}}</ul>
-        <p class="more"><a href="{{root}}analysis/workspace-script-dataset.html">{{scripts.more}}</a></p>
+        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{scripts.watch}}</span></button></p>
       </div>
       {{shot:script-editor|scripts.shot}}
     </div>
@@ -290,9 +303,19 @@
         <h3>{{sources.title}}</h3>
         <p class="sub">{{sources.lead}}</p>
         <ul class="checks">{{checks:sources.list}}</ul>
-        <p class="cap-action"><a class="btn" href="#demos" data-open-demo="demo-tab-financial"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></a></p>
+        <p class="cap-action"><button type="button" class="btn" data-video-src="{{root}}assets/landing/video/financial-report.mp4" data-video-poster="{{root}}assets/landing/video/financial-report.webp" data-video-caption="{{sources.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></button></p>
       </div>
       {{shot:financial-report|sources.still}}
+    </div>
+
+    <div class="cap-row split">
+      <div>
+        <h3>{{sched.title}}</h3>
+        <p class="sub">{{sched.lead}}</p>
+        <ul class="checks">{{checks:sched.list}}</ul>
+        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/schedule.mp4" data-video-poster="{{root}}assets/landing/video/schedule.webp" data-video-caption="{{sched.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sched.watch}}</span></button></p>
+      </div>
+      {{shot:schedule|sched.shot}}
     </div>
   </div>
 </section>
@@ -320,14 +343,57 @@
 </section>
 
 <section class="security" id="security">
-  <div class="inner sec-grid">
-    <div class="sec-intro">
-      <svg class="ico big" aria-hidden="true"><use href="#i-shield"/></svg>
-      <h2>{{sec.title}}</h2>
-      <p class="sub">{{sec.lead}}</p>
-      <p class="more"><a href="{{root}}analysis/workspace-permissions.html">{{sec.more}}</a></p>
+  <div class="inner">
+    <div class="sec-grid">
+      <div class="sec-intro">
+        <svg class="ico big" aria-hidden="true"><use href="#i-shield"/></svg>
+        <h2>{{sec.title}}</h2>
+        <p class="sub">{{sec.lead}}</p>
+        <p class="more"><a href="{{root}}analysis/workspace-permissions.html">{{sec.more}}</a></p>
+      </div>
+      <ul class="checks sec-list">{{checks:sec.list}}</ul>
     </div>
-    <ul class="checks sec-list">{{checks:sec.list}}</ul>
+    <details class="sec-arch">
+      <summary>
+        <span class="sec-arch-head">
+          <span class="sec-arch-title">{{sec.arch.summary}}</span>
+          <span class="sec-arch-hint">{{sec.arch.lead}}</span>
+        </span>
+        <span class="sec-arch-toggle" aria-hidden="true">
+          <span class="sec-arch-open">{{sec.arch.show}}</span>
+          <span class="sec-arch-close">{{sec.arch.hide}}</span>
+          <svg class="ico sec-arch-chev"><use href="#i-chev-down"/></svg>
+        </span>
+      </summary>
+      <div class="sec-arch-body">
+        <dl class="sec-arch-grid">
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.1.title}}</dt>
+            <dd>{{sec.arch.1.text}}</dd>
+          </div>
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.2.title}}</dt>
+            <dd>{{sec.arch.2.text}}</dd>
+          </div>
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.3.title}}</dt>
+            <dd>{{sec.arch.3.text}}</dd>
+          </div>
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.4.title}}</dt>
+            <dd>{{sec.arch.4.text}}</dd>
+          </div>
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.5.title}}</dt>
+            <dd>{{sec.arch.5.text}}</dd>
+          </div>
+          <div class="sec-arch-item">
+            <dt>{{sec.arch.6.title}}</dt>
+            <dd>{{sec.arch.6.text}}</dd>
+          </div>
+        </dl>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -343,12 +409,13 @@
         </div>
         <ul class="checks">{{checks:ai.list}}</ul>
         <div class="ai-actions">
-          <button type="button" class="btn" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ai.watch}}</span></button>
-          <a class="ai-doc-link" href="{{root}}ai/">{{ai.more}}</a>
+          <button type="button" class="btn" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot.query}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ai.watch.query}}</span></button>
+          <button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ai.watch.script}}</span></button>
         </div>
+        <p class="ai-doc-wrap"><a class="ai-doc-link" href="{{root}}ai/">{{ai.more}}</a></p>
       </div>
       <figure class="shot-fig">
-        <button type="button" class="ai-visual" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot}}" aria-label="{{ai.watch}}">
+        <button type="button" class="ai-visual" data-video-src="{{root}}assets/landing/video/ai.mp4" data-video-poster="{{root}}assets/landing/video/ai.webp" data-video-caption="{{ai.shot.query}}" aria-label="{{ai.watch.query}}">
           <svg viewBox="0 0 800 450" role="img" aria-label="{{ai.visual.alt}}">
             <defs>
               <radialGradient id="ai-glow" cx="50%" cy="50%" r="55%">
@@ -490,6 +557,20 @@
         <p>{{how.3.text}}</p>
       </li>
     </ol>
+    <ul class="compat-grid">
+      <li>
+        <h3><svg class="ico compat-ico" aria-hidden="true"><use href="#i-compat-editions"/></svg><span>{{compat.editions.title}}</span></h3>
+        <p>{{compat.editions.text}}</p>
+      </li>
+      <li>
+        <h3><svg class="ico compat-ico" aria-hidden="true"><use href="#i-compat-countries"/></svg><span>{{compat.countries.title}}</span></h3>
+        <p>{{compat.countries.text}}</p>
+      </li>
+      <li>
+        <h3><svg class="ico compat-ico" aria-hidden="true"><use href="#i-compat-languages"/></svg><span>{{compat.languages.title}}</span></h3>
+        <p>{{compat.languages.text}}</p>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -538,7 +619,7 @@
     </div>
   </div>
   <div class="lb-stage">
-    <video id="vm-video" width="1600" height="900" controls playsinline></video>
+    <video id="vm-video" width="1600" height="900" muted controls playsinline preload="auto"></video>
   </div>
 </dialog>
 
@@ -600,49 +681,59 @@
   let heroTimer = 0;
   let heroAnimTimer = 0;
 
-  function selectTab(group, tab) {
-    const tabs = [...document.querySelectorAll(`[role="tab"][data-tab-group="${group}"]`)];
-    tabs.forEach(t => {
-      const selected = t === tab;
-      t.setAttribute('aria-selected', String(selected));
-      const panel = document.getElementById(t.dataset.tabTarget);
-      if (panel) panel.hidden = !selected;
-    });
-  }
-
-  function positionHeroThumb(instant = false) {
-    if (!heroSegBar || !heroThumb || !heroTabs[heroIdx]) return;
-    const activeTab = heroTabs[heroIdx];
-    if (instant) heroSegBar.classList.add('is-instant');
-    heroThumb.style.width = activeTab.offsetWidth + 'px';
-    heroThumb.style.height = activeTab.offsetHeight + 'px';
-    heroThumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
-    heroSegBar.classList.add('has-thumb');
+  function positionSegThumb(bar, thumb, activeTab, instant = false) {
+    if (!bar || !thumb || !activeTab) return;
+    if (instant) bar.classList.add('is-instant');
+    thumb.style.width = activeTab.offsetWidth + 'px';
+    thumb.style.height = activeTab.offsetHeight + 'px';
+    thumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+    bar.classList.add('has-thumb');
     if (instant) {
-      void heroThumb.offsetWidth;
-      heroSegBar.classList.remove('is-instant');
+      void thumb.offsetWidth;
+      bar.classList.remove('is-instant');
     }
   }
 
-  function selectHeroSlide(nextIdx, forcedDir) {
-    if (nextIdx === heroIdx || nextIdx < 0 || nextIdx >= heroPanels.length || !heroPanels[nextIdx]) return;
-    const prevIdx = heroIdx;
-    const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
-    heroIdx = nextIdx;
+  function observeSegThumb(bar, thumb, getActiveTab) {
+    if (!bar || !thumb) return;
+    const snap = () => positionSegThumb(bar, thumb, getActiveTab(), true);
+    snap();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(snap).observe(bar);
+    else window.addEventListener('resize', snap, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+  }
 
-    heroTabs.forEach((t, i) => {
-      const selected = i === heroIdx;
+  function bindTabKeys(tabs, getIdx, onSelect) {
+    tabs.forEach(tab => {
+      tab.addEventListener('keydown', e => {
+        const idx = getIdx();
+        let next = -1;
+        let dir;
+        if (e.key === 'ArrowRight') { next = (idx + 1) % tabs.length; dir = 1; }
+        else if (e.key === 'ArrowLeft') { next = (idx - 1 + tabs.length) % tabs.length; dir = -1; }
+        else if (e.key === 'Home') { next = 0; }
+        else if (e.key === 'End') { next = tabs.length - 1; }
+        if (next === -1) return;
+        e.preventDefault();
+        onSelect(next, dir);
+        tabs[next].focus();
+      });
+    });
+  }
+
+  function activateSlide(tabs, panels, bar, thumb, stage, prevIdx, nextIdx, dir, animTimerRef) {
+    tabs.forEach((t, i) => {
+      const selected = i === nextIdx;
       t.setAttribute('aria-selected', String(selected));
       t.tabIndex = selected ? 0 : -1;
     });
-    positionHeroThumb(false);
+    positionSegThumb(bar, thumb, tabs[nextIdx], false);
 
-    clearTimeout(heroAnimTimer);
-    heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
-
-    heroPanels.forEach((panel, i) => {
+    clearTimeout(animTimerRef.id);
+    panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+    panels.forEach((panel, i) => {
       if (!panel) return;
-      const active = i === heroIdx;
+      const active = i === nextIdx;
       panel.classList.toggle('is-active', active);
       if (active) {
         panel.removeAttribute('aria-hidden');
@@ -653,16 +744,25 @@
       }
     });
 
-    if (!still.matches && heroStageFrame) {
-      heroStageFrame.classList.toggle('dir-next', dir > 0);
-      heroStageFrame.classList.toggle('dir-prev', dir < 0);
-      void heroStageFrame.offsetWidth;
-      heroPanels[prevIdx]?.classList.add('is-leaving');
-      heroPanels[nextIdx]?.classList.add('is-entering');
-      heroAnimTimer = setTimeout(() => {
-        heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+    if (!still.matches && stage) {
+      stage.classList.toggle('dir-next', dir > 0);
+      stage.classList.toggle('dir-prev', dir < 0);
+      void stage.offsetWidth;
+      panels[prevIdx]?.classList.add('is-leaving');
+      panels[nextIdx]?.classList.add('is-entering');
+      animTimerRef.id = setTimeout(() => {
+        panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
       }, 600);
     }
+  }
+
+  const heroAnimRef = { id: 0 };
+  function selectHeroSlide(nextIdx, forcedDir) {
+    if (nextIdx === heroIdx || nextIdx < 0 || nextIdx >= heroPanels.length || !heroPanels[nextIdx]) return;
+    const prevIdx = heroIdx;
+    const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
+    heroIdx = nextIdx;
+    activateSlide(heroTabs, heroPanels, heroSegBar, heroThumb, heroStageFrame, prevIdx, heroIdx, dir, heroAnimRef);
   }
 
   function updateHeroPauseBtn() {
@@ -692,15 +792,7 @@
 
   if (heroStage && heroTabs.length) {
     updateHeroPauseBtn();
-    positionHeroThumb(true);
-    if (heroSegBar && typeof ResizeObserver !== 'undefined') {
-      new ResizeObserver(() => positionHeroThumb(true)).observe(heroSegBar);
-    } else {
-      window.addEventListener('resize', () => positionHeroThumb(true), { passive: true });
-    }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => positionHeroThumb(true));
-    }
+    observeSegThumb(heroSegBar, heroThumb, () => heroTabs[heroIdx]);
     if (heroPauseBtn) {
       heroPauseBtn.addEventListener('click', () => {
         heroManualPause = !heroManualPause;
@@ -708,20 +800,9 @@
         syncHeroCarousel();
       });
     }
-    heroTabs.forEach(tab => {
-      tab.addEventListener('keydown', e => {
-        let next = -1;
-        let dir;
-        if (e.key === 'ArrowRight') { next = (heroIdx + 1) % heroTabs.length; dir = 1; }
-        else if (e.key === 'ArrowLeft') { next = (heroIdx - 1 + heroTabs.length) % heroTabs.length; dir = -1; }
-        else if (e.key === 'Home') { next = 0; }
-        else if (e.key === 'End') { next = heroTabs.length - 1; }
-        if (next === -1) return;
-        e.preventDefault();
-        selectHeroSlide(next, dir);
-        heroTabs[next].focus();
-        syncHeroCarousel();
-      });
+    bindTabKeys(heroTabs, () => heroIdx, (next, dir) => {
+      selectHeroSlide(next, dir);
+      syncHeroCarousel();
     });
     if (heroStageFrame) {
       let touchX = 0;
@@ -758,6 +839,12 @@
   }
 
   const demoStage = document.querySelector('.demo-stage');
+  const demoTabBar = document.querySelector('.demo-tabs');
+  const demoThumb = demoTabBar?.querySelector('.seg-thumb');
+  const demoTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="demo"]')];
+  const demoPanels = demoTabs.map(t => document.getElementById(t.dataset.tabTarget));
+  let demoIdx = 0;
+  const demoAnimRef = { id: 0 };
   let demoInView = false;
   function pauseAllDemos() {
     document.querySelectorAll('video[data-demo-video]').forEach(v => {
@@ -765,7 +852,7 @@
     });
   }
   function syncActiveDemo() {
-    const activeVideo = document.querySelector('.demo-panel:not([hidden]) video[data-demo-video]');
+    const activeVideo = document.querySelector('.demo-panel.is-active video[data-demo-video]');
     if (!activeVideo) return;
     if (demoInView && !still.matches && !activeVideo.dataset.paused) {
       activeVideo.play().catch(() => {});
@@ -774,22 +861,29 @@
       activeVideo.pause();
     }
   }
+  function selectDemoTab(nextIdx, forcedDir) {
+    if (nextIdx === demoIdx || nextIdx < 0 || nextIdx >= demoPanels.length || !demoPanels[nextIdx]) return;
+    const prevIdx = demoIdx;
+    const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
+    demoIdx = nextIdx;
+    pauseAllDemos();
+    activateSlide(demoTabs, demoPanels, demoTabBar, demoThumb, demoStage, prevIdx, demoIdx, dir, demoAnimRef);
+    const v = demoPanels[demoIdx]?.querySelector('video[data-demo-video]');
+    if (v) { delete v.dataset.paused; v.currentTime = 0; }
+    syncActiveDemo();
+  }
+  if (demoTabBar && demoTabs.length) {
+    observeSegThumb(demoTabBar, demoThumb, () => demoTabs[demoIdx]);
+    bindTabKeys(demoTabs, () => demoIdx, (next, dir) => selectDemoTab(next, dir));
+  }
   document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabGroup;
-      const targetId = tab.dataset.tabTarget;
       if (group === 'hero') {
         selectHeroSlide(heroTabs.indexOf(tab));
         syncHeroCarousel();
-        return;
-      }
-      selectTab(group, tab);
-      if (group === 'demo') {
-        pauseAllDemos();
-        const nextPanel = document.getElementById(targetId);
-        const v = nextPanel?.querySelector('video[data-demo-video]');
-        if (v) { delete v.dataset.paused; v.currentTime = 0; }
-        syncActiveDemo();
+      } else if (group === 'demo') {
+        selectDemoTab(demoTabs.indexOf(tab));
       }
     });
   });
@@ -898,6 +992,7 @@
         lastVideoTrigger = btn;
         vmVid.src = btn.dataset.videoSrc;
         vmVid.poster = btn.dataset.videoPoster || '';
+        vmVid.load();
         vmCap.textContent = btn.dataset.videoCaption || '';
         heroModal = true;
         syncHeroCarousel();
