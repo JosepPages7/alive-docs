@@ -50,7 +50,6 @@
   <symbol id="i-cat-projects" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M10 12h7M7 15h5"/></symbol>
   <symbol id="i-cat-service" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9L4 17l3 3 4.8-4.8a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2-2z"/></symbol>
   <symbol id="i-cat-management" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="4" rx="1.5"/><rect x="13" y="10" width="7" height="10" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></symbol>
-  <symbol id="i-cat-system" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
   <symbol id="i-step-install" viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   <symbol id="i-step-template" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></symbol>
   <symbol id="i-step-share" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16.5 3.6a3.5 3.5 0 0 1 0 6.8"/></symbol>
@@ -255,12 +254,8 @@
           <ul>{{list:tpl.list.service}}</ul>
         </details>
         <details class="tpl-group" data-tpl-cat="mgmt-system">
-          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>{{tpl.cat.management}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.management}}</span></h3></summary>
-          <ul>{{list:tpl.list.management}}</ul>
-        </details>
-        <details class="tpl-group" data-tpl-cat="mgmt-system">
-          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>{{tpl.cat.system}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.system}}</span></h3></summary>
-          <ul>{{list:tpl.list.system}}</ul>
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>{{tpl.cat.overview}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.overview}}</span></h3></summary>
+          <ul>{{list:tpl.list.overview}}</ul>
         </details>
       </div>
     </div>
