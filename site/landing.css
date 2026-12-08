@@ -393,6 +393,8 @@ h1 .hero-accent {
   color: var(--accent-dk);
 }
 .stage-pause .ico { width: 18px; height: 18px; }
+/* the stepper's arrows and count show on phones only */
+.step-btn, .step-count { display: none; }
 .hero-stage .seg-bar,
 .demo-tabs { position: relative; }
 .hero-stage .seg-bar button,
@@ -651,7 +653,7 @@ h3 {
   display: grid;
   gap: 20px;
 }
-.demo-tabs { justify-self: start; }
+.stepper { display: flex; align-items: center; gap: 8px; max-width: 100%; justify-self: start; }
 .demo-panel h3 {
   margin-bottom: 14px;
   font-size: var(--fs-body);
@@ -711,27 +713,20 @@ h3 {
   display: grid;
   gap: 28px;
 }
-.tab-count {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  color: var(--muted);
-  margin-left: 4px;
-}
+/* each category a row that opens on click */
 .tpl-directory {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-}
-.tpl-directory.is-filtered {
-  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0 28px;
 }
 .tpl-group h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
+  min-height: 52px;
+  padding-block: 8px;
   border-bottom: 1px solid var(--line);
   color: var(--accent-dk);
 }
@@ -755,6 +750,12 @@ h3 {
   font-weight: 600;
   color: var(--muted);
 }
+.tpl-group > summary { list-style: none; cursor: pointer; }
+.tpl-group > summary::-webkit-details-marker { display: none; }
+.tpl-group > summary:hover h3 { border-bottom-color: var(--accent); }
+.tpl-count::after { content: '+'; display: inline-block; width: 1em; margin-left: 10px; text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--accent); }
+.tpl-group[open] .tpl-count::after { content: '-'; }
+.tpl-group[open] ul { padding-block: 10px 16px; }
 .tpl-group ul {
   list-style: none;
   margin: 0;
@@ -764,10 +765,6 @@ h3 {
   line-height: 1.38;
   font-size: var(--fs-sm);
   color: var(--fg);
-}
-.tpl-directory.is-filtered .tpl-group ul {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 6px 20px;
 }
 
 /* Capabilities editorial rows */
@@ -1391,17 +1388,26 @@ html:has(.video-modal[open]) nav.top {
   .stage-controls .seg-bar { flex: 1 1 0; width: auto; min-width: 0; }
   .stage-pause { height: 44px; }
   .seg-bar button { min-height: 44px; }
-  /* the hero's tabs: one row that scrolls sideways, so the capture stays near the fold */
   .hero-stage { min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
-  .hero-stage .seg-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
+  /* the hero's and the demos' tabs: one stepper, the shown tab and n / N between two arrows */
+  .stepper { width: 100%; }
+  .step-btn { display: inline-flex; }
+  .stage-controls .seg-bar, .stepper .seg-bar { flex: 1 1 0; width: auto; min-width: 0; flex-wrap: nowrap; align-items: center; }
+  .stage-controls .seg-thumb, .stepper .seg-thumb { display: none; }
+  .stage-controls .seg-bar button[aria-selected="false"], .stepper .seg-bar button[aria-selected="false"] { display: none; }
+  .stage-controls .seg-bar button[aria-selected="true"], .stepper .seg-bar button[aria-selected="true"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-inline: 8px 4px;
+    color: var(--ink);
+    cursor: default;
   }
-  .hero-stage .seg-bar::-webkit-scrollbar { display: none; }
-  .hero-stage .seg-bar button { flex: none; white-space: nowrap; scroll-snap-align: center; }
+  .step-count { display: inline; flex: none; padding-right: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* the hero row also holds the pause button: its tab name gets the room, not the count */
+  .hero-stage .step-count { display: none; }
   /* standalone links reach 44px without moving the layout */
   .mark, .more a, .ai-doc-link, footer a, .lang a {
     display: inline-block;

@@ -111,13 +111,16 @@
 
     <div class="hero-stage" role="region" aria-roledescription="{{hero.stage.kind}}" aria-label="{{hero.stage.label}}">
       <div class="stage-controls">
+        <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="{{ui.prev}}" title="{{ui.prev}}"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
         <div class="seg-bar" role="tablist" aria-label="{{hero.stage.label}}">
           <span class="seg-thumb" aria-hidden="true"></span>
           <button type="button" role="tab" id="hero-tab-1" tabindex="0" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">{{hero.stage.tab1}}</button>
           <button type="button" role="tab" id="hero-tab-2" tabindex="-1" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">{{hero.stage.tab2}}</button>
           <button type="button" role="tab" id="hero-tab-3" tabindex="-1" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">{{hero.stage.tab3}}</button>
           <button type="button" role="tab" id="hero-tab-4" tabindex="-1" aria-selected="false" aria-controls="hero-panel-4" data-tab-group="hero" data-tab-target="hero-panel-4">{{hero.stage.tab4}}</button>
+          <span class="step-count" aria-hidden="true">1 / 4</span>
         </div>
+        <button type="button" class="stage-pause step-btn" data-step="1" aria-label="{{ui.next}}" title="{{ui.next}}"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
         <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="{{hero.stage.pause}}" data-label-play="{{hero.stage.play}}" aria-label="{{hero.stage.pause}}" title="{{hero.stage.pause}}">
           <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
         </button>
@@ -159,6 +162,8 @@
       <p class="sub">{{demos.sub}}</p>
     </div>
     <div class="demo-theater">
+      <div class="stepper">
+      <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="{{demos.prev}}" title="{{demos.prev}}"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
       <div class="seg-bar demo-tabs" role="tablist" aria-label="{{demos.tabs.label}}">
         <span class="seg-thumb" aria-hidden="true"></span>
         <button type="button" role="tab" id="demo-tab-slice" tabindex="0" aria-selected="true" aria-controls="demo-panel-slice" data-tab-group="demo" data-tab-target="demo-panel-slice">{{demos.tab.slice}}</button>
@@ -166,6 +171,9 @@
         <button type="button" role="tab" id="demo-tab-context" tabindex="-1" aria-selected="false" aria-controls="demo-panel-context" data-tab-group="demo" data-tab-target="demo-panel-context">{{demos.tab.context}}</button>
         <button type="button" role="tab" id="demo-tab-financial" tabindex="-1" aria-selected="false" aria-controls="demo-panel-financial" data-tab-group="demo" data-tab-target="demo-panel-financial">{{demos.tab.financial}}</button>
         <button type="button" role="tab" id="demo-tab-build" tabindex="-1" aria-selected="false" aria-controls="demo-panel-build" data-tab-group="demo" data-tab-target="demo-panel-build">{{demos.tab.build}}</button>
+        <span class="step-count" aria-hidden="true">1 / 5</span>
+      </div>
+      <button type="button" class="stage-pause step-btn" data-step="1" aria-label="{{demos.next}}" title="{{demos.next}}"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
       </div>
 
       <div class="demo-stage">
@@ -217,55 +225,43 @@
     <p class="note">{{tpl.g.note}}</p>
 
     <div class="tpl-explorer">
-      <div class="seg-bar tpl-tabs" role="group" aria-label="{{tpl.filter.label}}">
-        <button type="button" aria-pressed="true" data-tpl-filter="all">{{tpl.filter.all}} <span class="tab-count">{{count:tpl.list.finance,tpl.list.sales,tpl.list.inventory,tpl.list.purchasing,tpl.list.production,tpl.list.projects,tpl.list.service,tpl.list.management,tpl.list.system}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="finance">{{tpl.cat.finance}} <span class="tab-count">{{count:tpl.list.finance}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="sales">{{tpl.cat.sales}} <span class="tab-count">{{count:tpl.list.sales}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="inventory">{{tpl.cat.inventory}} <span class="tab-count">{{count:tpl.list.inventory}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="purchasing">{{tpl.cat.purchasing}} <span class="tab-count">{{count:tpl.list.purchasing}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="production">{{tpl.cat.production}} <span class="tab-count">{{count:tpl.list.production}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="projects">{{tpl.cat.projects}} <span class="tab-count">{{count:tpl.list.projects}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="service">{{tpl.cat.service}} <span class="tab-count">{{count:tpl.list.service}}</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="mgmt-system">{{tpl.filter.other}} <span class="tab-count">{{count:tpl.list.management,tpl.list.system}}</span></button>
-      </div>
-
       <div class="tpl-directory" id="tpl-directory">
-        <div class="tpl-group" data-tpl-cat="finance">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-finance"/></svg><span>{{tpl.cat.finance}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.finance}}</span></h3>
+        <details class="tpl-group" data-tpl-cat="finance">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-finance"/></svg><span>{{tpl.cat.finance}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.finance}}</span></h3></summary>
           <ul>{{list:tpl.list.finance}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="sales">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-sales"/></svg><span>{{tpl.cat.sales}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.sales}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="sales">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-sales"/></svg><span>{{tpl.cat.sales}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.sales}}</span></h3></summary>
           <ul>{{list:tpl.list.sales}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="inventory">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-inventory"/></svg><span>{{tpl.cat.inventory}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.inventory}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="inventory">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-inventory"/></svg><span>{{tpl.cat.inventory}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.inventory}}</span></h3></summary>
           <ul>{{list:tpl.list.inventory}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="purchasing">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-purchasing"/></svg><span>{{tpl.cat.purchasing}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.purchasing}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="purchasing">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-purchasing"/></svg><span>{{tpl.cat.purchasing}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.purchasing}}</span></h3></summary>
           <ul>{{list:tpl.list.purchasing}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="production">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-production"/></svg><span>{{tpl.cat.production}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.production}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="production">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-production"/></svg><span>{{tpl.cat.production}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.production}}</span></h3></summary>
           <ul>{{list:tpl.list.production}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="projects">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-projects"/></svg><span>{{tpl.cat.projects}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.projects}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="projects">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-projects"/></svg><span>{{tpl.cat.projects}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.projects}}</span></h3></summary>
           <ul>{{list:tpl.list.projects}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="service">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-service"/></svg><span>{{tpl.cat.service}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.service}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="service">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-service"/></svg><span>{{tpl.cat.service}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.service}}</span></h3></summary>
           <ul>{{list:tpl.list.service}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="mgmt-system">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>{{tpl.cat.management}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.management}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="mgmt-system">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>{{tpl.cat.management}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.management}}</span></h3></summary>
           <ul>{{list:tpl.list.management}}</ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="mgmt-system">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>{{tpl.cat.system}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.system}}</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="mgmt-system">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>{{tpl.cat.system}}</span></span><span class="vh">: </span><span class="tpl-count">{{count:tpl.list.system}}</span></h3></summary>
           <ul>{{list:tpl.list.system}}</ul>
-        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -280,32 +276,12 @@
 
     <div class="cap-row split">
       <div>
-        <h3>{{sheet.title}}</h3>
-        <p class="sub">{{sheet.lead}}</p>
-        <ul class="checks">{{checks:sheet.list}}</ul><p class="cap-plan">{{sheet.plan}}</p>
-        <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
-      </div>
-      {{shot:sheet|sheet.shot}}
-    </div>
-
-    <div class="cap-row split split-rev">
-      <div>
         <h3>{{ext.title}}</h3>
         <p class="sub">{{ext.lead}}</p>
         <ul class="checks">{{checks:ext.list}}</ul><p class="cap-plan">{{ext.plan}}</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/extension-fields.mp4" data-video-poster="{{root}}assets/landing/video/extension-fields.webp" data-video-caption="{{ext.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ext.watch}}</span></button></p>
       </div>
       {{shot:extension-fields|ext.shot}}
-    </div>
-
-    <div class="cap-row split">
-      <div>
-        <h3>{{scripts.title}}</h3>
-        <p class="sub">{{scripts.lead}}</p>
-        <ul class="checks">{{checks:scripts.list}}</ul><p class="cap-plan">{{scripts.plan}}</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{scripts.watch}}</span></button></p>
-      </div>
-      {{shot:script-editor|scripts.shot}}
     </div>
 
     <div class="cap-row split split-rev">
@@ -316,6 +292,26 @@
         <p class="cap-action"><button type="button" class="btn" data-video-src="{{root}}assets/landing/video/financial-report.mp4" data-video-poster="{{root}}assets/landing/video/financial-report.webp" data-video-caption="{{sources.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></button></p>
       </div>
       {{shot:financial-report|sources.still}}
+    </div>
+
+    <div class="cap-row split">
+      <div>
+        <h3>{{sheet.title}}</h3>
+        <p class="sub">{{sheet.lead}}</p>
+        <ul class="checks">{{checks:sheet.list}}</ul><p class="cap-plan">{{sheet.plan}}</p>
+        <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
+      </div>
+      {{shot:sheet|sheet.shot}}
+    </div>
+
+    <div class="cap-row split split-rev">
+      <div>
+        <h3>{{scripts.title}}</h3>
+        <p class="sub">{{scripts.lead}}</p>
+        <ul class="checks">{{checks:scripts.list}}</ul><p class="cap-plan">{{scripts.plan}}</p>
+        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{scripts.watch}}</span></button></p>
+      </div>
+      {{shot:script-editor|scripts.shot}}
     </div>
 
     <div class="cap-row split">
@@ -767,6 +763,8 @@
       t.tabIndex = selected ? 0 : -1;
     });
     positionSegThumb(bar, thumb, tabs[nextIdx], false);
+    const count = bar?.querySelector('.step-count');
+    if (count) count.textContent = `${nextIdx + 1} / ${tabs.length}`;
 
     clearTimeout(animTimerRef.id);
     panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
@@ -793,6 +791,35 @@
         panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
       }, 600);
     }
+  }
+
+  // a horizontal swipe moves one slide; a touch on a video's control bar is left to the video
+  function bindSwipe(el, onDir) {
+    if (!el) return;
+    let x = 0;
+    let y = 0;
+    let off = false;
+    el.addEventListener('touchstart', e => {
+      off = e.touches.length !== 1;
+      if (off) return;
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+      const v = e.target.closest('video');
+      if (v && y > v.getBoundingClientRect().bottom - 56) off = true;
+    }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (off || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) onDir(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  // the phone stepper's arrow buttons
+  function bindStepper(wrap, tabs, getIdx, go) {
+    wrap?.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+      const d = Number(b.dataset.step);
+      go((getIdx() + d + tabs.length) % tabs.length, d);
+    }));
   }
 
   // a hidden slide's image loads when the slide shows, and the next one with it
@@ -855,25 +882,9 @@
       selectHeroSlide(next, dir);
       syncHeroCarousel();
     });
-    if (heroStageFrame) {
-      let touchX = 0;
-      let touchY = 0;
-      heroStageFrame.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1) return;
-        touchX = e.touches[0].clientX;
-        touchY = e.touches[0].clientY;
-      }, { passive: true });
-      heroStageFrame.addEventListener('touchend', e => {
-        if (e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - touchX;
-        const dy = e.changedTouches[0].clientY - touchY;
-        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          if (dx < 0) selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
-          else selectHeroSlide((heroIdx - 1 + heroTabs.length) % heroTabs.length, -1);
-          syncHeroCarousel();
-        }
-      }, { passive: true });
-    }
+    const heroStep = (i, d) => { selectHeroSlide(i, d); syncHeroCarousel(); };
+    bindSwipe(heroStageFrame, d => heroStep((heroIdx + d + heroTabs.length) % heroTabs.length, d));
+    bindStepper(heroStage.querySelector('.stage-controls'), heroTabs, () => heroIdx, heroStep);
     heroStage.addEventListener('mouseenter', () => { heroHover = true; syncHeroCarousel(); });
     heroStage.addEventListener('mouseleave', () => { heroHover = false; syncHeroCarousel(); });
     heroStage.addEventListener('focusin', e => {
@@ -936,6 +947,8 @@
   if (demoTabBar && demoTabs.length) {
     observeSegThumb(demoTabBar, demoThumb, () => demoTabs[demoIdx]);
     bindTabKeys(demoTabs, () => demoIdx, (next, dir) => selectDemoTab(next, dir));
+    bindStepper(document.querySelector('.demo-theater .stepper'), demoTabs, () => demoIdx, selectDemoTab);
+    bindSwipe(demoStage, d => selectDemoTab((demoIdx + d + demoTabs.length) % demoTabs.length, d));
   }
   document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
     tab.addEventListener('click', () => {
@@ -984,19 +997,6 @@
     updateHeroPauseBtn();
     syncHeroCarousel();
     pauseAllDemos();
-  });
-
-  // 5. Template explorer category filter
-  const tplTabs = [...document.querySelectorAll('[data-tpl-filter]')];
-  const tplDir = document.getElementById('tpl-directory');
-  const tplGroups = [...document.querySelectorAll('.tpl-group[data-tpl-cat]')];
-  tplTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.tplFilter;
-      tplTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
-      tplGroups.forEach(g => { g.hidden = cat !== 'all' && g.dataset.tplCat !== cat; });
-      if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
-    });
   });
 
   // the comparison on a phone: ALive next to one alternative at a time
