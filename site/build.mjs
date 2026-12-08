@@ -92,10 +92,12 @@ function thumb(name, captionKey, t, root) {
 function video(name, captionKey, t, root) {
   const cap = esc(t[captionKey]);
   const file = `assets/landing/video/${name}`;
+  // a text alternative: what the clip does, step by step (key <caption>.steps, a | list)
+  const steps = t[`${captionKey}.steps`];
   const body = existsSync(join(out, `${file}.mp4`))
-    ? `<video data-src="${root}${file}.mp4" data-poster="${root}${file}.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="${name}" aria-label="${esc(t['ui.video'])}" aria-describedby="cap-${name}"></video>`
+    ? `<video data-src="${root}${file}.mp4" data-poster="${root}${file}.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="${name}" aria-label="${esc(t['ui.video'])}" aria-describedby="cap-${name}${steps ? ` steps-${name}` : ''}"></video>`
     : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['video.pending'])}</div>`;
-  return `<figure class="shot-fig vid">${body}<figcaption id="cap-${name}">${cap}</figcaption></figure>`;
+  return `<figure class="shot-fig vid">${body}<figcaption id="cap-${name}">${cap}</figcaption>${steps ? `<details class="vid-steps"><summary>${esc(t['ui.steps'])}</summary><ol id="steps-${name}">${steps.split('|').map(s => `<li>${esc(s)}</li>`).join('')}</ol></details>` : ''}</figure>`;
 }
 
 function compareRows(key, t) {
@@ -104,7 +106,7 @@ function compareRows(key, t) {
     .split('|')
     .map(row => {
       const [dim, alive, bi, excel] = row.split('::').map(s => esc(s.trim()));
-      return `<tr role="row"><th scope="row" role="rowheader">${dim}</th><td role="cell" class="col-alive" data-label="${cols[0]}">${alive}</td><td role="cell" data-label="${cols[1]}">${bi}</td><td role="cell" data-label="${cols[2]}">${excel}</td></tr>`;
+      return `<tr role="row"><th scope="row" role="rowheader">${dim}</th><td role="cell" class="col-alive" data-label="${cols[0]}">${alive}</td><td role="cell" class="col-bi" data-label="${cols[1]}">${bi}</td><td role="cell" class="col-excel" data-label="${cols[2]}">${excel}</td></tr>`;
     })
     .join('');
 }

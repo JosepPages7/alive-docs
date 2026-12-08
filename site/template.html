@@ -336,7 +336,14 @@
       <h2>{{compare.title}}</h2>
       <p class="sub">{{compare.sub}}</p>
     </div>
-    <div class="table-wrap">
+    <div class="cmp-switch">
+      <span id="cmp-with">{{compare.with}}</span>
+      <div class="seg-bar" role="group" aria-labelledby="cmp-with">
+        <button type="button" aria-pressed="true" data-cmp-show="bi">{{compare.short.bi}}</button>
+        <button type="button" aria-pressed="false" data-cmp-show="excel">{{compare.short.excel}}</button>
+      </div>
+    </div>
+    <div class="table-wrap" data-cmp="bi">
       <table class="cmp-table" role="table">
         <thead role="rowgroup">
           <tr role="row">
@@ -349,6 +356,7 @@
         <tbody role="rowgroup">{{compare:compare.rows}}</tbody>
       </table>
     </div>
+    <p class="cmp-fit">{{compare.fit}}</p>
   </div>
 </section>
 
@@ -990,6 +998,14 @@
       if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
     });
   });
+
+  // the comparison on a phone: ALive next to one alternative at a time
+  const cmpWrap = document.querySelector('.table-wrap[data-cmp]');
+  const cmpBtns = [...document.querySelectorAll('[data-cmp-show]')];
+  cmpBtns.forEach(btn => btn.addEventListener('click', () => {
+    cmpWrap.dataset.cmp = btn.dataset.cmpShow;
+    cmpBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
 
   // 6. Accessible screenshot lightbox
   const lb = document.getElementById('lightbox');

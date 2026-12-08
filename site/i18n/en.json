@@ -38,6 +38,7 @@
 
   "ui.zoom": "Open full-size screenshot",
   "ui.video": "Demo video, no sound",
+  "ui.steps": "What the video shows",
   "ui.close": "Close",
   "ui.prev": "Previous screenshot",
   "ui.next": "Next screenshot",
@@ -70,8 +71,11 @@
   "demos.title.financial": "Turn BC financial reports into interactive multi-company workspaces",
   "demos.title.build": "Build a live workspace from scratch in two minutes",
   "vid.slice": "In Open orders and quotes, click bars and donut slices to watch every KPI and chart animate live, then drill through to Sales Detail, inspect source rows, and open the Business Central Sales Order.",
+  "vid.slice.steps": "Open the Open orders and quotes workspace: 38 documents worth 202,997.|Click the Over 90 days bar in Amount by age and type: every KPI and chart filters to the 20 documents behind it.|Click the OF slice in Amount by salesperson, then the Relecloud bar in Largest customers: 3 documents, 21,021.|Right-click Relecloud and drill through to the Sales Detail tab, filtered on that customer.|Show the source rows of its orders: the three open orders behind the figure.|Open order 101012 in Business Central’s own Sales Order page.",
   "vid.drill": "From a chart bar in Sales pipeline, drill through to its underlying rows and straight into the Business Central Opportunity card.",
+  "vid.drill.steps": "Open the Sales pipeline workspace: 20,500 estimated, 410 weighted.|Click Helena Ray in By salesperson: the funnel, the KPIs and the closing-month chart filter to her opportunities.|Right-click the bar and drill through to the Opportunities tab: her three open opportunities.|Click OP100025 to open Business Central’s own Opportunity Card.|Close the card and go back to the overview, still filtered on Helena Ray.",
   "vid.context": "Purchase analysis opened directly from a vendor card, already filtered to Graphic Design Institute.",
+  "vid.context.steps": "On the vendor card of Graphic Design Institute, choose Related, then ALive Workspaces.|Pick Purchase analysis and run it for the last 24 months.|The workspace opens filtered to that vendor: 105,688 of purchases and 2,375 in open orders.|Switch to the What we buy tab: purchases by category, the top 10 items, and unit cost by item with a monthly trend line.|Show the source rows of ATHENS Mobile Pedestal, then open the item in Business Central.|Close the workspace to return to the vendor card.",
   "ai.shot": "One sentence in, a workspace out. ALive AI chooses visual queries or an AL script depending on the question, and shows its plan before you keep it.",
   "video.pending": "Video to come",
 
@@ -126,6 +130,7 @@
   "ext.shot": "The Query Designer with a table from another extension.",
   "ext.watch": "See how easy it is to build",
   "ext.video": "From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment.",
+  "ext.video.steps": "In Workspace Studio, start a blank workspace and design its query in the Query Designer.|Add the Customer table with No., Name, the Sales (LCY) and Profit (LCY) FlowFields, and the Segment Code extension field.|From Related, join the custom Customer Segment table and add its Description and Target Margin %.|Run it: one row per customer, with its segment.|Add a calculated Target column from Sales (LCY) and the segment’s Target Margin %.|Switch the view to a pivot and group by segment, then by customer.",
 
   "scripts.title": "AL scripts built into Workspaces, with nothing to publish",
   "scripts.lead": "When a visual query is not enough, write complex business logic directly in the Studio's integrated AL editor and interpreter. No VS Code project, no extension to deploy, and instant live results.",
@@ -161,6 +166,7 @@
   "sources.still": "Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace.",
   "sources.watch": "Watch the financial reports video",
   "sources.shot": "Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central.",
+  "sources.shot.steps": "In Workspace Studio, add a workspace from financial reports and tick three: Capital Structure, Calculation Of Cash Flow and Balance Sheet.|Each report becomes a dataset with a tab of its own.|Run the workspace: the dialog asks for the period, the companies and the reports’ own filters.|Read each statement on its tab, and the Balance Sheet as a waterfall chart.|In the cash flow statement, click the Open Purchase Orders amount to drill down to Business Central’s own cash flow account.",
 
   "sched.title": "Optional schedules for entry-heavy workspaces",
   "sched.lead": "Most workspaces run live on demand and never need a schedule. For ones that scan large ledger tables across long periods, you can optionally schedule them in the background so they open at once.",
@@ -191,7 +197,11 @@
   "compare.col.alive": "ALive Analysis",
   "compare.col.bi": "External BI platform",
   "compare.col.excel": "Excel reporting add-in",
-  "compare.rows": "Where the user works::A page inside Business Central::A separate app or portal::Excel plus a vendor portal|What to install and run::One BC extension::Cloud service, data model, often a gateway or warehouse::Per-user Excel add-in plus vendor cloud service|Where your data lives::Stays inside Business Central::Copied into the external platform::Pulled into workbooks and vendor service|Data freshness::Live on every run::As of the last scheduled refresh::Live on workbook refresh|Security model::Your user's BC permissions::A second model to build and sync::Vendor roles plus BC web service access|Risk of changing data::None, read-only by construction::None on read copy::Depends on the product; some write back|BC reports and financial reports::Native sources, calculated by BC::Rebuilt by hand in the BI model::Rebuilt as spreadsheet formulas|Back to the BC record::Drilldown and open in context::Typically an external link::Typically a drilldown inside Excel|AI and your data::Optional, metadata only, your own key::Usually inspects workspace data::Usually inspects workbook data|Data outside Business Central::Business Central only::Many systems in one model::Supported ERPs",
+  "compare.with": "Compare with",
+  "compare.short.bi": "BI platform",
+  "compare.short.excel": "Excel add-in",
+  "compare.rows": "Where the user works::A page inside Business Central::A separate app or portal::Excel plus a vendor portal|What to install and run::One BC extension::Cloud service, data model, often a gateway or warehouse::Per-user Excel add-in plus vendor cloud service|Your data::Stays in Business Central, live on every run::Copied out, as of the last scheduled refresh::Pulled into workbooks and the vendor service, live on refresh|Security model::Your user’s BC permissions::A second model to build and sync::Vendor roles plus BC web service access|BC reports and financial reports::Native sources, calculated by BC::Rebuilt by hand in the BI model::Rebuilt as spreadsheet formulas",
+  "compare.fit": "Need many systems in one model, not only Business Central? An external BI platform fits better.",
 
   "sec.title": "Your data stays in Business Central",
   "sec.lead": "ALive Analysis is an extension inside Business Central, not a service beside it. There is nowhere else for your data to go.",
