@@ -375,7 +375,8 @@ h1 .hero-accent {
   transition: background-color 160ms var(--ease), color 160ms var(--ease);
 }
 .seg-bar button:hover { color: var(--fg); }
-.seg-bar button[aria-selected="true"] {
+.seg-bar button[aria-selected="true"],
+.seg-bar button[aria-pressed="true"] {
   background: var(--card);
   color: var(--ink);
   box-shadow: 0 1px 3px rgba(11, 44, 48, 0.12);
@@ -554,6 +555,12 @@ h1 .hero-accent {
 }
 .ai-visual { cursor: pointer; background: var(--ink); }
 .ai-visual svg { display: block; width: 100%; height: auto; }
+/* the diagram's labels, in SVG units (800 wide) */
+.ai-visual text { font-family: var(--font-body); font-weight: 600; }
+.ai-vis-prompt { font-size: 15px; }
+.ai-vis-label { font-size: 16px; font-weight: 700; }
+.ai-vis-table { font-size: 14px; font-weight: 700; }
+.ai-vis-small { font-size: 14px; font-weight: 500; }
 .shot-btn:hover, .thumb-btn:hover, .ai-visual:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
@@ -1451,7 +1458,7 @@ html:has(.video-modal[open]) nav.top {
 <a class="skip" href="#content">Skip to content</a>
 <div id="top-sentinel" aria-hidden="true"></div>
 
-<nav class="top" aria-label="Primary">
+<nav class="top" aria-label="Main">
   <div class="inner">
     <a class="mark" href="./"><svg aria-hidden="true"><use href="#mark"/></svg><span>ALive Analysis</span></a>
     <div class="links" id="primary-links">
@@ -1497,7 +1504,7 @@ html:has(.video-modal[open]) nav.top {
       </div>
     </div>
 
-    <div class="hero-stage" aria-roledescription="carousel" aria-label="Interactive product preview">
+    <div class="hero-stage" role="region" aria-roledescription="carousel" aria-label="Interactive product preview">
       <div class="stage-controls">
         <div class="seg-bar" role="tablist" aria-label="Interactive product preview">
           <span class="seg-thumb" aria-hidden="true"></span>
@@ -1512,9 +1519,9 @@ html:has(.video-modal[open]) nav.top {
       </div>
       <div class="stage-frame">
         <div id="hero-panel-1" class="stage-slide is-active" role="tabpanel" aria-labelledby="hero-tab-1"><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/ceo-dashboard-2400.webp" data-lightbox-caption="The CEO dashboard template, running on the CRONUS demo company." aria-label="Open full-size screenshot: The CEO dashboard template, running on the CRONUS demo company."><img src="./assets/landing/ceo-dashboard-2400.webp" srcset="./assets/landing/ceo-dashboard-800.webp 800w, ./assets/landing/ceo-dashboard-1600.webp 1600w, ./assets/landing/ceo-dashboard-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The CEO dashboard template, running on the CRONUS demo company." fetchpriority="high"></button><figcaption>The CEO dashboard template, running on the CRONUS demo company.</figcaption></figure></div>
-        <div id="hero-panel-2" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-2" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img src="./assets/landing/sheet-2400.webp" srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." loading="lazy"></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure></div>
-        <div id="hero-panel-3" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-3" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/query-designer-2400.webp" data-lightbox-caption="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." aria-label="Open full-size screenshot: The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables."><img src="./assets/landing/query-designer-2400.webp" srcset="./assets/landing/query-designer-800.webp 800w, ./assets/landing/query-designer-1600.webp 1600w, ./assets/landing/query-designer-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." loading="lazy"></button><figcaption>The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables.</figcaption></figure></div>
-        <div id="hero-panel-4" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-4" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/workspace-studio-2400.webp" data-lightbox-caption="Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central." aria-label="Open full-size screenshot: Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central."><img src="./assets/landing/workspace-studio-2400.webp" srcset="./assets/landing/workspace-studio-800.webp 800w, ./assets/landing/workspace-studio-1600.webp 1600w, ./assets/landing/workspace-studio-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central." loading="lazy"></button><figcaption>Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central.</figcaption></figure></div>
+        <div id="hero-panel-2" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-2" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img data-src="./assets/landing/sheet-2400.webp" data-srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." ></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure></div>
+        <div id="hero-panel-3" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-3" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/query-designer-2400.webp" data-lightbox-caption="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." aria-label="Open full-size screenshot: The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables."><img data-src="./assets/landing/query-designer-2400.webp" data-srcset="./assets/landing/query-designer-800.webp 800w, ./assets/landing/query-designer-1600.webp 1600w, ./assets/landing/query-designer-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." ></button><figcaption>The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables.</figcaption></figure></div>
+        <div id="hero-panel-4" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-4" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/workspace-studio-2400.webp" data-lightbox-caption="Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central." aria-label="Open full-size screenshot: Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central."><img data-src="./assets/landing/workspace-studio-2400.webp" data-srcset="./assets/landing/workspace-studio-800.webp 800w, ./assets/landing/workspace-studio-1600.webp 1600w, ./assets/landing/workspace-studio-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central." ></button><figcaption>Workspace Studio: configure pivots, charts, KPIs, slicers and calculated columns side by side inside Business Central.</figcaption></figure></div>
       </div>
     </div>
   </div>
@@ -1559,23 +1566,23 @@ html:has(.video-modal[open]) nav.top {
       <div class="demo-stage">
         <div id="demo-panel-slice" class="demo-panel stage-slide is-active" role="tabpanel" aria-labelledby="demo-tab-slice">
           <h3>Click any value to slice the whole page</h3>
-          <figure class="shot-fig vid"><video src="./assets/landing/video/slice.mp4" poster="./assets/landing/video/slice.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="slice"></video><figcaption>In Open orders and quotes, click bars and donut slices to watch every KPI and chart animate live, then drill through to Sales Detail, inspect source rows, and open the Business Central Sales Order.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/slice.mp4" data-poster="./assets/landing/video/slice.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="slice" aria-label="Demo video, no sound" aria-describedby="cap-slice"></video><figcaption id="cap-slice">In Open orders and quotes, click bars and donut slices to watch every KPI and chart animate live, then drill through to Sales Detail, inspect source rows, and open the Business Central Sales Order.</figcaption></figure>
         </div>
         <div id="demo-panel-drill" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-drill" aria-hidden="true" inert>
           <h3>Follow a number back to its Business Central card</h3>
-          <figure class="shot-fig vid"><video src="./assets/landing/video/drill.mp4" poster="./assets/landing/video/drill.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="drill"></video><figcaption>From a chart bar in Sales pipeline, drill through to its underlying rows and straight into the Business Central Opportunity card.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/drill.mp4" data-poster="./assets/landing/video/drill.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="drill" aria-label="Demo video, no sound" aria-describedby="cap-drill"></video><figcaption id="cap-drill">From a chart bar in Sales pipeline, drill through to its underlying rows and straight into the Business Central Opportunity card.</figcaption></figure>
         </div>
         <div id="demo-panel-context" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-context" aria-hidden="true" inert>
           <h3>Open a workspace already filtered to one vendor or customer</h3>
-          <figure class="shot-fig vid"><video src="./assets/landing/video/context.mp4" poster="./assets/landing/video/context.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="context"></video><figcaption>Purchase analysis opened directly from a vendor card, already filtered to Graphic Design Institute.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/context.mp4" data-poster="./assets/landing/video/context.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="context" aria-label="Demo video, no sound" aria-describedby="cap-context"></video><figcaption id="cap-context">Purchase analysis opened directly from a vendor card, already filtered to Graphic Design Institute.</figcaption></figure>
         </div>
         <div id="demo-panel-financial" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-financial" aria-hidden="true" inert>
           <h3>Turn BC financial reports into interactive multi-company workspaces</h3>
-          <figure class="shot-fig vid"><video src="./assets/landing/video/financial-report.mp4" poster="./assets/landing/video/financial-report.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="financial-report"></video><figcaption>Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/financial-report.mp4" data-poster="./assets/landing/video/financial-report.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="financial-report" aria-label="Demo video, no sound" aria-describedby="cap-financial-report"></video><figcaption id="cap-financial-report">Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central.</figcaption></figure>
         </div>
         <div id="demo-panel-build" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-build" aria-hidden="true" inert>
           <h3>Build a live workspace from scratch in two minutes</h3>
-          <figure class="shot-fig vid"><video src="./assets/landing/video/extension-fields.mp4" poster="./assets/landing/video/extension-fields.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="extension-fields"></video><figcaption>From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/extension-fields.mp4" data-poster="./assets/landing/video/extension-fields.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="extension-fields" aria-label="Demo video, no sound" aria-describedby="cap-extension-fields"></video><figcaption id="cap-extension-fields">From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment.</figcaption></figure>
         </div>
       </div>
     </div>
@@ -1605,16 +1612,16 @@ html:has(.video-modal[open]) nav.top {
     <p class="note">Click any template screenshot to inspect it full size. Every template ships in English and Spanish.</p>
 
     <div class="tpl-explorer">
-      <div class="seg-bar tpl-tabs" role="tablist" aria-label="Filter templates by area">
-        <button type="button" role="tab" aria-selected="true" data-tpl-filter="all">All <span class="tab-count">46</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="finance">Finance <span class="tab-count">14</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="sales">Sales <span class="tab-count">13</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="inventory">Inventory <span class="tab-count">6</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="purchasing">Purchasing <span class="tab-count">5</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="production">Production <span class="tab-count">2</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="projects">Projects <span class="tab-count">2</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="service">Service <span class="tab-count">2</span></button>
-        <button type="button" role="tab" aria-selected="false" data-tpl-filter="mgmt-system">Management &amp; System <span class="tab-count">2</span></button>
+      <div class="seg-bar tpl-tabs" role="group" aria-label="Filter templates by area">
+        <button type="button" aria-pressed="true" data-tpl-filter="all">All <span class="tab-count">46</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="finance">Finance <span class="tab-count">14</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="sales">Sales <span class="tab-count">13</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="inventory">Inventory <span class="tab-count">6</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="purchasing">Purchasing <span class="tab-count">5</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="production">Production <span class="tab-count">2</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="projects">Projects <span class="tab-count">2</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="service">Service <span class="tab-count">2</span></button>
+        <button type="button" aria-pressed="false" data-tpl-filter="mgmt-system">Management &amp; System <span class="tab-count">2</span></button>
       </div>
 
       <div class="tpl-directory" id="tpl-directory">
@@ -1814,7 +1821,7 @@ html:has(.video-modal[open]) nav.top {
       </div>
       <figure class="shot-fig">
         <button type="button" class="ai-visual" data-video-src="./assets/landing/video/ai.mp4" data-video-poster="./assets/landing/video/ai.webp" data-video-caption="Visual queries: one prompt generates two BC queries (Customers and Open Entries) with joins, KPIs, charts, and drilldown to Business Central." aria-label="Demo: visual queries">
-          <svg viewBox="0 0 800 450" role="img" aria-label="ALive AI emblem: metadata-only assistant for Business Central">
+          <svg viewBox="0 0 800 450" role="img" aria-label="Diagram: a one-sentence request and Business Central table and field definitions go to ALive AI, which returns a workspace draft that opens unsaved for review; record values are never sent.">
             <defs>
               <radialGradient id="ai-glow" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#149ba8" stop-opacity="0.34"/>
@@ -1827,23 +1834,31 @@ html:has(.video-modal[open]) nav.top {
             <rect width="800" height="450" fill="#0b2c30"/>
             <rect width="800" height="450" fill="url(#ai-dots)"/>
             <rect width="800" height="450" fill="url(#ai-glow)"/>
-            <!-- Left: table & field metadata schema cards -->
+            <!-- Top: the user's one-sentence request -->
+            <rect x="190" y="14" width="420" height="40" rx="20" fill="#103a3f" stroke="#4bc2cd" stroke-opacity="0.55" stroke-width="1.5"/>
+            <text class="ai-vis-prompt" x="400" y="39" text-anchor="middle" fill="#f4fafa">“Sales and balance of each customer this year”</text>
+            <path d="M400 54 V166" fill="none" stroke="#4bc2cd" stroke-width="2" stroke-dasharray="5 5"/>
+            <!-- Left: table & field definitions, the only data that goes -->
+            <text class="ai-vis-label" x="64" y="78" fill="#a6c9cd">Table and field definitions</text>
             <g stroke="#a6c9cd" stroke-opacity="0.38" stroke-width="1.5">
               <rect x="64" y="88" width="196" height="122" rx="10" fill="#103a3f"/>
               <line x1="64" y1="124" x2="260" y2="124"/>
               <rect x="64" y="240" width="196" height="122" rx="10" fill="#103a3f"/>
               <line x1="64" y1="276" x2="260" y2="276"/>
             </g>
+            <text class="ai-vis-table" x="82" y="111" fill="#f4fafa">Customer</text>
+            <text class="ai-vis-table" x="82" y="263" fill="#f4fafa">Cust. Ledger Entry</text>
             <g fill="#a6c9cd">
-              <rect x="82" y="101" width="76" height="10" rx="5" fill-opacity="0.85"/>
               <rect x="82" y="140" width="118" height="8" rx="4" fill-opacity="0.45"/>
               <rect x="82" y="160" width="96" height="8" rx="4" fill-opacity="0.35"/>
               <rect x="82" y="180" width="134" height="8" rx="4" fill-opacity="0.35"/>
-              <rect x="82" y="253" width="92" height="10" rx="5" fill-opacity="0.85"/>
               <rect x="82" y="292" width="110" height="8" rx="4" fill-opacity="0.45"/>
               <rect x="82" y="312" width="138" height="8" rx="4" fill-opacity="0.35"/>
               <rect x="82" y="332" width="88" height="8" rx="4" fill-opacity="0.35"/>
             </g>
+            <!-- Below left: what never goes -->
+            <rect x="22" y="380" width="280" height="32" rx="16" fill="none" stroke="#a6c9cd" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text class="ai-vis-small" x="162" y="401" text-anchor="middle" fill="#a6c9cd">Record values: never sent</text>
             <!-- Connectors through metadata shield + AI spark -->
             <path d="M260 149 C308 149 318 225 348 225" fill="none" stroke="#4bc2cd" stroke-width="2" stroke-dasharray="5 5"/>
             <path d="M260 301 C308 301 318 225 348 225" fill="none" stroke="#4bc2cd" stroke-width="2" stroke-dasharray="5 5"/>
@@ -1852,7 +1867,9 @@ html:has(.video-modal[open]) nav.top {
             <circle cx="400" cy="225" r="56" fill="#0e7c86" fill-opacity="0.24" stroke="#4bc2cd" stroke-opacity="0.55" stroke-width="1.5"/>
             <path d="M400 175 L440 192 V222 C440 248 423 270 400 280 C377 270 360 248 360 222 V192 Z" fill="#0e7c86" stroke="#f4fafa" stroke-width="2" stroke-linejoin="round"/>
             <path d="M400 202 C402 216 408 222 422 224 C408 226 402 232 400 246 C398 232 392 226 378 224 C392 222 398 216 400 202 Z" fill="#f4fafa"/>
-            <!-- Right: generated workspace blueprint -->
+            <text class="ai-vis-label" x="400" y="310" text-anchor="middle" fill="#f4fafa">Metadata only</text>
+            <!-- Right: generated workspace draft -->
+            <text class="ai-vis-label" x="532" y="78" fill="#a6c9cd">Workspace draft</text>
             <rect x="532" y="88" width="204" height="274" rx="12" fill="#103a3f" stroke="#a6c9cd" stroke-opacity="0.45" stroke-width="1.5"/>
             <rect x="550" y="108" width="78" height="44" rx="6" fill="#0e7c86" fill-opacity="0.55" stroke="#4bc2cd" stroke-opacity="0.5"/>
             <rect x="638" y="108" width="80" height="44" rx="6" fill="#0e7c86" fill-opacity="0.35" stroke="#a6c9cd" stroke-opacity="0.3"/>
@@ -1869,6 +1886,7 @@ html:has(.video-modal[open]) nav.top {
             <rect x="564" y="300" width="140" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.55"/>
             <rect x="564" y="316" width="116" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.35"/>
             <rect x="564" y="330" width="130" height="7" rx="3.5" fill="#a6c9cd" fill-opacity="0.25"/>
+            <text class="ai-vis-small" x="634" y="401" text-anchor="middle" fill="#a6c9cd">Opens unsaved for review</text>
           </svg>
         </button>
         <figcaption>One sentence in, a workspace out. ALive AI chooses visual queries or an AL script depending on the question, and shows its plan before you keep it.</figcaption>
@@ -2010,7 +2028,7 @@ html:has(.video-modal[open]) nav.top {
   </div>
 </dialog>
 
-<dialog id="video-modal" class="lightbox video-modal" aria-label="ALive AI demo video">
+<dialog id="video-modal" class="lightbox video-modal" aria-labelledby="vm-caption">
   <div class="lb-bar">
     <p class="lb-caption" id="vm-caption"></p>
     <div class="lb-controls">
@@ -2158,12 +2176,24 @@ html:has(.video-modal[open]) nav.top {
     }
   }
 
+  // a hidden slide's image loads when the slide shows, and the next one with it
+  function hydrateImgs(panel) {
+    panel?.querySelectorAll('img[data-srcset]').forEach(img => {
+      img.srcset = img.dataset.srcset;
+      img.src = img.dataset.src;
+      img.removeAttribute('data-srcset');
+      img.removeAttribute('data-src');
+    });
+  }
+  addEventListener('load', () => hydrateImgs(heroPanels[1]), { once: true });
   const heroAnimRef = { id: 0 };
   function selectHeroSlide(nextIdx, forcedDir) {
     if (nextIdx === heroIdx || nextIdx < 0 || nextIdx >= heroPanels.length || !heroPanels[nextIdx]) return;
     const prevIdx = heroIdx;
     const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
     heroIdx = nextIdx;
+    hydrateImgs(heroPanels[heroIdx]);
+    hydrateImgs(heroPanels[heroIdx + 1]);
     activateSlide(heroTabs, heroPanels, heroSegBar, heroThumb, heroStageFrame, prevIdx, heroIdx, dir, heroAnimRef);
   }
 
@@ -2248,6 +2278,14 @@ html:has(.video-modal[open]) nav.top {
   let demoIdx = 0;
   const demoAnimRef = { id: 0 };
   let demoInView = false;
+  function hydrateVideo(v) {
+    if (!v?.dataset.src) return;
+    v.poster = v.dataset.poster;
+    v.preload = 'metadata';
+    v.src = v.dataset.src;
+    delete v.dataset.src;
+    delete v.dataset.poster;
+  }
   function pauseAllDemos() {
     document.querySelectorAll('video[data-demo-video]').forEach(v => {
       if (!v.paused) { v.ours = true; v.pause(); }
@@ -2256,6 +2294,7 @@ html:has(.video-modal[open]) nav.top {
   function syncActiveDemo() {
     const activeVideo = document.querySelector('.demo-panel.is-active video[data-demo-video]');
     if (!activeVideo) return;
+    if (demoInView) hydrateVideo(activeVideo);
     if (demoInView && !still.matches && !activeVideo.dataset.paused) {
       activeVideo.play().catch(() => {});
     } else if (!demoInView && !activeVideo.paused) {
@@ -2271,6 +2310,7 @@ html:has(.video-modal[open]) nav.top {
     pauseAllDemos();
     activateSlide(demoTabs, demoPanels, demoTabBar, demoThumb, demoStage, prevIdx, demoIdx, dir, demoAnimRef);
     const v = demoPanels[demoIdx]?.querySelector('video[data-demo-video]');
+    hydrateVideo(v);
     if (v) { delete v.dataset.paused; v.currentTime = 0; }
     syncActiveDemo();
   }
@@ -2302,6 +2342,11 @@ html:has(.video-modal[open]) nav.top {
       demoInView = e.isIntersecting;
       syncActiveDemo();
     }, { threshold: 0.35 }).observe(demoStage);
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      hydrateVideo(document.querySelector('.demo-panel.is-active video[data-demo-video]'));
+      io.disconnect();
+    }, { rootMargin: '600px 0px' }).observe(demoStage);
   }
   document.querySelectorAll('video[data-demo-video]').forEach(v => {
     v.addEventListener('pause', () => { if (!v.ours) v.dataset.paused = '1'; v.ours = false; });
@@ -2321,7 +2366,7 @@ html:has(.video-modal[open]) nav.top {
   tplTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const cat = tab.dataset.tplFilter;
-      tplTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      tplTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
       tplGroups.forEach(g => { g.hidden = cat !== 'all' && g.dataset.tplCat !== cat; });
       if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
     });
@@ -2381,7 +2426,7 @@ html:has(.video-modal[open]) nav.top {
     });
   }
 
-  // 7. Accessible video modal for ALive AI
+  // 7. Accessible video modal (every "Watch" button)
   const vm = document.getElementById('video-modal');
   const vmVid = document.getElementById('vm-video');
   const vmCap = document.getElementById('vm-caption');

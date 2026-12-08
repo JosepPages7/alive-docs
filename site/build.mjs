@@ -55,7 +55,7 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 const pathOf = l => (l === DEFAULT ? '' : `${l}/`);
 const check = '<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>';
 
-function shot(name, captionKey, t, root) {
+function shot(name, captionKey, t, root, defer) {
   const cap = esc(t[captionKey]);
   const zoom = esc(t['ui.zoom']);
   const img = `assets/landing/${name}`;
@@ -69,7 +69,7 @@ function shot(name, captionKey, t, root) {
       ? `${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w, ${full} 2400w`
       : `${root}${img}-800.webp 800w, ${full} 1600w`;
     const [w, h] = SHOT_SIZE[name] ?? (has2400 ? [2400, 1350] : [1600, 900]);
-    body = `<button type="button" class="shot-btn" data-lightbox-src="${full}" data-lightbox-caption="${cap}" aria-label="${zoom}: ${cap}"><img src="${full}" srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${cap}" ${load}></button>`;
+    body = `<button type="button" class="shot-btn" data-lightbox-src="${full}" data-lightbox-caption="${cap}" aria-label="${zoom}: ${cap}"><img ${defer ? 'data-' : ''}src="${full}" ${defer ? 'data-' : ''}srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${cap}" ${defer ? '' : load}></button>`;
   } else {
     const ph = join(site, 'placeholders', `${name}.html`);
     body = existsSync(ph) ? readFileSync(ph, 'utf8') : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['shot.pending'])}</div>`;
@@ -93,9 +93,9 @@ function video(name, captionKey, t, root) {
   const cap = esc(t[captionKey]);
   const file = `assets/landing/video/${name}`;
   const body = existsSync(join(out, `${file}.mp4`))
-    ? `<video src="${root}${file}.mp4" poster="${root}${file}.webp" width="1600" height="900" muted loop playsinline controls preload="metadata" data-demo-video="${name}"></video>`
+    ? `<video data-src="${root}${file}.mp4" data-poster="${root}${file}.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="${name}" aria-label="${esc(t['ui.video'])}" aria-describedby="cap-${name}"></video>`
     : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['video.pending'])}</div>`;
-  return `<figure class="shot-fig vid">${body}<figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="shot-fig vid">${body}<figcaption id="cap-${name}">${cap}</figcaption></figure>`;
 }
 
 function compareRows(key, t) {
@@ -129,9 +129,9 @@ for (const l of langs) {
     const [kind, arg] = tag.includes(':') ? tag.split(/:(.*)/s) : ['text', tag];
     const media = { shot, video, thumb }[kind];
     if (media) {
-      const [name, cap] = arg.split('|');
+      const [name, cap, flag] = arg.split('|');
       if (!(cap in t)) { errors.push(`template: unknown text "${cap}"`); return whole; }
-      return media(name, cap, t, root);
+      return media(name, cap, t, root, flag === 'defer');
     }
     if (!(arg in t)) { errors.push(`template: unknown text "${arg}"`); return whole; }
     if (kind === 'text') return esc(t[arg]);
