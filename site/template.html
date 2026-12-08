@@ -98,18 +98,19 @@
     <div class="hero-stage" aria-roledescription="carousel" aria-label="{{hero.stage.label}}">
       <div class="stage-controls">
         <div class="seg-bar" role="tablist" aria-label="{{hero.stage.label}}">
-          <button type="button" role="tab" id="hero-tab-1" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">{{hero.stage.tab1}}</button>
-          <button type="button" role="tab" id="hero-tab-2" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">{{hero.stage.tab2}}</button>
-          <button type="button" role="tab" id="hero-tab-3" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">{{hero.stage.tab3}}</button>
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" id="hero-tab-1" tabindex="0" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">{{hero.stage.tab1}}</button>
+          <button type="button" role="tab" id="hero-tab-2" tabindex="-1" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">{{hero.stage.tab2}}</button>
+          <button type="button" role="tab" id="hero-tab-3" tabindex="-1" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">{{hero.stage.tab3}}</button>
         </div>
         <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="{{hero.stage.pause}}" data-label-play="{{hero.stage.play}}" aria-label="{{hero.stage.pause}}" title="{{hero.stage.pause}}">
           <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
         </button>
       </div>
       <div class="stage-frame">
-        <div id="hero-panel-1" role="tabpanel" aria-labelledby="hero-tab-1">{{shot:ceo-dashboard|hero.shot}}</div>
-        <div id="hero-panel-2" role="tabpanel" aria-labelledby="hero-tab-2" hidden>{{shot:sheet|sheet.shot}}</div>
-        <div id="hero-panel-3" role="tabpanel" aria-labelledby="hero-tab-3" hidden>{{shot:query-designer|hero.stage.shot3}}</div>
+        <div id="hero-panel-1" class="stage-slide is-active" role="tabpanel" aria-labelledby="hero-tab-1">{{shot:ceo-dashboard|hero.shot}}</div>
+        <div id="hero-panel-2" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-2" aria-hidden="true" inert>{{shot:sheet|sheet.shot}}</div>
+        <div id="hero-panel-3" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-3" aria-hidden="true" inert>{{shot:query-designer|hero.stage.shot3}}</div>
       </div>
     </div>
   </div>
@@ -586,6 +587,10 @@
   const heroStage = document.querySelector('.hero-stage');
   const heroTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="hero"]')];
   const heroPauseBtn = document.getElementById('hero-pause');
+  const heroSegBar = heroStage?.querySelector('.seg-bar');
+  const heroThumb = heroStage?.querySelector('.seg-thumb');
+  const heroStageFrame = heroStage?.querySelector('.stage-frame');
+  const heroPanels = heroTabs.map(t => document.getElementById(t.dataset.tabTarget));
   let heroIdx = 0;
   let heroManualPause = still.matches;
   let heroHover = false;
@@ -593,16 +598,71 @@
   let heroModal = false;
   let heroInView = true;
   let heroTimer = 0;
+  let heroAnimTimer = 0;
 
   function selectTab(group, tab) {
     const tabs = [...document.querySelectorAll(`[role="tab"][data-tab-group="${group}"]`)];
-    tabs.forEach((t, i) => {
+    tabs.forEach(t => {
       const selected = t === tab;
       t.setAttribute('aria-selected', String(selected));
       const panel = document.getElementById(t.dataset.tabTarget);
       if (panel) panel.hidden = !selected;
-      if (group === 'hero' && selected) heroIdx = i;
     });
+  }
+
+  function positionHeroThumb(instant = false) {
+    if (!heroSegBar || !heroThumb || !heroTabs[heroIdx]) return;
+    const activeTab = heroTabs[heroIdx];
+    if (instant) heroSegBar.classList.add('is-instant');
+    heroThumb.style.width = activeTab.offsetWidth + 'px';
+    heroThumb.style.height = activeTab.offsetHeight + 'px';
+    heroThumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+    heroSegBar.classList.add('has-thumb');
+    if (instant) {
+      void heroThumb.offsetWidth;
+      heroSegBar.classList.remove('is-instant');
+    }
+  }
+
+  function selectHeroSlide(nextIdx, forcedDir) {
+    if (nextIdx === heroIdx || nextIdx < 0 || nextIdx >= heroPanels.length || !heroPanels[nextIdx]) return;
+    const prevIdx = heroIdx;
+    const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
+    heroIdx = nextIdx;
+
+    heroTabs.forEach((t, i) => {
+      const selected = i === heroIdx;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    positionHeroThumb(false);
+
+    clearTimeout(heroAnimTimer);
+    heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+
+    heroPanels.forEach((panel, i) => {
+      if (!panel) return;
+      const active = i === heroIdx;
+      panel.classList.toggle('is-active', active);
+      if (active) {
+        panel.removeAttribute('aria-hidden');
+        panel.inert = false;
+      } else {
+        panel.setAttribute('aria-hidden', 'true');
+        panel.inert = true;
+      }
+    });
+
+    if (!still.matches && heroStageFrame) {
+      heroStageFrame.classList.toggle('dir-next', dir > 0);
+      heroStageFrame.classList.toggle('dir-prev', dir < 0);
+      void heroStageFrame.offsetWidth;
+      heroPanels[prevIdx]?.classList.add('is-leaving');
+      heroPanels[nextIdx]?.classList.add('is-entering');
+      heroAnimTimer = setTimeout(() => {
+        heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+      }, 600);
+    }
   }
 
   function updateHeroPauseBtn() {
@@ -624,8 +684,7 @@
     heroTimer = 0;
     if (!heroManualPause && !held) {
       heroTimer = setTimeout(() => {
-        const next = heroTabs[(heroIdx + 1) % heroTabs.length];
-        selectTab('hero', next);
+        selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
         syncHeroCarousel();
       }, 5500);
     }
@@ -633,12 +692,55 @@
 
   if (heroStage && heroTabs.length) {
     updateHeroPauseBtn();
+    positionHeroThumb(true);
+    if (heroSegBar && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => positionHeroThumb(true)).observe(heroSegBar);
+    } else {
+      window.addEventListener('resize', () => positionHeroThumb(true), { passive: true });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionHeroThumb(true));
+    }
     if (heroPauseBtn) {
       heroPauseBtn.addEventListener('click', () => {
         heroManualPause = !heroManualPause;
         updateHeroPauseBtn();
         syncHeroCarousel();
       });
+    }
+    heroTabs.forEach(tab => {
+      tab.addEventListener('keydown', e => {
+        let next = -1;
+        let dir;
+        if (e.key === 'ArrowRight') { next = (heroIdx + 1) % heroTabs.length; dir = 1; }
+        else if (e.key === 'ArrowLeft') { next = (heroIdx - 1 + heroTabs.length) % heroTabs.length; dir = -1; }
+        else if (e.key === 'Home') { next = 0; }
+        else if (e.key === 'End') { next = heroTabs.length - 1; }
+        if (next === -1) return;
+        e.preventDefault();
+        selectHeroSlide(next, dir);
+        heroTabs[next].focus();
+        syncHeroCarousel();
+      });
+    });
+    if (heroStageFrame) {
+      let touchX = 0;
+      let touchY = 0;
+      heroStageFrame.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      heroStageFrame.addEventListener('touchend', e => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
+          else selectHeroSlide((heroIdx - 1 + heroTabs.length) % heroTabs.length, -1);
+          syncHeroCarousel();
+        }
+      }, { passive: true });
     }
     heroStage.addEventListener('mouseenter', () => { heroHover = true; syncHeroCarousel(); });
     heroStage.addEventListener('mouseleave', () => { heroHover = false; syncHeroCarousel(); });
@@ -676,8 +778,12 @@
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabGroup;
       const targetId = tab.dataset.tabTarget;
+      if (group === 'hero') {
+        selectHeroSlide(heroTabs.indexOf(tab));
+        syncHeroCarousel();
+        return;
+      }
       selectTab(group, tab);
-      if (group === 'hero') syncHeroCarousel();
       if (group === 'demo') {
         pauseAllDemos();
         const nextPanel = document.getElementById(targetId);

@@ -252,6 +252,7 @@ nav.top .links a[aria-current="location"] {
     linear-gradient(180deg, #eef7f8 0%, var(--bg) 52%);
   margin-top: -64px;
   padding-top: 64px;
+  overflow-x: clip;
 }
 .hero .inner {
   padding-block: 48px 72px;
@@ -362,10 +363,30 @@ h1 {
   color: var(--accent-dk);
 }
 .stage-pause .ico { width: 18px; height: 18px; }
+.hero-stage .seg-bar { position: relative; }
 .hero-stage .seg-bar button {
   position: relative;
+  z-index: 1;
   overflow: hidden;
 }
+.hero-stage .seg-bar.has-thumb button[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+.seg-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(11, 44, 48, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 380ms var(--ease), width 380ms var(--ease), height 380ms var(--ease), opacity 180ms var(--ease);
+}
+.hero-stage .seg-bar.has-thumb .seg-thumb { opacity: 1; }
+.hero-stage .seg-bar.is-instant .seg-thumb { transition: none; }
 .hero-stage .seg-bar button[aria-selected="true"]::after {
   content: '';
   position: absolute;
@@ -388,15 +409,71 @@ h1 {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@keyframes stageFade {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
+@keyframes stageInNext {
+  from { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes stageOutNext {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+}
+@keyframes stageInPrev {
+  from { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes stageOutPrev {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+}
+@keyframes captionIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .stage-frame {
-  width: 100%;
+  width: calc(100% + 40px);
+  max-width: 100vw;
+  margin: -10px -20px -36px;
+  padding: 10px 20px 36px;
+  display: grid;
+  position: relative;
+  overflow: clip;
 }
-.stage-frame [role="tabpanel"]:not([hidden]) {
-  animation: stageFade 220ms var(--ease);
+.stage-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.stage-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.stage-slide.is-leaving {
+  visibility: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.stage-slide.is-entering,
+.stage-slide.is-leaving {
+  will-change: transform, opacity;
+}
+.stage-frame.dir-next .stage-slide.is-entering {
+  animation: stageInNext 560ms var(--ease) both;
+}
+.stage-frame.dir-next .stage-slide.is-leaving {
+  animation: stageOutNext 460ms var(--ease) both;
+}
+.stage-frame.dir-prev .stage-slide.is-entering {
+  animation: stageInPrev 560ms var(--ease) both;
+}
+.stage-frame.dir-prev .stage-slide.is-leaving {
+  animation: stageOutPrev 460ms var(--ease) both;
+}
+.stage-slide.is-entering figcaption {
+  animation: captionIn 420ms var(--ease) 90ms both;
 }
 
 /* Screenshots & media frames */
@@ -1085,4 +1162,5 @@ footer small {
     animation-duration: 0.01ms !important;
   }
   .btn:hover, .shot-btn:hover, .thumb-btn:hover { transform: none; }
+  .stage-slide.is-leaving { display: none; }
 }
