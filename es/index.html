@@ -16,10 +16,14 @@
 <meta property="og:url" content="https://joseppages7.github.io/alive-docs/es/">
 <meta property="og:locale" content="es_ES">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='6' fill='%230e7c86'/%3E%3Crect x='6' y='14' width='3.4' height='6' rx='1' fill='%23fff'/%3E%3Crect x='11.3' y='10' width='3.4' height='10' rx='1' fill='%23fff'/%3E%3Crect x='16.6' y='6' width='3.4' height='14' rx='1' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* self-hosted (SIL OFL 1.1): the page makes no third-party request. Variable fonts: one file per subset serves every weight. */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("../assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 /* ALive Analysis landing page stylesheet
    Palette: crisp light teal surfaces + deep ink contrast bands matching ALive Analysis */
 :root {
@@ -1147,8 +1151,15 @@ h3 {
   color: var(--muted);
 }
 .price .checks { font-size: var(--fs-sm); gap: 9px; }
+/* the card's foot: an optional plan fact, then where to read more */
+.card-foot {
+  margin-top: auto;
+  display: grid;
+  gap: 14px;
+}
+.price .more { margin: 0; font-size: var(--fs-sm); }
 .card-note {
-  margin: auto 0 0;
+  margin: 0;
   padding-top: 14px;
   border-top: 1px solid var(--line);
   font-size: var(--fs-sm);
@@ -1651,8 +1662,8 @@ html:has(.video-modal[open]) nav.top {
     <div class="cap-row split">
       <div>
         <h3>Programaciones opcionales para Workspaces con muchos movimientos</h3>
-        <p class="sub">La mayoría de los Workspaces se ejecutan en vivo en segundos y no necesitan programación. Para los que leen grandes tablas de movimientos en periodos largos, puede programarlos opcionalmente en segundo plano para que se abran al instante.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Totalmente opcional: la mayoría de los Workspaces leen datos en vivo en segundos; la programación está pensada solo para análisis pesados que quiera listos al empezar el día.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Elija los días y la hora en Business Central: la cola de proyectos ejecuta el Workspace en segundo plano con sus opciones guardadas y el visor se abre al instante con esa instantánea.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cada instantánea es estrictamente personal y se ejecuta con sus propios permisos de Business Central: solo usted la ve y nunca se comparte con otros usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pulse Actualizar en el visor en cualquier momento para ejecutarlo en vivo con los últimos movimientos. Incluido en el plan Free para las 46 plantillas.</span></li></ul>
+        <p class="sub">La mayoría de los Workspaces se ejecutan en vivo a demanda y no necesitan programación. Para los que leen grandes tablas de movimientos en periodos largos, puede programarlos opcionalmente en segundo plano para que se abran al instante.</p>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Totalmente opcional: la mayoría de los Workspaces leen datos en vivo a demanda; la programación está pensada solo para análisis pesados que quiera listos al empezar el día.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Elija los días y la hora en Business Central: la cola de proyectos ejecuta el Workspace en segundo plano con sus opciones guardadas y el visor se abre al instante con esa instantánea.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cada instantánea es estrictamente personal y se ejecuta con sus propios permisos de Business Central: solo usted la ve y nunca se comparte con otros usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pulse Actualizar en el visor en cualquier momento para ejecutarlo en vivo con los últimos movimientos. Incluido en el plan Free para las 46 plantillas.</span></li></ul>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/schedule.mp4" data-video-poster="../assets/landing/video/schedule.webp" data-video-caption="Configuración de programaciones personales en ALive Workspaces: elija días y hora para Workspaces pesados para abrirlos al instante, manteniendo Actualizar en vivo a un clic."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver cómo funciona la programación</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/schedule-2400.webp" data-lightbox-caption="Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano." aria-label="Ver captura a tamaño completo: Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano."><img src="../assets/landing/schedule-2400.webp" srcset="../assets/landing/schedule-800.webp 800w, ../assets/landing/schedule-1600.webp 1600w, ../assets/landing/schedule-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano." loading="lazy"></button><figcaption>Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano.</figcaption></figure>
@@ -1697,7 +1708,7 @@ html:has(.video-modal[open]) nav.top {
       <summary>
         <span class="sec-arch-head">
           <span class="sec-arch-title">Para partners de Business Central y desarrolladores AL: cómo está construido</span>
-          <span class="sec-arch-hint">Sin backend oculto en la nube ni API externa: ALive Analysis es 100% código AL puro y Control Add-ins autocontenidos.</span>
+          <span class="sec-arch-hint">Sin backend oculto en la nube ni API externa: ALive Analysis es código AL más complementos de control incluidos en la propia aplicación.</span>
         </span>
         <span class="sec-arch-toggle" aria-hidden="true">
           <span class="sec-arch-open">Ver detalles técnicos</span>
@@ -1745,9 +1756,9 @@ html:has(.video-modal[open]) nav.top {
         <p class="sub">Describa el análisis que necesita y ALive AI diseña Workspaces, escribe o corrige scripts AL y sugiere vistas usando solo metadatos.</p>
         <div class="ai-callout">
           <p class="ai-callout-title">Extensión aparte y opcional para Business Central · Solo en el plan Pro + AI</p>
-          <p>Requiere el plan Pro + AI y la clave propia de su empresa en el proveedor de IA (Azure OpenAI, OpenAI, Anthropic, Gemini, Mistral o un endpoint compatible con OpenAI). Instalar ALive Analysis por sí sola nunca contacta con ningún servicio de IA.</p>
+          <p>Requiere el plan Pro + AI y la clave propia de su empresa en el proveedor de IA (Anthropic, Azure OpenAI, Google Gemini, Mistral, u OpenAI y cualquier endpoint compatible con su API). Instalar ALive Analysis por sí sola nunca contacta con ningún servicio de IA.</p>
         </div>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Trabaja solo con definiciones de tablas y campos, nunca con una fila devuelta por una consulta, informe o script.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseña, mejora y explica Workspaces, sugiere vistas y escribe, corrige o explica scripts AL compilados solo a partir de metadatos.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Los valores de un Workspace o script existentes se ocultan tras marcadores antes de enviar nada.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Su administrador elige el proveedor, fija límites mensuales y conserva un registro legible; todo Workspace generado se abre sin guardar para revisión humana.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Trabaja solo con definiciones de tablas y campos, nunca con una fila devuelta por una consulta, informe o script.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseña, mejora y explica Workspaces, sugiere vistas y escribe, corrige o explica scripts AL compilados solo a partir de metadatos.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Los valores de un Workspace o script existentes se ocultan tras marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Su administrador elige el proveedor, fija límites mensuales y conserva un registro legible; todo Workspace generado se abre sin guardar para revisión humana.</span></li></ul>
         <div class="ai-actions">
           <button type="button" class="btn" data-video-src="../assets/landing/video/ai.mp4" data-video-poster="../assets/landing/video/ai.webp" data-video-caption="Consultas visuales: una sola frase genera dos consultas de BC (Customers y Open Entries) con combinaciones, KPI, gráficos y navegación a Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: consultas visuales</span></button>
           <button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai-script.mp4" data-video-poster="../assets/landing/video/ai-script.webp" data-video-caption="Script AL: para saldos acumulados movimiento a movimiento que una consulta no puede expresar, ALive AI escribe y compila un script AL de solo lectura usando solo metadatos."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: script AL</span></button>
@@ -1841,6 +1852,7 @@ html:has(.video-modal[open]) nav.top {
         </div>
         <div class="amount">$9 <small>/ usuario / mes</small></div>
         <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo del plan Free</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cree y ejecute sus propios Workspaces</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Las tablas y los campos de sus extensiones y de terceros</strong></span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Consultas visuales sobre cualquier tabla de Business Central</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Scripts de solo lectura con sintaxis de AL</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sus informes de Business Central como origen</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Informes financieros, calculados por Business Central</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Consultas e informes financieros de varias empresas a la vez</span></li></ul>
+        <div class="card-foot"><p class="more"><a href="../analysis/workspace-studio.html">Cómo crear su propio Workspace (en inglés)</a></p></div>
       </div>
       <div class="price">
         <div class="price-head">
@@ -1849,7 +1861,7 @@ html:has(.video-modal[open]) nav.top {
         </div>
         <div class="amount">$14 <small>/ usuario / mes</small></div>
         <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo del plan Pro</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseña, mejora y explica Workspaces y sugiere vistas</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Escribe, corrige y explica scripts AL en el editor del Studio</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Solo metadatos, con la clave de su propio proveedor de IA</span></li></ul>
-        <p class="card-note">ALive AI se instala como una aplicación aparte: ALive Analysis por sí sola nunca contacta con una IA.</p>
+        <div class="card-foot"><p class="card-note">ALive AI se instala como una aplicación aparte: ALive Analysis por sí sola nunca contacta con una IA.</p><p class="more"><a href="../ai/what-alive-ai-sends.html">Qué envía ALive AI (en inglés)</a></p></div>
       </div>
     </div>
     <p class="note">Precios orientativos en dólares estadounidenses. AppSource muestra el precio en su moneda local.</p>
