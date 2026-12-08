@@ -86,7 +86,9 @@ function thumb(name, captionKey, t, root) {
   const body = existsSync(join(out, `${img}-1600.webp`))
     ? `<button type="button" class="thumb-btn" data-lightbox-src="${full}" data-lightbox-srcset="${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w${has2400 ? `, ${full} 2400w` : ''}" data-lightbox-caption="${cap}" data-lightbox-group="gallery" aria-label="${zoom}: ${cap}"><img src="${root}${img}-800.webp" srcset="${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w" sizes="(max-width: 53.75em) 50vw, 270px" width="800" height="450" alt="${cap}" loading="lazy"></button>`
     : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['shot.pending'])}</div>`;
-  return `<figure class="shot-fig thumb">${body}<figcaption>${cap}</figcaption></figure>`;
+  // the question a template answers, under its name (key <caption>.q)
+  const q = t[`${captionKey}.q`];
+  return `<figure class="shot-fig thumb">${body}<figcaption>${cap}${q ? `<span class="thumb-q">${esc(q)}</span>` : ''}</figcaption></figure>`;
 }
 
 function video(name, captionKey, t, root) {

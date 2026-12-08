@@ -1243,6 +1243,8 @@ h3 {
   gap: 12px;
   margin-top: 6px;
 }
+.closing-links { font-size: var(--fs-sm); color: var(--muted); }
+.thumb-q { display: block; margin-top: 2px; font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
 
 footer {
   border-top: 1px solid var(--line);
