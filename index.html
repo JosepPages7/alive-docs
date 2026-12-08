@@ -274,6 +274,7 @@ nav.top .links a[aria-current="location"] {
     linear-gradient(180deg, #eef7f8 0%, var(--bg) 52%);
   margin-top: -64px;
   padding-top: 64px;
+  overflow-x: clip;
 }
 .hero .inner {
   padding-block: 48px 72px;
@@ -384,10 +385,30 @@ h1 {
   color: var(--accent-dk);
 }
 .stage-pause .ico { width: 18px; height: 18px; }
+.hero-stage .seg-bar { position: relative; }
 .hero-stage .seg-bar button {
   position: relative;
+  z-index: 1;
   overflow: hidden;
 }
+.hero-stage .seg-bar.has-thumb button[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+}
+.seg-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgba(11, 44, 48, 0.12);
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 380ms var(--ease), width 380ms var(--ease), height 380ms var(--ease), opacity 180ms var(--ease);
+}
+.hero-stage .seg-bar.has-thumb .seg-thumb { opacity: 1; }
+.hero-stage .seg-bar.is-instant .seg-thumb { transition: none; }
 .hero-stage .seg-bar button[aria-selected="true"]::after {
   content: '';
   position: absolute;
@@ -410,15 +431,71 @@ h1 {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-@keyframes stageFade {
-  from { opacity: 0.45; }
-  to { opacity: 1; }
+@keyframes stageInNext {
+  from { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes stageOutNext {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+}
+@keyframes stageInPrev {
+  from { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes stageOutPrev {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); }
+}
+@keyframes captionIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .stage-frame {
-  width: 100%;
+  width: calc(100% + 40px);
+  max-width: 100vw;
+  margin: -10px -20px -36px;
+  padding: 10px 20px 36px;
+  display: grid;
+  position: relative;
+  overflow: clip;
 }
-.stage-frame [role="tabpanel"]:not([hidden]) {
-  animation: stageFade 220ms var(--ease);
+.stage-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.stage-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+.stage-slide.is-leaving {
+  visibility: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+.stage-slide.is-entering,
+.stage-slide.is-leaving {
+  will-change: transform, opacity;
+}
+.stage-frame.dir-next .stage-slide.is-entering {
+  animation: stageInNext 560ms var(--ease) both;
+}
+.stage-frame.dir-next .stage-slide.is-leaving {
+  animation: stageOutNext 460ms var(--ease) both;
+}
+.stage-frame.dir-prev .stage-slide.is-entering {
+  animation: stageInPrev 560ms var(--ease) both;
+}
+.stage-frame.dir-prev .stage-slide.is-leaving {
+  animation: stageOutPrev 460ms var(--ease) both;
+}
+.stage-slide.is-entering figcaption {
+  animation: captionIn 420ms var(--ease) 90ms both;
 }
 
 /* Screenshots & media frames */
@@ -1107,6 +1184,7 @@ footer small {
     animation-duration: 0.01ms !important;
   }
   .btn:hover, .shot-btn:hover, .thumb-btn:hover { transform: none; }
+  .stage-slide.is-leaving { display: none; }
 }
 
 </style>
@@ -1188,18 +1266,19 @@ footer small {
     <div class="hero-stage" aria-roledescription="carousel" aria-label="Interactive product preview">
       <div class="stage-controls">
         <div class="seg-bar" role="tablist" aria-label="Interactive product preview">
-          <button type="button" role="tab" id="hero-tab-1" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">CEO dashboard</button>
-          <button type="button" role="tab" id="hero-tab-2" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">Live spreadsheet</button>
-          <button type="button" role="tab" id="hero-tab-3" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">Query Designer</button>
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" role="tab" id="hero-tab-1" tabindex="0" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">CEO dashboard</button>
+          <button type="button" role="tab" id="hero-tab-2" tabindex="-1" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">Live spreadsheet</button>
+          <button type="button" role="tab" id="hero-tab-3" tabindex="-1" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">Query Designer</button>
         </div>
         <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="Pause preview" data-label-play="Resume preview" aria-label="Pause preview" title="Pause preview">
           <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
         </button>
       </div>
       <div class="stage-frame">
-        <div id="hero-panel-1" role="tabpanel" aria-labelledby="hero-tab-1"><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/ceo-dashboard-2400.webp" data-lightbox-caption="The CEO dashboard template, running on the CRONUS demo company." aria-label="Open full-size screenshot: The CEO dashboard template, running on the CRONUS demo company."><img src="./assets/landing/ceo-dashboard-2400.webp" srcset="./assets/landing/ceo-dashboard-800.webp 800w, ./assets/landing/ceo-dashboard-1600.webp 1600w, ./assets/landing/ceo-dashboard-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The CEO dashboard template, running on the CRONUS demo company." fetchpriority="high"></button><figcaption>The CEO dashboard template, running on the CRONUS demo company.</figcaption></figure></div>
-        <div id="hero-panel-2" role="tabpanel" aria-labelledby="hero-tab-2" hidden><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img src="./assets/landing/sheet-2400.webp" srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." loading="lazy"></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure></div>
-        <div id="hero-panel-3" role="tabpanel" aria-labelledby="hero-tab-3" hidden><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/query-designer-2400.webp" data-lightbox-caption="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." aria-label="Open full-size screenshot: The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables."><img src="./assets/landing/query-designer-2400.webp" srcset="./assets/landing/query-designer-800.webp 800w, ./assets/landing/query-designer-1600.webp 1600w, ./assets/landing/query-designer-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." loading="lazy"></button><figcaption>The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables.</figcaption></figure></div>
+        <div id="hero-panel-1" class="stage-slide is-active" role="tabpanel" aria-labelledby="hero-tab-1"><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/ceo-dashboard-2400.webp" data-lightbox-caption="The CEO dashboard template, running on the CRONUS demo company." aria-label="Open full-size screenshot: The CEO dashboard template, running on the CRONUS demo company."><img src="./assets/landing/ceo-dashboard-2400.webp" srcset="./assets/landing/ceo-dashboard-800.webp 800w, ./assets/landing/ceo-dashboard-1600.webp 1600w, ./assets/landing/ceo-dashboard-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The CEO dashboard template, running on the CRONUS demo company." fetchpriority="high"></button><figcaption>The CEO dashboard template, running on the CRONUS demo company.</figcaption></figure></div>
+        <div id="hero-panel-2" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-2" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img src="./assets/landing/sheet-2400.webp" srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." loading="lazy"></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure></div>
+        <div id="hero-panel-3" class="stage-slide" role="tabpanel" aria-labelledby="hero-tab-3" aria-hidden="true" inert><figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/query-designer-2400.webp" data-lightbox-caption="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." aria-label="Open full-size screenshot: The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables."><img src="./assets/landing/query-designer-2400.webp" srcset="./assets/landing/query-designer-800.webp 800w, ./assets/landing/query-designer-1600.webp 1600w, ./assets/landing/query-designer-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables." loading="lazy"></button><figcaption>The Query Designer: visual joins, FlowFilters and FlowFields over Business Central tables.</figcaption></figure></div>
       </div>
     </div>
   </div>
@@ -1676,6 +1755,10 @@ footer small {
   const heroStage = document.querySelector('.hero-stage');
   const heroTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="hero"]')];
   const heroPauseBtn = document.getElementById('hero-pause');
+  const heroSegBar = heroStage?.querySelector('.seg-bar');
+  const heroThumb = heroStage?.querySelector('.seg-thumb');
+  const heroStageFrame = heroStage?.querySelector('.stage-frame');
+  const heroPanels = heroTabs.map(t => document.getElementById(t.dataset.tabTarget));
   let heroIdx = 0;
   let heroManualPause = still.matches;
   let heroHover = false;
@@ -1683,16 +1766,71 @@ footer small {
   let heroModal = false;
   let heroInView = true;
   let heroTimer = 0;
+  let heroAnimTimer = 0;
 
   function selectTab(group, tab) {
     const tabs = [...document.querySelectorAll(`[role="tab"][data-tab-group="${group}"]`)];
-    tabs.forEach((t, i) => {
+    tabs.forEach(t => {
       const selected = t === tab;
       t.setAttribute('aria-selected', String(selected));
       const panel = document.getElementById(t.dataset.tabTarget);
       if (panel) panel.hidden = !selected;
-      if (group === 'hero' && selected) heroIdx = i;
     });
+  }
+
+  function positionHeroThumb(instant = false) {
+    if (!heroSegBar || !heroThumb || !heroTabs[heroIdx]) return;
+    const activeTab = heroTabs[heroIdx];
+    if (instant) heroSegBar.classList.add('is-instant');
+    heroThumb.style.width = activeTab.offsetWidth + 'px';
+    heroThumb.style.height = activeTab.offsetHeight + 'px';
+    heroThumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+    heroSegBar.classList.add('has-thumb');
+    if (instant) {
+      void heroThumb.offsetWidth;
+      heroSegBar.classList.remove('is-instant');
+    }
+  }
+
+  function selectHeroSlide(nextIdx, forcedDir) {
+    if (nextIdx === heroIdx || nextIdx < 0 || nextIdx >= heroPanels.length || !heroPanels[nextIdx]) return;
+    const prevIdx = heroIdx;
+    const dir = forcedDir || (nextIdx > prevIdx ? 1 : -1);
+    heroIdx = nextIdx;
+
+    heroTabs.forEach((t, i) => {
+      const selected = i === heroIdx;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    positionHeroThumb(false);
+
+    clearTimeout(heroAnimTimer);
+    heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+
+    heroPanels.forEach((panel, i) => {
+      if (!panel) return;
+      const active = i === heroIdx;
+      panel.classList.toggle('is-active', active);
+      if (active) {
+        panel.removeAttribute('aria-hidden');
+        panel.inert = false;
+      } else {
+        panel.setAttribute('aria-hidden', 'true');
+        panel.inert = true;
+      }
+    });
+
+    if (!still.matches && heroStageFrame) {
+      heroStageFrame.classList.toggle('dir-next', dir > 0);
+      heroStageFrame.classList.toggle('dir-prev', dir < 0);
+      void heroStageFrame.offsetWidth;
+      heroPanels[prevIdx]?.classList.add('is-leaving');
+      heroPanels[nextIdx]?.classList.add('is-entering');
+      heroAnimTimer = setTimeout(() => {
+        heroPanels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
+      }, 600);
+    }
   }
 
   function updateHeroPauseBtn() {
@@ -1714,8 +1852,7 @@ footer small {
     heroTimer = 0;
     if (!heroManualPause && !held) {
       heroTimer = setTimeout(() => {
-        const next = heroTabs[(heroIdx + 1) % heroTabs.length];
-        selectTab('hero', next);
+        selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
         syncHeroCarousel();
       }, 5500);
     }
@@ -1723,12 +1860,55 @@ footer small {
 
   if (heroStage && heroTabs.length) {
     updateHeroPauseBtn();
+    positionHeroThumb(true);
+    if (heroSegBar && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => positionHeroThumb(true)).observe(heroSegBar);
+    } else {
+      window.addEventListener('resize', () => positionHeroThumb(true), { passive: true });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionHeroThumb(true));
+    }
     if (heroPauseBtn) {
       heroPauseBtn.addEventListener('click', () => {
         heroManualPause = !heroManualPause;
         updateHeroPauseBtn();
         syncHeroCarousel();
       });
+    }
+    heroTabs.forEach(tab => {
+      tab.addEventListener('keydown', e => {
+        let next = -1;
+        let dir;
+        if (e.key === 'ArrowRight') { next = (heroIdx + 1) % heroTabs.length; dir = 1; }
+        else if (e.key === 'ArrowLeft') { next = (heroIdx - 1 + heroTabs.length) % heroTabs.length; dir = -1; }
+        else if (e.key === 'Home') { next = 0; }
+        else if (e.key === 'End') { next = heroTabs.length - 1; }
+        if (next === -1) return;
+        e.preventDefault();
+        selectHeroSlide(next, dir);
+        heroTabs[next].focus();
+        syncHeroCarousel();
+      });
+    });
+    if (heroStageFrame) {
+      let touchX = 0;
+      let touchY = 0;
+      heroStageFrame.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      heroStageFrame.addEventListener('touchend', e => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
+          else selectHeroSlide((heroIdx - 1 + heroTabs.length) % heroTabs.length, -1);
+          syncHeroCarousel();
+        }
+      }, { passive: true });
     }
     heroStage.addEventListener('mouseenter', () => { heroHover = true; syncHeroCarousel(); });
     heroStage.addEventListener('mouseleave', () => { heroHover = false; syncHeroCarousel(); });
@@ -1766,8 +1946,12 @@ footer small {
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabGroup;
       const targetId = tab.dataset.tabTarget;
+      if (group === 'hero') {
+        selectHeroSlide(heroTabs.indexOf(tab));
+        syncHeroCarousel();
+        return;
+      }
       selectTab(group, tab);
-      if (group === 'hero') syncHeroCarousel();
       if (group === 'demo') {
         pauseAllDemos();
         const nextPanel = document.getElementById(targetId);
