@@ -198,7 +198,7 @@ nav.top .links a {
 }
 nav.top .links a:hover,
 nav.top .links a[aria-current="location"] {
-  color: var(--accent);
+  color: var(--accent-dk);
   border-bottom-color: var(--accent);
 }
 
@@ -643,7 +643,9 @@ h1 .hero-accent {
   text-decoration-thickness: 2px;
   color: var(--ink-muted);
   font-weight: 500;
-  margin-right: 6px;
+  display: block;
+  width: fit-content;
+  margin-bottom: 2px;
 }
 .pain-grid p {
   margin: 0;
@@ -861,8 +863,8 @@ h3 {
 .ai-callout {
   margin: 0 0 22px;
   padding: 14px 16px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--accent-tint);
   font-size: var(--fs-sm);
   color: var(--fg);
@@ -1901,7 +1903,7 @@ html:has(.video-modal[open]) nav.top {
         </div>
         <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Works from table and field definitions only, never a row that a query, report or script returns.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Designs, improves and explains workspaces, suggests views, and writes, fixes or explains AL scripts compiled from metadata only.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Values inside an existing workspace or script are hidden behind placeholders before anything is sent, unless the user chooses to send a script as written.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Your administrator chooses the provider, sets monthly caps, and keeps a readable request log; every generated workspace opens unsaved for review.</span></li></ul>
         <div class="ai-actions">
-          <button type="button" class="btn" data-video-src="./assets/landing/video/ai.mp4" data-video-poster="./assets/landing/video/ai.webp" data-video-caption="Visual queries: one prompt generates two BC queries (Customers and Open Entries) with joins, KPIs, charts, and drilldown to Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: visual queries</span></button>
+          <button type="button" class="btn-sec" data-video-src="./assets/landing/video/ai.mp4" data-video-poster="./assets/landing/video/ai.webp" data-video-caption="Visual queries: one prompt generates two BC queries (Customers and Open Entries) with joins, KPIs, charts, and drilldown to Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: visual queries</span></button>
           <button type="button" class="btn-sec" data-video-src="./assets/landing/video/ai-script.mp4" data-video-poster="./assets/landing/video/ai-script.webp" data-video-caption="AL script: for entry-by-entry running balances that a query cannot express, ALive AI writes and compiles a read-only AL script from metadata only."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: AL script</span></button>
         </div>
         <p class="ai-doc-wrap"><a class="ai-doc-link" href="./ai/">Read the ALive AI documentation</a></p>

@@ -198,7 +198,7 @@ nav.top .links a {
 }
 nav.top .links a:hover,
 nav.top .links a[aria-current="location"] {
-  color: var(--accent);
+  color: var(--accent-dk);
   border-bottom-color: var(--accent);
 }
 
@@ -643,7 +643,9 @@ h1 .hero-accent {
   text-decoration-thickness: 2px;
   color: var(--ink-muted);
   font-weight: 500;
-  margin-right: 6px;
+  display: block;
+  width: fit-content;
+  margin-bottom: 2px;
 }
 .pain-grid p {
   margin: 0;
@@ -861,8 +863,8 @@ h3 {
 .ai-callout {
   margin: 0 0 22px;
   padding: 14px 16px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 8px 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--accent-tint);
   font-size: var(--fs-sm);
   color: var(--fg);
@@ -1901,7 +1903,7 @@ html:has(.video-modal[open]) nav.top {
         </div>
         <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Trabaja solo con definiciones de tablas y campos, nunca con una fila devuelta por una consulta, informe o script.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseña, mejora y explica Workspaces, sugiere vistas y escribe, corrige o explica scripts AL compilados solo a partir de metadatos.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Los valores de un Workspace o script existentes se ocultan tras marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Su administrador elige el proveedor, fija límites mensuales y conserva un registro legible; todo Workspace generado se abre sin guardar para revisión humana.</span></li></ul>
         <div class="ai-actions">
-          <button type="button" class="btn" data-video-src="../assets/landing/video/ai.mp4" data-video-poster="../assets/landing/video/ai.webp" data-video-caption="Consultas visuales: una sola frase genera dos consultas de BC (Customers y Open Entries) con combinaciones, KPI, gráficos y navegación a Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: consultas visuales</span></button>
+          <button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai.mp4" data-video-poster="../assets/landing/video/ai.webp" data-video-caption="Consultas visuales: una sola frase genera dos consultas de BC (Customers y Open Entries) con combinaciones, KPI, gráficos y navegación a Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: consultas visuales</span></button>
           <button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai-script.mp4" data-video-poster="../assets/landing/video/ai-script.webp" data-video-caption="Script AL: para saldos acumulados movimiento a movimiento que una consulta no puede expresar, ALive AI escribe y compila un script AL de solo lectura usando solo metadatos."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: script AL</span></button>
         </div>
         <p class="ai-doc-wrap"><a class="ai-doc-link" href="../ai/">Leer la documentación de ALive AI (en inglés)</a></p>
