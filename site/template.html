@@ -274,54 +274,71 @@
       <p class="sub">{{cap.sub}}</p>
     </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>{{ext.title}}</h3>
-        <p class="sub">{{ext.lead}}</p>
-        <ul class="checks">{{checks:ext.list}}</ul><p class="cap-plan">{{ext.plan}}</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/extension-fields.mp4" data-video-poster="{{root}}assets/landing/video/extension-fields.webp" data-video-caption="{{ext.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ext.watch}}</span></button></p>
+    <div class="cap-theater">
+      <div class="stepper">
+      <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="{{cap.prev}}" title="{{cap.prev}}"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <div class="seg-bar cap-tabs" role="tablist" aria-label="{{cap.tabs.label}}">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="cap-tab-ext" tabindex="0" aria-selected="true" aria-controls="cap-panel-ext" data-tab-group="cap" data-tab-target="cap-panel-ext">{{cap.tab.ext}}</button>
+        <button type="button" role="tab" id="cap-tab-sources" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sources" data-tab-group="cap" data-tab-target="cap-panel-sources">{{cap.tab.sources}}</button>
+        <button type="button" role="tab" id="cap-tab-sheet" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sheet" data-tab-group="cap" data-tab-target="cap-panel-sheet">{{cap.tab.sheet}}</button>
+        <button type="button" role="tab" id="cap-tab-scripts" tabindex="-1" aria-selected="false" aria-controls="cap-panel-scripts" data-tab-group="cap" data-tab-target="cap-panel-scripts">{{cap.tab.scripts}}</button>
+        <button type="button" role="tab" id="cap-tab-sched" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sched" data-tab-group="cap" data-tab-target="cap-panel-sched">{{cap.tab.sched}}</button>
+        <span class="step-count" aria-hidden="true">1 / 5</span>
       </div>
-      {{shot:extension-fields|ext.shot}}
-    </div>
+      <button type="button" class="stage-pause step-btn" data-step="1" aria-label="{{cap.next}}" title="{{cap.next}}"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
 
-    <div class="cap-row split split-rev">
-      <div>
-        <h3>{{sources.title}}</h3>
-        <p class="sub">{{sources.lead}}</p>
-        <ul class="checks">{{checks:sources.list}}</ul><p class="cap-plan">{{sources.plan}}</p>
-        <p class="cap-action"><button type="button" class="btn" data-video-src="{{root}}assets/landing/video/financial-report.mp4" data-video-poster="{{root}}assets/landing/video/financial-report.webp" data-video-caption="{{sources.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></button></p>
+      <div class="cap-stage">
+      <div id="cap-panel-ext" class="cap-row split stage-slide is-active" role="tabpanel" aria-labelledby="cap-tab-ext">
+        <div>
+          <h3>{{ext.title}}</h3>
+          <p class="sub">{{ext.lead}}</p>
+          <ul class="checks">{{checks:ext.list}}</ul><p class="cap-plan">{{ext.plan}}</p>
+          <p class="more"><a href="#demos" data-open-demo="demo-tab-build">{{ext.watch}}</a></p>
+        </div>
+        {{shot:extension-fields|ext.shot}}
       </div>
-      {{shot:financial-report|sources.still}}
-    </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>{{sheet.title}}</h3>
-        <p class="sub">{{sheet.lead}}</p>
-        <ul class="checks">{{checks:sheet.list}}</ul><p class="cap-plan">{{sheet.plan}}</p>
-        <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
+      <div id="cap-panel-sources" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sources" aria-hidden="true" inert>
+        <div>
+          <h3>{{sources.title}}</h3>
+          <p class="sub">{{sources.lead}}</p>
+          <ul class="checks">{{checks:sources.list}}</ul><p class="cap-plan">{{sources.plan}}</p>
+          <p class="more"><a href="#demos" data-open-demo="demo-tab-financial">{{sources.watch}}</a></p>
+        </div>
+        {{shot:financial-report|sources.still}}
       </div>
-      {{shot:sheet|sheet.shot}}
-    </div>
 
-    <div class="cap-row split split-rev">
-      <div>
-        <h3>{{scripts.title}}</h3>
-        <p class="sub">{{scripts.lead}}</p>
-        <ul class="checks">{{checks:scripts.list}}</ul><p class="cap-plan">{{scripts.plan}}</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{scripts.watch}}</span></button></p>
+      <div id="cap-panel-sheet" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sheet" aria-hidden="true" inert>
+        <div>
+          <h3>{{sheet.title}}</h3>
+          <p class="sub">{{sheet.lead}}</p>
+          <ul class="checks">{{checks:sheet.list}}</ul><p class="cap-plan">{{sheet.plan}}</p>
+          <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
+        </div>
+        {{shot:sheet|sheet.shot}}
       </div>
-      {{shot:script-editor|scripts.shot}}
-    </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>{{sched.title}}</h3>
-        <p class="sub">{{sched.lead}}</p>
-        <ul class="checks">{{checks:sched.list}}</ul><p class="cap-plan">{{sched.plan}}</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/schedule.mp4" data-video-poster="{{root}}assets/landing/video/schedule.webp" data-video-caption="{{sched.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sched.watch}}</span></button></p>
+      <div id="cap-panel-scripts" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-scripts" aria-hidden="true" inert>
+        <div>
+          <h3>{{scripts.title}}</h3>
+          <p class="sub">{{scripts.lead}}</p>
+          <ul class="checks">{{checks:scripts.list}}</ul><p class="cap-plan">{{scripts.plan}}</p>
+        </div>
+        {{shot:script-editor|scripts.shot}}
       </div>
-      {{shot:schedule|sched.shot}}
+
+      <div id="cap-panel-sched" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sched" aria-hidden="true" inert>
+        <div>
+          <h3>{{sched.title}}</h3>
+          <p class="sub">{{sched.lead}}</p>
+          <ul class="checks">{{checks:sched.list}}</ul><p class="cap-plan">{{sched.plan}}</p>
+          <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/schedule.mp4" data-video-poster="{{root}}assets/landing/video/schedule.webp" data-video-caption="{{sched.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sched.watch}}</span></button></p>
+        </div>
+        {{shot:schedule|sched.shot}}
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -950,6 +967,27 @@
     bindStepper(document.querySelector('.demo-theater .stepper'), demoTabs, () => demoIdx, selectDemoTab);
     bindSwipe(demoStage, d => selectDemoTab((demoIdx + d + demoTabs.length) % demoTabs.length, d));
   }
+  // Capabilities: one capability shown at a time
+  const capStage = document.querySelector('.cap-stage');
+  const capTabBar = document.querySelector('.cap-tabs');
+  const capThumb = capTabBar?.querySelector('.seg-thumb');
+  const capTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="cap"]')];
+  const capPanels = capTabs.map(t => document.getElementById(t.dataset.tabTarget));
+  let capIdx = 0;
+  const capAnimRef = { id: 0 };
+  function selectCapTab(nextIdx, forcedDir) {
+    if (nextIdx === capIdx || !capPanels[nextIdx]) return;
+    const prevIdx = capIdx;
+    capIdx = nextIdx;
+    activateSlide(capTabs, capPanels, capTabBar, capThumb, capStage, prevIdx, capIdx, forcedDir || (nextIdx > prevIdx ? 1 : -1), capAnimRef);
+  }
+  if (capTabBar && capTabs.length) {
+    observeSegThumb(capTabBar, capThumb, () => capTabs[capIdx]);
+    bindTabKeys(capTabs, () => capIdx, selectCapTab);
+    bindStepper(document.querySelector('.cap-theater .stepper'), capTabs, () => capIdx, selectCapTab);
+    bindSwipe(capStage, d => selectCapTab((capIdx + d + capTabs.length) % capTabs.length, d));
+  }
+
   document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabGroup;
@@ -958,6 +996,8 @@
         syncHeroCarousel();
       } else if (group === 'demo') {
         selectDemoTab(demoTabs.indexOf(tab));
+      } else if (group === 'cap') {
+        selectCapTab(capTabs.indexOf(tab));
       }
     });
   });

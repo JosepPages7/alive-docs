@@ -399,9 +399,11 @@ h1 .hero-accent {
 /* the stepper's arrows and count show on phones only */
 .step-btn, .step-count { display: none; }
 .hero-stage .seg-bar,
-.demo-tabs { position: relative; }
+.demo-tabs,
+.cap-tabs { position: relative; }
 .hero-stage .seg-bar button,
-.demo-tabs button {
+.demo-tabs button,
+.cap-tabs button {
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -467,7 +469,8 @@ h1 .hero-accent {
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .stage-frame,
-.demo-stage {
+.demo-stage,
+.cap-stage {
   width: calc(100% + 40px);
   max-width: 100vw;
   margin: -10px -20px -36px;
@@ -499,19 +502,23 @@ h1 .hero-accent {
   will-change: transform, opacity;
 }
 .stage-frame.dir-next .stage-slide.is-entering,
-.demo-stage.dir-next .stage-slide.is-entering {
+.demo-stage.dir-next .stage-slide.is-entering,
+.cap-stage.dir-next .stage-slide.is-entering {
   animation: stageInNext 560ms var(--ease) both;
 }
 .stage-frame.dir-next .stage-slide.is-leaving,
-.demo-stage.dir-next .stage-slide.is-leaving {
+.demo-stage.dir-next .stage-slide.is-leaving,
+.cap-stage.dir-next .stage-slide.is-leaving {
   animation: stageOutNext 460ms var(--ease) both;
 }
 .stage-frame.dir-prev .stage-slide.is-entering,
-.demo-stage.dir-prev .stage-slide.is-entering {
+.demo-stage.dir-prev .stage-slide.is-entering,
+.cap-stage.dir-prev .stage-slide.is-entering {
   animation: stageInPrev 560ms var(--ease) both;
 }
 .stage-frame.dir-prev .stage-slide.is-leaving,
-.demo-stage.dir-prev .stage-slide.is-leaving {
+.demo-stage.dir-prev .stage-slide.is-leaving,
+.cap-stage.dir-prev .stage-slide.is-leaving {
   animation: stageOutPrev 460ms var(--ease) both;
 }
 .stage-slide.is-entering figcaption {
@@ -651,8 +658,9 @@ h3 {
 }
 
 /* Live demo theater */
-#demos { overflow-x: clip; }
-.demo-theater {
+#demos, #capabilities { overflow-x: clip; }
+.demo-theater,
+.cap-theater {
   display: grid;
   gap: 20px;
 }
@@ -783,6 +791,8 @@ h3 {
   margin-bottom: 10px;
 }
 .cap-row .sub { margin-bottom: 20px; }
+/* in the tabbed stage every panel starts at the top, so switching tabs never moves the title */
+.cap-stage .cap-row { padding-block: 8px 0; border-top: 0; align-items: start; }
 .cap-action { margin: 22px 0 0; }
 /* the row's plan limit, one quiet line under its bullets */
 .cap-plan {

@@ -123,6 +123,14 @@
 
   "cap.title": "Más allá de las plantillas: lo que pueden crear los administradores",
   "cap.sub": "Combine consultas visuales, sus informes existentes de Business Central, fórmulas de hoja de cálculo y scripts AL en un solo Workspace.",
+  "cap.tabs.label": "Funciones",
+  "cap.prev": "Función anterior",
+  "cap.next": "Función siguiente",
+  "cap.tab.ext": "Extensiones",
+  "cap.tab.sources": "Informes",
+  "cap.tab.sheet": "Hoja de cálculo",
+  "cap.tab.scripts": "Scripts AL",
+  "cap.tab.sched": "Programaciones",
 
   "sheet.title": "Una hoja de cálculo dentro del Workspace",
   "sheet.lead": "La vista Sheet pone hojas de fórmulas junto a las tablas dinámicas y los gráficos, con los datos en vivo del Workspace.",

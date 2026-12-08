@@ -431,9 +431,11 @@ h1 .hero-accent {
 /* the stepper's arrows and count show on phones only */
 .step-btn, .step-count { display: none; }
 .hero-stage .seg-bar,
-.demo-tabs { position: relative; }
+.demo-tabs,
+.cap-tabs { position: relative; }
 .hero-stage .seg-bar button,
-.demo-tabs button {
+.demo-tabs button,
+.cap-tabs button {
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -499,7 +501,8 @@ h1 .hero-accent {
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 .stage-frame,
-.demo-stage {
+.demo-stage,
+.cap-stage {
   width: calc(100% + 40px);
   max-width: 100vw;
   margin: -10px -20px -36px;
@@ -531,19 +534,23 @@ h1 .hero-accent {
   will-change: transform, opacity;
 }
 .stage-frame.dir-next .stage-slide.is-entering,
-.demo-stage.dir-next .stage-slide.is-entering {
+.demo-stage.dir-next .stage-slide.is-entering,
+.cap-stage.dir-next .stage-slide.is-entering {
   animation: stageInNext 560ms var(--ease) both;
 }
 .stage-frame.dir-next .stage-slide.is-leaving,
-.demo-stage.dir-next .stage-slide.is-leaving {
+.demo-stage.dir-next .stage-slide.is-leaving,
+.cap-stage.dir-next .stage-slide.is-leaving {
   animation: stageOutNext 460ms var(--ease) both;
 }
 .stage-frame.dir-prev .stage-slide.is-entering,
-.demo-stage.dir-prev .stage-slide.is-entering {
+.demo-stage.dir-prev .stage-slide.is-entering,
+.cap-stage.dir-prev .stage-slide.is-entering {
   animation: stageInPrev 560ms var(--ease) both;
 }
 .stage-frame.dir-prev .stage-slide.is-leaving,
-.demo-stage.dir-prev .stage-slide.is-leaving {
+.demo-stage.dir-prev .stage-slide.is-leaving,
+.cap-stage.dir-prev .stage-slide.is-leaving {
   animation: stageOutPrev 460ms var(--ease) both;
 }
 .stage-slide.is-entering figcaption {
@@ -683,8 +690,9 @@ h3 {
 }
 
 /* Live demo theater */
-#demos { overflow-x: clip; }
-.demo-theater {
+#demos, #capabilities { overflow-x: clip; }
+.demo-theater,
+.cap-theater {
   display: grid;
   gap: 20px;
 }
@@ -815,6 +823,8 @@ h3 {
   margin-bottom: 10px;
 }
 .cap-row .sub { margin-bottom: 20px; }
+/* in the tabbed stage every panel starts at the top, so switching tabs never moves the title */
+.cap-stage .cap-row { padding-block: 8px 0; border-top: 0; align-items: start; }
 .cap-action { margin: 22px 0 0; }
 /* the row's plan limit, one quiet line under its bullets */
 .cap-plan {
@@ -1725,54 +1735,71 @@ html:has(.video-modal[open]) nav.top {
       <p class="sub">Combine visual queries, your existing Business Central reports, spreadsheet formulas and AL scripts in one workspace.</p>
     </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>Your extensions' tables and fields, included</h3>
-        <p class="sub">Most companies run Business Central with apps and customizations.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tables and fields that other extensions add, from AppSource apps or your own, appear in the Query Designer next to the standard ones, under their own captions in the user’s language.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Related Tables finds the links their table relations declare, in both directions: join a custom table to Customer or Item without typing a key.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Their FlowFields calculate the way Business Central calculates them. Filter, group and total them like any other field.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Their reports run as report datasets, and AL scripts read their tables too.</span></li></ul><p class="cap-plan">Free: design and preview queries · Pro: run your own workspaces with them</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="./assets/landing/video/extension-fields.mp4" data-video-poster="./assets/landing/video/extension-fields.webp" data-video-caption="From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>See how easy it is to build</span></button></p>
+    <div class="cap-theater">
+      <div class="stepper">
+      <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="Previous capability" title="Previous capability"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <div class="seg-bar cap-tabs" role="tablist" aria-label="Capabilities">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" id="cap-tab-ext" tabindex="0" aria-selected="true" aria-controls="cap-panel-ext" data-tab-group="cap" data-tab-target="cap-panel-ext">Extensions</button>
+        <button type="button" role="tab" id="cap-tab-sources" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sources" data-tab-group="cap" data-tab-target="cap-panel-sources">Reports</button>
+        <button type="button" role="tab" id="cap-tab-sheet" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sheet" data-tab-group="cap" data-tab-target="cap-panel-sheet">Spreadsheet</button>
+        <button type="button" role="tab" id="cap-tab-scripts" tabindex="-1" aria-selected="false" aria-controls="cap-panel-scripts" data-tab-group="cap" data-tab-target="cap-panel-scripts">AL scripts</button>
+        <button type="button" role="tab" id="cap-tab-sched" tabindex="-1" aria-selected="false" aria-controls="cap-panel-sched" data-tab-group="cap" data-tab-target="cap-panel-sched">Schedules</button>
+        <span class="step-count" aria-hidden="true">1 / 5</span>
       </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/extension-fields-2400.webp" data-lightbox-srcset="./assets/landing/extension-fields-800.webp 800w, ./assets/landing/extension-fields-1600.webp 1600w, ./assets/landing/extension-fields-2400.webp 2400w" data-lightbox-caption="The Query Designer with a table from another extension." aria-label="Open full-size screenshot: The Query Designer with a table from another extension."><img src="./assets/landing/extension-fields-2400.webp" srcset="./assets/landing/extension-fields-800.webp 800w, ./assets/landing/extension-fields-1600.webp 1600w, ./assets/landing/extension-fields-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer with a table from another extension." loading="lazy"></button><figcaption>The Query Designer with a table from another extension.</figcaption></figure>
-    </div>
+      <button type="button" class="stage-pause step-btn" data-step="1" aria-label="Next capability" title="Next capability"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
 
-    <div class="cap-row split split-rev">
-      <div>
-        <h3>Reports, financial reports and multi-company runs</h3>
-        <p class="sub">Turn existing Business Central outputs into live datasets alongside visual queries, across one company or many.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Financial reports with the figures Business Central prints: BC's own engine calculates every cell from your row and column definitions.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Drill from any amount to the G/L entries behind it, with BC's own drilldown.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Split a statement by period or by one dimension, such as a P&amp;L by department in one run, with BC's total; or by business unit for the consolidated statement.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Any BC report with a dataset, whatever its layout (RDLC, Word or Excel), set up on its own request page.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Ask users for the dates or report options at each run, and run across several companies at once.</span></li></ul><p class="cap-plan">Pro only: report and financial report datasets, and runs across several companies</p>
-        <p class="cap-action"><button type="button" class="btn" data-video-src="./assets/landing/video/financial-report.mp4" data-video-poster="./assets/landing/video/financial-report.webp" data-video-caption="Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Watch the financial reports video</span></button></p>
+      <div class="cap-stage">
+      <div id="cap-panel-ext" class="cap-row split stage-slide is-active" role="tabpanel" aria-labelledby="cap-tab-ext">
+        <div>
+          <h3>Your extensions' tables and fields, included</h3>
+          <p class="sub">Most companies run Business Central with apps and customizations.</p>
+          <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tables and fields that other extensions add, from AppSource apps or your own, appear in the Query Designer next to the standard ones, under their own captions in the user’s language.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Related Tables finds the links their table relations declare, in both directions: join a custom table to Customer or Item without typing a key.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Their FlowFields calculate the way Business Central calculates them. Filter, group and total them like any other field.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Their reports run as report datasets, and AL scripts read their tables too.</span></li></ul><p class="cap-plan">Free: design and preview queries · Pro: run your own workspaces with them</p>
+          <p class="more"><a href="#demos" data-open-demo="demo-tab-build">See how easy it is to build</a></p>
+        </div>
+        <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/extension-fields-2400.webp" data-lightbox-srcset="./assets/landing/extension-fields-800.webp 800w, ./assets/landing/extension-fields-1600.webp 1600w, ./assets/landing/extension-fields-2400.webp 2400w" data-lightbox-caption="The Query Designer with a table from another extension." aria-label="Open full-size screenshot: The Query Designer with a table from another extension."><img src="./assets/landing/extension-fields-2400.webp" srcset="./assets/landing/extension-fields-800.webp 800w, ./assets/landing/extension-fields-1600.webp 1600w, ./assets/landing/extension-fields-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="The Query Designer with a table from another extension." loading="lazy"></button><figcaption>The Query Designer with a table from another extension.</figcaption></figure>
       </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/financial-report-2400.webp" data-lightbox-srcset="./assets/landing/financial-report-800.webp 800w, ./assets/landing/financial-report-1600.webp 1600w, ./assets/landing/financial-report-2400.webp 2400w" data-lightbox-caption="Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace." aria-label="Open full-size screenshot: Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace."><img src="./assets/landing/financial-report-2400.webp" srcset="./assets/landing/financial-report-800.webp 800w, ./assets/landing/financial-report-1600.webp 1600w, ./assets/landing/financial-report-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1454" alt="Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace." loading="lazy"></button><figcaption>Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace.</figcaption></figure>
-    </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>A spreadsheet inside the workspace</h3>
-        <p class="sub">The Sheet view puts worksheets of formulas next to the pivots and charts, reading the workspace's live data.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Formulas read every dataset of the workspace directly: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS and more.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nothing to paste or refresh: every run fills the formulas with today's figures.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Familiar spreadsheet editing, number formats and formulas, inside Business Central.</span></li></ul><p class="cap-plan">Free: in three templates (Financial ratios, Sales scorecard, Working capital) · Pro: in your own workspaces</p>
-        <p class="more"><a href="./analysis/workspace-sheet-view.html">How the Sheet view works</a></p>
+      <div id="cap-panel-sources" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sources" aria-hidden="true" inert>
+        <div>
+          <h3>Reports, financial reports and multi-company runs</h3>
+          <p class="sub">Turn existing Business Central outputs into live datasets alongside visual queries, across one company or many.</p>
+          <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Financial reports with the figures Business Central prints: BC's own engine calculates every cell from your row and column definitions.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Drill from any amount to the G/L entries behind it, with BC's own drilldown.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Split a statement by period or by one dimension, such as a P&amp;L by department in one run, with BC's total; or by business unit for the consolidated statement.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Any BC report with a dataset, whatever its layout (RDLC, Word or Excel), set up on its own request page.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Ask users for the dates or report options at each run, and run across several companies at once.</span></li></ul><p class="cap-plan">Pro only: report and financial report datasets, and runs across several companies</p>
+          <p class="more"><a href="#demos" data-open-demo="demo-tab-financial">Watch the financial reports video</a></p>
+        </div>
+        <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/financial-report-2400.webp" data-lightbox-srcset="./assets/landing/financial-report-800.webp 800w, ./assets/landing/financial-report-1600.webp 1600w, ./assets/landing/financial-report-2400.webp 2400w" data-lightbox-caption="Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace." aria-label="Open full-size screenshot: Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace."><img src="./assets/landing/financial-report-2400.webp" srcset="./assets/landing/financial-report-800.webp 800w, ./assets/landing/financial-report-1600.webp 1600w, ./assets/landing/financial-report-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1454" alt="Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace." loading="lazy"></button><figcaption>Your existing Business Central Financial Reports, ready to run as live datasets inside a workspace.</figcaption></figure>
       </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img src="./assets/landing/sheet-2400.webp" srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." loading="lazy"></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure>
-    </div>
 
-    <div class="cap-row split split-rev">
-      <div>
-        <h3>AL scripts built into Workspaces, with nothing to publish</h3>
-        <p class="sub">When a visual query is not enough, write complex business logic directly in the Studio's integrated AL editor and interpreter. No VS Code project, no extension to deploy, and instant live results.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Integrated AL editor and interpreter with IntelliSense: write, test and run directly inside Business Central without publishing an extension.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Reads every standard table and your extensions' tables and fields, with each user's own BC permissions.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Read-only and sandboxed by construction: a workspace script cannot write data, post, commit or run codeunits.</span></li></ul><p class="cap-plan">Free: in nine templates · Pro: write and run your own · Pro + AI: ALive AI writes, fixes and explains them</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="./assets/landing/video/ai-script.mp4" data-video-poster="./assets/landing/video/ai-script.webp" data-video-caption="AL script: for entry-by-entry running balances that a query cannot express, ALive AI writes and compiles a read-only AL script from metadata only."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Watch ALive AI write an AL script</span></button></p>
+      <div id="cap-panel-sheet" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sheet" aria-hidden="true" inert>
+        <div>
+          <h3>A spreadsheet inside the workspace</h3>
+          <p class="sub">The Sheet view puts worksheets of formulas next to the pivots and charts, reading the workspace's live data.</p>
+          <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Formulas read every dataset of the workspace directly: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS and more.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nothing to paste or refresh: every run fills the formulas with today's figures.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Familiar spreadsheet editing, number formats and formulas, inside Business Central.</span></li></ul><p class="cap-plan">Free: in three templates (Financial ratios, Sales scorecard, Working capital) · Pro: in your own workspaces</p>
+          <p class="more"><a href="./analysis/workspace-sheet-view.html">How the Sheet view works</a></p>
+        </div>
+        <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/sheet-2400.webp" data-lightbox-srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" data-lightbox-caption="A Sheet view: formulas over the workspace's datasets." aria-label="Open full-size screenshot: A Sheet view: formulas over the workspace's datasets."><img src="./assets/landing/sheet-2400.webp" srcset="./assets/landing/sheet-800.webp 800w, ./assets/landing/sheet-1600.webp 1600w, ./assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="A Sheet view: formulas over the workspace's datasets." loading="lazy"></button><figcaption>A Sheet view: formulas over the workspace's datasets.</figcaption></figure>
       </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/script-editor-2400.webp" data-lightbox-srcset="./assets/landing/script-editor-800.webp 800w, ./assets/landing/script-editor-1600.webp 1600w, ./assets/landing/script-editor-2400.webp 2400w" data-lightbox-caption="A script dataset in the Studio's editor." aria-label="Open full-size screenshot: A script dataset in the Studio's editor."><img src="./assets/landing/script-editor-2400.webp" srcset="./assets/landing/script-editor-800.webp 800w, ./assets/landing/script-editor-1600.webp 1600w, ./assets/landing/script-editor-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 640px" width="2400" height="1350" alt="A script dataset in the Studio's editor." loading="lazy"></button><figcaption>A script dataset in the Studio's editor.</figcaption></figure>
-    </div>
 
-    <div class="cap-row split">
-      <div>
-        <h3>Optional schedules for entry-heavy workspaces</h3>
-        <p class="sub">Most workspaces run live on demand and never need a schedule. For ones that scan large ledger tables across long periods, you can optionally schedule them in the background so they open at once.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pick the days and time in Business Central: the Job Queue runs the workspace in the background with your saved run options, and the viewer opens immediately with that snapshot.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Every snapshot is strictly personal and runs with your own Business Central permissions: only you see it, and nothing is ever shared across users.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Click Refresh in the viewer at any time to run live with today's latest postings.</span></li></ul><p class="cap-plan">Free: included for all 46 templates</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="./assets/landing/video/schedule.mp4" data-video-poster="./assets/landing/video/schedule.webp" data-video-caption="Setting personal background schedules in ALive Workspaces: choose days and time for heavy workspaces so they open immediately, with live Refresh always one click away."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Watch how scheduling works</span></button></p>
+      <div id="cap-panel-scripts" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-scripts" aria-hidden="true" inert>
+        <div>
+          <h3>AL scripts built into Workspaces, with nothing to publish</h3>
+          <p class="sub">When a visual query is not enough, write complex business logic directly in the Studio's integrated AL editor and interpreter. No VS Code project, no extension to deploy, and instant live results.</p>
+          <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Integrated AL editor and interpreter with IntelliSense: write, test and run directly inside Business Central without publishing an extension.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Reads every standard table and your extensions' tables and fields, with each user's own BC permissions.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Read-only and sandboxed by construction: a workspace script cannot write data, post, commit or run codeunits.</span></li></ul><p class="cap-plan">Free: in nine templates · Pro: write and run your own · Pro + AI: ALive AI writes, fixes and explains them</p>
+        </div>
+        <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/script-editor-2400.webp" data-lightbox-srcset="./assets/landing/script-editor-800.webp 800w, ./assets/landing/script-editor-1600.webp 1600w, ./assets/landing/script-editor-2400.webp 2400w" data-lightbox-caption="A script dataset in the Studio's editor." aria-label="Open full-size screenshot: A script dataset in the Studio's editor."><img src="./assets/landing/script-editor-2400.webp" srcset="./assets/landing/script-editor-800.webp 800w, ./assets/landing/script-editor-1600.webp 1600w, ./assets/landing/script-editor-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 640px" width="2400" height="1350" alt="A script dataset in the Studio's editor." loading="lazy"></button><figcaption>A script dataset in the Studio's editor.</figcaption></figure>
       </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/schedule-2400.webp" data-lightbox-srcset="./assets/landing/schedule-800.webp 800w, ./assets/landing/schedule-1600.webp 1600w, ./assets/landing/schedule-2400.webp 2400w" data-lightbox-caption="Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot." aria-label="Open full-size screenshot: Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot."><img src="./assets/landing/schedule-2400.webp" srcset="./assets/landing/schedule-800.webp 800w, ./assets/landing/schedule-1600.webp 1600w, ./assets/landing/schedule-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot." loading="lazy"></button><figcaption>Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot.</figcaption></figure>
+
+      <div id="cap-panel-sched" class="cap-row split stage-slide" role="tabpanel" aria-labelledby="cap-tab-sched" aria-hidden="true" inert>
+        <div>
+          <h3>Optional schedules for entry-heavy workspaces</h3>
+          <p class="sub">Most workspaces run live on demand and never need a schedule. For ones that scan large ledger tables across long periods, you can optionally schedule them in the background so they open at once.</p>
+          <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pick the days and time in Business Central: the Job Queue runs the workspace in the background with your saved run options, and the viewer opens immediately with that snapshot.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Every snapshot is strictly personal and runs with your own Business Central permissions: only you see it, and nothing is ever shared across users.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Click Refresh in the viewer at any time to run live with today's latest postings.</span></li></ul><p class="cap-plan">Free: included for all 46 templates</p>
+          <p class="cap-action"><button type="button" class="btn-sec" data-video-src="./assets/landing/video/schedule.mp4" data-video-poster="./assets/landing/video/schedule.webp" data-video-caption="Setting personal background schedules in ALive Workspaces: choose days and time for heavy workspaces so they open immediately, with live Refresh always one click away."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Watch how scheduling works</span></button></p>
+        </div>
+        <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="./assets/landing/schedule-2400.webp" data-lightbox-srcset="./assets/landing/schedule-800.webp 800w, ./assets/landing/schedule-1600.webp 1600w, ./assets/landing/schedule-2400.webp 2400w" data-lightbox-caption="Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot." aria-label="Open full-size screenshot: Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot."><img src="./assets/landing/schedule-2400.webp" srcset="./assets/landing/schedule-800.webp 800w, ./assets/landing/schedule-1600.webp 1600w, ./assets/landing/schedule-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot." loading="lazy"></button><figcaption>Schedule a workspace in ALive Workspaces: pick the days and time for a personal background snapshot.</figcaption></figure>
+      </div>
+      </div>
     </div>
   </div>
 </section>
@@ -2401,6 +2428,27 @@ html:has(.video-modal[open]) nav.top {
     bindStepper(document.querySelector('.demo-theater .stepper'), demoTabs, () => demoIdx, selectDemoTab);
     bindSwipe(demoStage, d => selectDemoTab((demoIdx + d + demoTabs.length) % demoTabs.length, d));
   }
+  // Capabilities: one capability shown at a time
+  const capStage = document.querySelector('.cap-stage');
+  const capTabBar = document.querySelector('.cap-tabs');
+  const capThumb = capTabBar?.querySelector('.seg-thumb');
+  const capTabs = [...document.querySelectorAll('[role="tab"][data-tab-group="cap"]')];
+  const capPanels = capTabs.map(t => document.getElementById(t.dataset.tabTarget));
+  let capIdx = 0;
+  const capAnimRef = { id: 0 };
+  function selectCapTab(nextIdx, forcedDir) {
+    if (nextIdx === capIdx || !capPanels[nextIdx]) return;
+    const prevIdx = capIdx;
+    capIdx = nextIdx;
+    activateSlide(capTabs, capPanels, capTabBar, capThumb, capStage, prevIdx, capIdx, forcedDir || (nextIdx > prevIdx ? 1 : -1), capAnimRef);
+  }
+  if (capTabBar && capTabs.length) {
+    observeSegThumb(capTabBar, capThumb, () => capTabs[capIdx]);
+    bindTabKeys(capTabs, () => capIdx, selectCapTab);
+    bindStepper(document.querySelector('.cap-theater .stepper'), capTabs, () => capIdx, selectCapTab);
+    bindSwipe(capStage, d => selectCapTab((capIdx + d + capTabs.length) % capTabs.length, d));
+  }
+
   document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
     tab.addEventListener('click', () => {
       const group = tab.dataset.tabGroup;
@@ -2409,6 +2457,8 @@ html:has(.video-modal[open]) nav.top {
         syncHeroCarousel();
       } else if (group === 'demo') {
         selectDemoTab(demoTabs.indexOf(tab));
+      } else if (group === 'cap') {
+        selectCapTab(capTabs.indexOf(tab));
       }
     });
   });
