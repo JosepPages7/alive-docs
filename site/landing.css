@@ -798,10 +798,14 @@ h3 {
 .cap-action { margin: 22px 0 0; }
 /* the row's plan limit, one quiet line under its bullets */
 .cap-plan {
-  margin: 16px 0 0;
+  width: fit-content;
+  margin: 18px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--accent-tint);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--muted);
+  color: var(--accent-dk);
 }
 
 .checks {
