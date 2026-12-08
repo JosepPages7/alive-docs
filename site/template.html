@@ -276,7 +276,7 @@
       <div>
         <h3>{{sheet.title}}</h3>
         <p class="sub">{{sheet.lead}}</p>
-        <ul class="checks">{{checks:sheet.list}}</ul>
+        <ul class="checks">{{checks:sheet.list}}</ul><p class="cap-plan">{{sheet.plan}}</p>
         <p class="more"><a href="{{root}}analysis/workspace-sheet-view.html">{{sheet.more}}</a></p>
       </div>
       {{shot:sheet|sheet.shot}}
@@ -286,7 +286,7 @@
       <div>
         <h3>{{ext.title}}</h3>
         <p class="sub">{{ext.lead}}</p>
-        <ul class="checks">{{checks:ext.list}}</ul>
+        <ul class="checks">{{checks:ext.list}}</ul><p class="cap-plan">{{ext.plan}}</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/extension-fields.mp4" data-video-poster="{{root}}assets/landing/video/extension-fields.webp" data-video-caption="{{ext.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{ext.watch}}</span></button></p>
       </div>
       {{shot:extension-fields|ext.shot}}
@@ -296,7 +296,7 @@
       <div>
         <h3>{{scripts.title}}</h3>
         <p class="sub">{{scripts.lead}}</p>
-        <ul class="checks">{{checks:scripts.list}}</ul>
+        <ul class="checks">{{checks:scripts.list}}</ul><p class="cap-plan">{{scripts.plan}}</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/ai-script.mp4" data-video-poster="{{root}}assets/landing/video/ai-script.webp" data-video-caption="{{ai.shot.script}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{scripts.watch}}</span></button></p>
       </div>
       {{shot:script-editor|scripts.shot}}
@@ -306,7 +306,7 @@
       <div>
         <h3>{{sources.title}}</h3>
         <p class="sub">{{sources.lead}}</p>
-        <ul class="checks">{{checks:sources.list}}</ul>
+        <ul class="checks">{{checks:sources.list}}</ul><p class="cap-plan">{{sources.plan}}</p>
         <p class="cap-action"><button type="button" class="btn" data-video-src="{{root}}assets/landing/video/financial-report.mp4" data-video-poster="{{root}}assets/landing/video/financial-report.webp" data-video-caption="{{sources.shot}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sources.watch}}</span></button></p>
       </div>
       {{shot:financial-report|sources.still}}
@@ -316,7 +316,7 @@
       <div>
         <h3>{{sched.title}}</h3>
         <p class="sub">{{sched.lead}}</p>
-        <ul class="checks">{{checks:sched.list}}</ul>
+        <ul class="checks">{{checks:sched.list}}</ul><p class="cap-plan">{{sched.plan}}</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="{{root}}assets/landing/video/schedule.mp4" data-video-poster="{{root}}assets/landing/video/schedule.webp" data-video-caption="{{sched.video}}"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>{{sched.watch}}</span></button></p>
       </div>
       {{shot:schedule|sched.shot}}
@@ -331,16 +331,16 @@
       <p class="sub">{{compare.sub}}</p>
     </div>
     <div class="table-wrap">
-      <table class="cmp-table">
-        <thead>
-          <tr>
-            <th scope="col">{{compare.col.dim}}</th>
-            <th scope="col" class="col-alive">{{compare.col.alive}}</th>
-            <th scope="col">{{compare.col.bi}}</th>
-            <th scope="col">{{compare.col.excel}}</th>
+      <table class="cmp-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">{{compare.col.dim}}</th>
+            <th scope="col" role="columnheader" class="col-alive">{{compare.col.alive}}</th>
+            <th scope="col" role="columnheader">{{compare.col.bi}}</th>
+            <th scope="col" role="columnheader">{{compare.col.excel}}</th>
           </tr>
         </thead>
-        <tbody>{{compare:compare.rows}}</tbody>
+        <tbody role="rowgroup">{{compare:compare.rows}}</tbody>
       </table>
     </div>
   </div>
@@ -692,6 +692,9 @@
     thumb.style.width = activeTab.offsetWidth + 'px';
     thumb.style.height = activeTab.offsetHeight + 'px';
     thumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+    if (bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({ left: activeTab.offsetLeft - (bar.clientWidth - activeTab.offsetWidth) / 2, behavior: instant || still.matches ? 'auto' : 'smooth' });
+    }
     bar.classList.add('has-thumb');
     if (instant) {
       void thumb.offsetWidth;

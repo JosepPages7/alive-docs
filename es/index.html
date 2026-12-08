@@ -214,8 +214,8 @@ nav.top .links a[aria-current="location"] {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--card);
@@ -776,8 +776,22 @@ h3 {
   padding-block: 40px;
   border-top: 1px solid var(--line);
 }
+/* a capability is a section of its own: its title sits between h2 and body */
+.cap-row h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
 .cap-row .sub { margin-bottom: 20px; }
 .cap-action { margin: 22px 0 0; }
+/* the row's plan limit, one quiet line under its bullets */
+.cap-plan {
+  margin: 16px 0 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
 
 .checks {
   list-style: none;
@@ -1173,7 +1187,7 @@ h3 {
 .faq h3 { margin-bottom: 12px; }
 .faq details {
   border-top: 1px solid var(--line);
-  padding: 16px 0;
+  padding: 7px 0;
 }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -1185,6 +1199,7 @@ h3 {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  min-height: 44px;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
@@ -1196,7 +1211,7 @@ h3 {
 }
 .faq details[open] summary::after { content: '-'; }
 .faq p {
-  margin: 10px 0 0;
+  margin: 2px 0 9px;
   color: var(--muted);
   max-width: 65ch;
 }
@@ -1359,6 +1374,38 @@ html:has(.video-modal[open]) nav.top {
   .stage-controls { width: 100%; align-items: center; }
   .stage-controls .seg-bar { flex: 1 1 0; width: auto; min-width: 0; }
   .stage-pause { height: 44px; }
+  .seg-bar button { min-height: 44px; }
+  /* the hero's tabs: one row that scrolls sideways, so the capture stays near the fold */
+  .hero-stage { min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .hero-stage .seg-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .hero-stage .seg-bar::-webkit-scrollbar { display: none; }
+  .hero-stage .seg-bar button { flex: none; white-space: nowrap; scroll-snap-align: center; }
+  /* standalone links reach 44px without moving the layout */
+  .mark, .more a, .ai-doc-link, footer a, .lang a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+  .mark { padding-block: 8px; margin-block: -8px; }
+  /* the comparison: one card per row, each value labelled with its column */
+  .table-wrap { overflow: visible; border: 0; border-radius: 0; background: none; }
+  .cmp-table { min-width: 0; }
+  .cmp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td { display: block; }
+  .cmp-table tbody { display: grid; gap: 12px; }
+  .cmp-table tr { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+  .cmp-table tbody th { width: auto; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: var(--fs-body); }
+  .cmp-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .cmp-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+  .cmp-table td.col-alive::before { color: var(--accent-dk); }
+  .cmp-table tbody tr th, .cmp-table tbody tr:last-child th { border-bottom: 1px solid var(--line); }
+  .cmp-table tr td:last-child { border-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1615,7 +1662,7 @@ html:has(.video-modal[open]) nav.top {
 <section class="block" id="capabilities">
   <div class="inner">
     <div class="section-head">
-      <h2>Diseñado para usuarios financieros y administradores de Business Central</h2>
+      <h2>Más allá de las plantillas: lo que pueden crear los administradores</h2>
       <p class="sub">Combine consultas visuales, sus informes existentes de Business Central, fórmulas de hoja de cálculo y scripts AL en un solo Workspace.</p>
     </div>
 
@@ -1623,7 +1670,7 @@ html:has(.video-modal[open]) nav.top {
       <div>
         <h3>Una hoja de cálculo dentro del Workspace</h3>
         <p class="sub">La vista Sheet pone hojas de fórmulas junto a las tablas dinámicas y los gráficos, con los datos en vivo del Workspace.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las fórmulas leen directamente cada Dataset del Workspace: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS y más.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nada que pegar ni actualizar: cada ejecución llena las fórmulas con las cifras de hoy.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La edición, los formatos de número y las fórmulas de una hoja de cálculo, dentro de Business Central.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tres plantillas ya incluyen una, con el plan gratuito: Ratios financieros, Cuadro de mando de ventas y Fondo de maniobra.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las fórmulas leen directamente cada Dataset del Workspace: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS y más.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nada que pegar ni actualizar: cada ejecución llena las fórmulas con las cifras de hoy.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La edición, los formatos de número y las fórmulas de una hoja de cálculo, dentro de Business Central.</span></li></ul><p class="cap-plan">Free: en tres plantillas (Ratios financieros, Cuadro de mando de ventas, Fondo de maniobra) · Pro: en sus propios Workspaces</p>
         <p class="more"><a href="../analysis/workspace-sheet-view.html">Cómo funciona la vista Sheet (en inglés)</a></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/sheet-2400.webp" data-lightbox-caption="Una vista Sheet: fórmulas sobre los Datasets del Workspace." aria-label="Ver captura a tamaño completo: Una vista Sheet: fórmulas sobre los Datasets del Workspace."><img src="../assets/landing/sheet-2400.webp" srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w, ../assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Una vista Sheet: fórmulas sobre los Datasets del Workspace." loading="lazy"></button><figcaption>Una vista Sheet: fórmulas sobre los Datasets del Workspace.</figcaption></figure>
@@ -1632,8 +1679,8 @@ html:has(.video-modal[open]) nav.top {
     <div class="cap-row split split-rev">
       <div>
         <h3>También las tablas y campos de sus extensiones</h3>
-        <p class="sub">La mayoría de las empresas usan Business Central con aplicaciones y personalizaciones. Diseñe y previsualice consultas sobre ellas en el plan gratuito y ejecute Workspaces propios con Pro.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Combínelos, fíltrelos y totalícelos como cualquier otra tabla.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que una extensión marca como internos nunca se ofrecen: la extensión mantiene su propia decisión de privacidad.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Diseñe y previsualice esas consultas con el plan gratuito; ejecute sus propios Workspaces con ellas con Pro.</span></li></ul>
+        <p class="sub">La mayoría de las empresas usan Business Central con aplicaciones y personalizaciones.</p>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Combínelos, fíltrelos y totalícelos como cualquier otra tabla.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que una extensión marca como internos nunca se ofrecen: la extensión mantiene su propia decisión de privacidad.</span></li></ul><p class="cap-plan">Free: diseñe y previsualice consultas · Pro: ejecute sus propios Workspaces con ellas</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/extension-fields.mp4" data-video-poster="../assets/landing/video/extension-fields.webp" data-video-caption="De un Workspace en blanco a una tabla dinámica en vivo en dos minutos: combine Customer con una tabla personalizada Customer Segment, añada una columna calculada Target y agrupe por segmento."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Vea lo fácil que es crearlo</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/extension-fields-2400.webp" data-lightbox-caption="El ALive Query Designer con una tabla de otra extensión." aria-label="Ver captura a tamaño completo: El ALive Query Designer con una tabla de otra extensión."><img src="../assets/landing/extension-fields-2400.webp" srcset="../assets/landing/extension-fields-800.webp 800w, ../assets/landing/extension-fields-1600.webp 1600w, ../assets/landing/extension-fields-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="El ALive Query Designer con una tabla de otra extensión." loading="lazy"></button><figcaption>El ALive Query Designer con una tabla de otra extensión.</figcaption></figure>
@@ -1643,7 +1690,7 @@ html:has(.video-modal[open]) nav.top {
       <div>
         <h3>Scripts AL integrados en Workspaces, sin publicar extensiones</h3>
         <p class="sub">Cuando una consulta visual no basta, escriba la lógica directamente en el editor e intérprete de AL integrado en el Studio. Sin proyectos de VS Code, sin publicar ninguna extensión y con resultados en vivo al instante.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lee todas las tablas estándar y las tablas y campos de sus extensiones, respetando la visibilidad interna y los permisos de BC de cada usuario.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nueve plantillas ya incluyen scripts en el plan gratuito; escriba y ejecute los suyos con Pro.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Con Pro + AI, ALive AI puede escribir, corregir y explicar scripts directamente en el editor, compilándolos solo a partir de metadatos.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lee todas las tablas estándar y las tablas y campos de sus extensiones, respetando la visibilidad interna y los permisos de BC de cada usuario.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.</span></li></ul><p class="cap-plan">Free: en nueve plantillas · Pro: escriba y ejecute los suyos · Pro + AI: ALive AI los escribe, corrige y explica</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai-script.mp4" data-video-poster="../assets/landing/video/ai-script.webp" data-video-caption="Script AL: para saldos acumulados movimiento a movimiento que una consulta no puede expresar, ALive AI escribe y compila un script AL de solo lectura usando solo metadatos."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver a ALive AI escribir un script AL</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/script-editor-2400.webp" data-lightbox-caption="Un Dataset de script en el editor del Studio." aria-label="Ver captura a tamaño completo: Un Dataset de script en el editor del Studio."><img src="../assets/landing/script-editor-2400.webp" srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w, ../assets/landing/script-editor-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 640px" width="2400" height="1350" alt="Un Dataset de script en el editor del Studio." loading="lazy"></button><figcaption>Un Dataset de script en el editor del Studio.</figcaption></figure>
@@ -1653,7 +1700,7 @@ html:has(.video-modal[open]) nav.top {
       <div>
         <h3>Informes, informes financieros y varias empresas</h3>
         <p class="sub">Convierta informes existentes de Business Central en Datasets en vivo junto a consultas visuales, en una empresa o en varias a la vez.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Consultas visuales sobre tablas de BC con combinaciones, FlowFields, dimensiones y fórmulas de fecha de BC.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Informes de BC e informes financieros existentes calculados por el propio motor de Business Central.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tablas dinámicas, gráficos, mosaicos KPI con objetivos, segmentaciones, instantáneas programadas y exportación a Excel, CSV y PNG.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Ejecute consultas e informes financieros en varias empresas con Pro, respetando los permisos de cada usuario.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Informes financieros con las cifras que imprime Business Central: el propio motor de BC calcula cada celda a partir de sus definiciones de filas y de columnas.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Desglose cualquier importe hasta los movimientos de contabilidad que lo forman, con el desglose del propio BC.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Divida un estado por periodo o por una dimensión, como una cuenta de resultados por departamento en una sola ejecución, con el total de BC; o por unidad de negocio para el estado consolidado.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cualquier informe de BC con dataset, sea cual sea su diseño (RDLC, Word o Excel), configurado en su propia página de solicitud.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pida a los usuarios las fechas o las opciones del informe en cada ejecución, y ejecútelo en varias empresas a la vez.</span></li></ul><p class="cap-plan">Solo Pro: Datasets de informes e informes financieros, y ejecuciones en varias empresas</p>
         <p class="cap-action"><button type="button" class="btn" data-video-src="../assets/landing/video/financial-report.mp4" data-video-poster="../assets/landing/video/financial-report.webp" data-video-caption="Elija informes financieros de BC, seleccione periodo y empresas, explore estados y gráficos en cascada y navegue al detalle en Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver el vídeo de informes financieros</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/financial-report-2400.webp" data-lightbox-caption="Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace." aria-label="Ver captura a tamaño completo: Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace."><img src="../assets/landing/financial-report-2400.webp" srcset="../assets/landing/financial-report-800.webp 800w, ../assets/landing/financial-report-1600.webp 1600w, ../assets/landing/financial-report-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1454" alt="Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace." loading="lazy"></button><figcaption>Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace.</figcaption></figure>
@@ -1663,7 +1710,7 @@ html:has(.video-modal[open]) nav.top {
       <div>
         <h3>Programaciones opcionales para Workspaces con muchos movimientos</h3>
         <p class="sub">La mayoría de los Workspaces se ejecutan en vivo a demanda y no necesitan programación. Para los que leen grandes tablas de movimientos en periodos largos, puede programarlos opcionalmente en segundo plano para que se abran al instante.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Totalmente opcional: la mayoría de los Workspaces leen datos en vivo a demanda; la programación está pensada solo para análisis pesados que quiera listos al empezar el día.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Elija los días y la hora en Business Central: la cola de proyectos ejecuta el Workspace en segundo plano con sus opciones guardadas y el visor se abre al instante con esa instantánea.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cada instantánea es estrictamente personal y se ejecuta con sus propios permisos de Business Central: solo usted la ve y nunca se comparte con otros usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pulse Actualizar en el visor en cualquier momento para ejecutarlo en vivo con los últimos movimientos. Incluido en el plan Free para las 46 plantillas.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Elija los días y la hora en Business Central: la cola de proyectos ejecuta el Workspace en segundo plano con sus opciones guardadas y el visor se abre al instante con esa instantánea.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Cada instantánea es estrictamente personal y se ejecuta con sus propios permisos de Business Central: solo usted la ve y nunca se comparte con otros usuarios.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pulse Actualizar en el visor en cualquier momento para ejecutarlo en vivo con los últimos movimientos.</span></li></ul><p class="cap-plan">Free: incluido para las 46 plantillas</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/schedule.mp4" data-video-poster="../assets/landing/video/schedule.webp" data-video-caption="Configuración de programaciones personales en ALive Workspaces: elija días y hora para Workspaces pesados para abrirlos al instante, manteniendo Actualizar en vivo a un clic."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver cómo funciona la programación</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/schedule-2400.webp" data-lightbox-caption="Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano." aria-label="Ver captura a tamaño completo: Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano."><img src="../assets/landing/schedule-2400.webp" srcset="../assets/landing/schedule-800.webp 800w, ../assets/landing/schedule-1600.webp 1600w, ../assets/landing/schedule-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano." loading="lazy"></button><figcaption>Programe un Workspace en ALive Workspaces: elija los días y la hora para una instantánea personal en segundo plano.</figcaption></figure>
@@ -1678,16 +1725,16 @@ html:has(.video-modal[open]) nav.top {
       <p class="sub">En qué se diferencia un Workspace dentro de Business Central frente a una plataforma BI externa o un complemento de Excel, y cuándo encaja mejor otra herramienta.</p>
     </div>
     <div class="table-wrap">
-      <table class="cmp-table">
-        <thead>
-          <tr>
-            <th scope="col">Criterio</th>
-            <th scope="col" class="col-alive">ALive Analysis</th>
-            <th scope="col">Plataforma BI externa</th>
-            <th scope="col">Complemento de informes en Excel</th>
+      <table class="cmp-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Criterio</th>
+            <th scope="col" role="columnheader" class="col-alive">ALive Analysis</th>
+            <th scope="col" role="columnheader">Plataforma BI externa</th>
+            <th scope="col" role="columnheader">Complemento de informes en Excel</th>
           </tr>
         </thead>
-        <tbody><tr><th scope="row">Dónde trabaja el usuario</th><td class="col-alive">Una página dentro de Business Central</td><td>Una aplicación o portal aparte</td><td>Excel y un portal del proveedor</td></tr><tr><th scope="row">Qué instalar y mantener</th><td class="col-alive">Una extensión de BC</td><td>Servicio en la nube, modelo y a menudo gateway o almacén</td><td>Complemento por usuario y servicio del proveedor</td></tr><tr><th scope="row">Dónde viven los datos</th><td class="col-alive">Permanecen dentro de Business Central</td><td>Se copian en la plataforma externa</td><td>Se descargan a libros y al servicio del proveedor</td></tr><tr><th scope="row">Actualidad de las cifras</th><td class="col-alive">En vivo en cada ejecución</td><td>Según la última actualización programada</td><td>En vivo al actualizar el libro</td></tr><tr><th scope="row">Modelo de seguridad</th><td class="col-alive">Los propios permisos de BC del usuario</td><td>Un segundo modelo que diseñar y sincronizar</td><td>Roles del proveedor más acceso web a BC</td></tr><tr><th scope="row">Riesgo de modificar datos</th><td class="col-alive">Ninguno, solo lectura por construcción</td><td>Ninguno sobre la copia de lectura</td><td>Depende del producto; algunos escriben de vuelta</td></tr><tr><th scope="row">Informes e informes financieros de BC</th><td class="col-alive">Orígenes nativos, calculados por BC</td><td>Reconstruidos a mano en el modelo BI</td><td>Reconstruidos como fórmulas de hoja</td></tr><tr><th scope="row">Vuelta al registro de BC</th><td class="col-alive">Drilldown y abrir en contexto</td><td>Habitualmente un enlace externo</td><td>Habitualmente un detalle dentro de Excel</td></tr><tr><th scope="row">IA y sus datos</th><td class="col-alive">Opcional, solo metadatos y su propia clave</td><td>Normalmente accede a los datos</td><td>Normalmente accede a los datos del libro</td></tr><tr><th scope="row">Datos fuera de Business Central</th><td class="col-alive">Solo Business Central</td><td>Varios sistemas en un solo modelo</td><td>Los ERP compatibles con el complemento</td></tr></tbody>
+        <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Dónde trabaja el usuario</th><td role="cell" class="col-alive" data-label="ALive Analysis">Una página dentro de Business Central</td><td role="cell" data-label="Plataforma BI externa">Una aplicación o portal aparte</td><td role="cell" data-label="Complemento de informes en Excel">Excel y un portal del proveedor</td></tr><tr role="row"><th scope="row" role="rowheader">Qué instalar y mantener</th><td role="cell" class="col-alive" data-label="ALive Analysis">Una extensión de BC</td><td role="cell" data-label="Plataforma BI externa">Servicio en la nube, modelo y a menudo gateway o almacén</td><td role="cell" data-label="Complemento de informes en Excel">Complemento por usuario y servicio del proveedor</td></tr><tr role="row"><th scope="row" role="rowheader">Dónde viven los datos</th><td role="cell" class="col-alive" data-label="ALive Analysis">Permanecen dentro de Business Central</td><td role="cell" data-label="Plataforma BI externa">Se copian en la plataforma externa</td><td role="cell" data-label="Complemento de informes en Excel">Se descargan a libros y al servicio del proveedor</td></tr><tr role="row"><th scope="row" role="rowheader">Actualidad de las cifras</th><td role="cell" class="col-alive" data-label="ALive Analysis">En vivo en cada ejecución</td><td role="cell" data-label="Plataforma BI externa">Según la última actualización programada</td><td role="cell" data-label="Complemento de informes en Excel">En vivo al actualizar el libro</td></tr><tr role="row"><th scope="row" role="rowheader">Modelo de seguridad</th><td role="cell" class="col-alive" data-label="ALive Analysis">Los propios permisos de BC del usuario</td><td role="cell" data-label="Plataforma BI externa">Un segundo modelo que diseñar y sincronizar</td><td role="cell" data-label="Complemento de informes en Excel">Roles del proveedor más acceso web a BC</td></tr><tr role="row"><th scope="row" role="rowheader">Riesgo de modificar datos</th><td role="cell" class="col-alive" data-label="ALive Analysis">Ninguno, solo lectura por construcción</td><td role="cell" data-label="Plataforma BI externa">Ninguno sobre la copia de lectura</td><td role="cell" data-label="Complemento de informes en Excel">Depende del producto; algunos escriben de vuelta</td></tr><tr role="row"><th scope="row" role="rowheader">Informes e informes financieros de BC</th><td role="cell" class="col-alive" data-label="ALive Analysis">Orígenes nativos, calculados por BC</td><td role="cell" data-label="Plataforma BI externa">Reconstruidos a mano en el modelo BI</td><td role="cell" data-label="Complemento de informes en Excel">Reconstruidos como fórmulas de hoja</td></tr><tr role="row"><th scope="row" role="rowheader">Vuelta al registro de BC</th><td role="cell" class="col-alive" data-label="ALive Analysis">Drilldown y abrir en contexto</td><td role="cell" data-label="Plataforma BI externa">Habitualmente un enlace externo</td><td role="cell" data-label="Complemento de informes en Excel">Habitualmente un detalle dentro de Excel</td></tr><tr role="row"><th scope="row" role="rowheader">IA y sus datos</th><td role="cell" class="col-alive" data-label="ALive Analysis">Opcional, solo metadatos y su propia clave</td><td role="cell" data-label="Plataforma BI externa">Normalmente accede a los datos</td><td role="cell" data-label="Complemento de informes en Excel">Normalmente accede a los datos del libro</td></tr><tr role="row"><th scope="row" role="rowheader">Datos fuera de Business Central</th><td role="cell" class="col-alive" data-label="ALive Analysis">Solo Business Central</td><td role="cell" data-label="Plataforma BI externa">Varios sistemas en un solo modelo</td><td role="cell" data-label="Complemento de informes en Excel">Los ERP compatibles con el complemento</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -2039,6 +2086,9 @@ html:has(.video-modal[open]) nav.top {
     thumb.style.width = activeTab.offsetWidth + 'px';
     thumb.style.height = activeTab.offsetHeight + 'px';
     thumb.style.transform = `translate3d(${activeTab.offsetLeft}px, ${activeTab.offsetTop}px, 0)`;
+    if (bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({ left: activeTab.offsetLeft - (bar.clientWidth - activeTab.offsetWidth) / 2, behavior: instant || still.matches ? 'auto' : 'smooth' });
+    }
     bar.classList.add('has-thumb');
     if (instant) {
       void thumb.offsetWidth;
