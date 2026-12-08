@@ -313,22 +313,23 @@ nav.top .links a[aria-current="location"] {
   overflow-x: clip;
 }
 .hero .inner {
-  padding-block: 48px 72px;
+  padding-block: 32px 72px;
   display: grid;
-  gap: 36px;
+  gap: 24px;
 }
+/* wide enough for a two-line H1, so the product screenshot starts high */
 .hero-copy {
   text-align: center;
-  max-width: 820px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 h1 {
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-size: clamp(2.5rem, 4.3vw, 3.75rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--ink);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 h1 .hero-accent {
   color: var(--accent);
@@ -340,9 +341,11 @@ h1 .hero-accent {
   margin: 0 auto 24px;
 }
 .hero-action {
-  display: grid;
-  justify-items: center;
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 24px;
 }
 .hero-meta {
   display: inline-flex;
@@ -1398,6 +1401,7 @@ html:has(.video-modal[open]) nav.top {
 
 @media (max-width: 53.75em) {
   .hero .inner { padding-block: 32px 48px; gap: 28px; }
+  .hero-action { display: grid; justify-items: center; }
   .block .inner, .security .inner { padding-block: 52px; }
   .pain .inner { padding-block: 48px; }
   .split, .pain-grid, .steps, .compat-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
