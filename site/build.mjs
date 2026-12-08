@@ -99,11 +99,12 @@ function video(name, captionKey, t, root) {
 }
 
 function compareRows(key, t) {
+  const cols = ['compare.col.alive', 'compare.col.bi', 'compare.col.excel'].map(k => esc(t[k]));
   return t[key]
     .split('|')
     .map(row => {
       const [dim, alive, bi, excel] = row.split('::').map(s => esc(s.trim()));
-      return `<tr><th scope="row">${dim}</th><td class="col-alive">${alive}</td><td>${bi}</td><td>${excel}</td></tr>`;
+      return `<tr role="row"><th scope="row" role="rowheader">${dim}</th><td role="cell" class="col-alive" data-label="${cols[0]}">${alive}</td><td role="cell" data-label="${cols[1]}">${bi}</td><td role="cell" data-label="${cols[2]}">${excel}</td></tr>`;
     })
     .join('');
 }
