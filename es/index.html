@@ -425,6 +425,8 @@ h1 .hero-accent {
   color: var(--accent-dk);
 }
 .stage-pause .ico { width: 18px; height: 18px; }
+/* the stepper's arrows and count show on phones only */
+.step-btn, .step-count { display: none; }
 .hero-stage .seg-bar,
 .demo-tabs { position: relative; }
 .hero-stage .seg-bar button,
@@ -683,7 +685,7 @@ h3 {
   display: grid;
   gap: 20px;
 }
-.demo-tabs { justify-self: start; }
+.stepper { display: flex; align-items: center; gap: 8px; max-width: 100%; justify-self: start; }
 .demo-panel h3 {
   margin-bottom: 14px;
   font-size: var(--fs-body);
@@ -743,27 +745,20 @@ h3 {
   display: grid;
   gap: 28px;
 }
-.tab-count {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-  color: var(--muted);
-  margin-left: 4px;
-}
+/* each category a row that opens on click */
 .tpl-directory {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-}
-.tpl-directory.is-filtered {
-  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0 28px;
 }
 .tpl-group h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
+  min-height: 52px;
+  padding-block: 8px;
   border-bottom: 1px solid var(--line);
   color: var(--accent-dk);
 }
@@ -787,6 +782,12 @@ h3 {
   font-weight: 600;
   color: var(--muted);
 }
+.tpl-group > summary { list-style: none; cursor: pointer; }
+.tpl-group > summary::-webkit-details-marker { display: none; }
+.tpl-group > summary:hover h3 { border-bottom-color: var(--accent); }
+.tpl-count::after { content: '+'; display: inline-block; width: 1em; margin-left: 10px; text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--accent); }
+.tpl-group[open] .tpl-count::after { content: '-'; }
+.tpl-group[open] ul { padding-block: 10px 16px; }
 .tpl-group ul {
   list-style: none;
   margin: 0;
@@ -796,10 +797,6 @@ h3 {
   line-height: 1.38;
   font-size: var(--fs-sm);
   color: var(--fg);
-}
-.tpl-directory.is-filtered .tpl-group ul {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 6px 20px;
 }
 
 /* Capabilities editorial rows */
@@ -1423,17 +1420,26 @@ html:has(.video-modal[open]) nav.top {
   .stage-controls .seg-bar { flex: 1 1 0; width: auto; min-width: 0; }
   .stage-pause { height: 44px; }
   .seg-bar button { min-height: 44px; }
-  /* the hero's tabs: one row that scrolls sideways, so the capture stays near the fold */
   .hero-stage { min-width: 0; width: 100%; grid-template-columns: minmax(0, 1fr); }
-  .hero-stage .seg-bar {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
+  /* the hero's and the demos' tabs: one stepper, the shown tab and n / N between two arrows */
+  .stepper { width: 100%; }
+  .step-btn { display: inline-flex; }
+  .stage-controls .seg-bar, .stepper .seg-bar { flex: 1 1 0; width: auto; min-width: 0; flex-wrap: nowrap; align-items: center; }
+  .stage-controls .seg-thumb, .stepper .seg-thumb { display: none; }
+  .stage-controls .seg-bar button[aria-selected="false"], .stepper .seg-bar button[aria-selected="false"] { display: none; }
+  .stage-controls .seg-bar button[aria-selected="true"], .stepper .seg-bar button[aria-selected="true"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-inline: 8px 4px;
+    color: var(--ink);
+    cursor: default;
   }
-  .hero-stage .seg-bar::-webkit-scrollbar { display: none; }
-  .hero-stage .seg-bar button { flex: none; white-space: nowrap; scroll-snap-align: center; }
+  .step-count { display: inline; flex: none; padding-right: 8px; font-size: var(--fs-sm); font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* the hero row also holds the pause button: its tab name gets the room, not the count */
+  .hero-stage .step-count { display: none; }
   /* standalone links reach 44px without moving the layout */
   .mark, .more a, .ai-doc-link, footer a, .lang a {
     display: inline-block;
@@ -1550,13 +1556,16 @@ html:has(.video-modal[open]) nav.top {
 
     <div class="hero-stage" role="region" aria-roledescription="carrusel" aria-label="Vista previa interactiva del producto">
       <div class="stage-controls">
+        <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="Captura anterior" title="Captura anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
         <div class="seg-bar" role="tablist" aria-label="Vista previa interactiva del producto">
           <span class="seg-thumb" aria-hidden="true"></span>
           <button type="button" role="tab" id="hero-tab-1" tabindex="0" aria-selected="true" aria-controls="hero-panel-1" data-tab-group="hero" data-tab-target="hero-panel-1">Panel de dirección</button>
           <button type="button" role="tab" id="hero-tab-2" tabindex="-1" aria-selected="false" aria-controls="hero-panel-2" data-tab-group="hero" data-tab-target="hero-panel-2">Hoja de cálculo</button>
           <button type="button" role="tab" id="hero-tab-3" tabindex="-1" aria-selected="false" aria-controls="hero-panel-3" data-tab-group="hero" data-tab-target="hero-panel-3">Query Designer</button>
           <button type="button" role="tab" id="hero-tab-4" tabindex="-1" aria-selected="false" aria-controls="hero-panel-4" data-tab-group="hero" data-tab-target="hero-panel-4">Workspace Studio</button>
+          <span class="step-count" aria-hidden="true">1 / 4</span>
         </div>
+        <button type="button" class="stage-pause step-btn" data-step="1" aria-label="Captura siguiente" title="Captura siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
         <button type="button" class="stage-pause" id="hero-pause" aria-pressed="false" data-label-pause="Pausar vista previa" data-label-play="Reanudar vista previa" aria-label="Pausar vista previa" title="Pausar vista previa">
           <svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg>
         </button>
@@ -1598,6 +1607,8 @@ html:has(.video-modal[open]) nav.top {
       <p class="sub">Grabaciones breves capturadas directamente dentro de Dynamics 365 Business Central.</p>
     </div>
     <div class="demo-theater">
+      <div class="stepper">
+      <button type="button" class="stage-pause step-btn" data-step="-1" aria-label="Vídeo anterior" title="Vídeo anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
       <div class="seg-bar demo-tabs" role="tablist" aria-label="Grabaciones del producto">
         <span class="seg-thumb" aria-hidden="true"></span>
         <button type="button" role="tab" id="demo-tab-slice" tabindex="0" aria-selected="true" aria-controls="demo-panel-slice" data-tab-group="demo" data-tab-target="demo-panel-slice">Segmentación cruzada</button>
@@ -1605,6 +1616,9 @@ html:has(.video-modal[open]) nav.top {
         <button type="button" role="tab" id="demo-tab-context" tabindex="-1" aria-selected="false" aria-controls="demo-panel-context" data-tab-group="demo" data-tab-target="demo-panel-context">Abrir en contexto</button>
         <button type="button" role="tab" id="demo-tab-financial" tabindex="-1" aria-selected="false" aria-controls="demo-panel-financial" data-tab-group="demo" data-tab-target="demo-panel-financial">Informes financieros</button>
         <button type="button" role="tab" id="demo-tab-build" tabindex="-1" aria-selected="false" aria-controls="demo-panel-build" data-tab-group="demo" data-tab-target="demo-panel-build">Crear desde cero</button>
+        <span class="step-count" aria-hidden="true">1 / 5</span>
+      </div>
+      <button type="button" class="stage-pause step-btn" data-step="1" aria-label="Vídeo siguiente" title="Vídeo siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
       </div>
 
       <div class="demo-stage">
@@ -1656,55 +1670,43 @@ html:has(.video-modal[open]) nav.top {
     <p class="note">Haga clic en cualquier captura para verla a tamaño completo. Todas las plantillas incluyen versión en español e inglés.</p>
 
     <div class="tpl-explorer">
-      <div class="seg-bar tpl-tabs" role="group" aria-label="Filtrar plantillas por área">
-        <button type="button" aria-pressed="true" data-tpl-filter="all">Todas <span class="tab-count">46</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="finance">Finanzas <span class="tab-count">14</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="sales">Ventas <span class="tab-count">13</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="inventory">Inventario <span class="tab-count">6</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="purchasing">Compras <span class="tab-count">5</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="production">Fabricación <span class="tab-count">2</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="projects">Proyectos <span class="tab-count">2</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="service">Servicio <span class="tab-count">2</span></button>
-        <button type="button" aria-pressed="false" data-tpl-filter="mgmt-system">Dirección y Sistema <span class="tab-count">2</span></button>
-      </div>
-
       <div class="tpl-directory" id="tpl-directory">
-        <div class="tpl-group" data-tpl-cat="finance">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-finance"/></svg><span>Finanzas</span></span><span class="vh">: </span><span class="tpl-count">14</span></h3>
+        <details class="tpl-group" data-tpl-cat="finance">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-finance"/></svg><span>Finanzas</span></span><span class="vh">: </span><span class="tpl-count">14</span></h3></summary>
           <ul><li>Real frente a presupuesto</li><li>Previsión de flujo de caja</li><li>Posición de tesorería</li><li>Detalle de movimientos de clientes y proveedores</li><li>Ratios financieros</li><li>Activos fijos</li><li>Detalle de movimientos contables</li><li>Contabilidad por dimensión</li><li>Contabilidad por periodo</li><li>Comportamiento de pago</li><li>Antigüedad de cobros y pagos</li><li>Devoluciones sin abonar</li><li>Enviado y recibido sin facturar</li><li>Fondo de maniobra</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="sales">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-sales"/></svg><span>Ventas</span></span><span class="vh">: </span><span class="tpl-count">13</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="sales">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-sales"/></svg><span>Ventas</span></span><span class="vh">: </span><span class="tpl-count">13</span></h3></summary>
           <ul><li>Retención de clientes</li><li>Clientes por quintil</li><li>Ventas diarias</li><li>Clientes inactivos</li><li>Ventas y margen por producto</li><li>Ventas de productos por categoría</li><li>Ventas de productos por cliente</li><li>Pedidos y ofertas abiertos</li><li>Devoluciones</li><li>Análisis de ventas</li><li>Ventas por vendedor</li><li>Embudo de ventas</li><li>Cuadro de mando de ventas</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="inventory">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-inventory"/></svg><span>Inventario</span></span><span class="vh">: </span><span class="tpl-count">6</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="inventory">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-inventory"/></svg><span>Inventario</span></span><span class="vh">: </span><span class="tpl-count">6</span></h3></summary>
           <ul><li>Análisis ABC</li><li>Contenido de ubicaciones</li><li>Inventario por almacén</li><li>Existencias de baja rotación</li><li>Existencias por lote y número de serie</li><li>Oferta y demanda</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="purchasing">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-purchasing"/></svg><span>Compras</span></span><span class="vh">: </span><span class="tpl-count">5</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="purchasing">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-purchasing"/></svg><span>Compras</span></span><span class="vh">: </span><span class="tpl-count">5</span></h3></summary>
           <ul><li>Análisis de compras</li><li>Compras por producto y almacén</li><li>Reaprovisionamiento por proveedor</li><li>Proveedores al alza y a la baja</li><li>Cumplimiento de entregas de proveedores</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="production">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-production"/></svg><span>Fabricación</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="production">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-production"/></svg><span>Fabricación</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3></summary>
           <ul><li>Órdenes de producción</li><li>Carga de centros de trabajo y de máquina</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="projects">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-projects"/></svg><span>Proyectos</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="projects">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-projects"/></svg><span>Proyectos</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3></summary>
           <ul><li>Proyectos</li><li>Consumo y facturación de proyectos por tipo</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="service">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-service"/></svg><span>Servicio</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="service">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-service"/></svg><span>Servicio</span></span><span class="vh">: </span><span class="tpl-count">2</span></h3></summary>
           <ul><li>Contratos y productos de servicio</li><li>Pedidos de servicio</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="mgmt-system">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>Dirección</span></span><span class="vh">: </span><span class="tpl-count">1</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="mgmt-system">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-management"/></svg><span>Dirección</span></span><span class="vh">: </span><span class="tpl-count">1</span></h3></summary>
           <ul><li>Panel de dirección</li></ul>
-        </div>
-        <div class="tpl-group" data-tpl-cat="mgmt-system">
-          <h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>Sistema</span></span><span class="vh">: </span><span class="tpl-count">1</span></h3>
+        </details>
+        <details class="tpl-group" data-tpl-cat="mgmt-system">
+          <summary><h3><span class="tpl-head"><svg class="ico tpl-ico" aria-hidden="true"><use href="#i-cat-system"/></svg><span>Sistema</span></span><span class="vh">: </span><span class="tpl-count">1</span></h3></summary>
           <ul><li>Estado del sistema</li></ul>
-        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -1719,32 +1721,12 @@ html:has(.video-modal[open]) nav.top {
 
     <div class="cap-row split">
       <div>
-        <h3>Una hoja de cálculo dentro del Workspace</h3>
-        <p class="sub">La vista Sheet pone hojas de fórmulas junto a las tablas dinámicas y los gráficos, con los datos en vivo del Workspace.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las fórmulas leen directamente cada Dataset del Workspace: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS y más.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nada que pegar ni actualizar: cada ejecución llena las fórmulas con las cifras de hoy.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La edición, los formatos de número y las fórmulas de una hoja de cálculo, dentro de Business Central.</span></li></ul><p class="cap-plan">Free: en tres plantillas (Ratios financieros, Cuadro de mando de ventas, Fondo de maniobra) · Pro: en sus propios Workspaces</p>
-        <p class="more"><a href="../analysis/workspace-sheet-view.html">Cómo funciona la vista Sheet (en inglés)</a></p>
-      </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/sheet-2400.webp" data-lightbox-srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w, ../assets/landing/sheet-2400.webp 2400w" data-lightbox-caption="Una vista Sheet: fórmulas sobre los Datasets del Workspace." aria-label="Ver captura a tamaño completo: Una vista Sheet: fórmulas sobre los Datasets del Workspace."><img src="../assets/landing/sheet-2400.webp" srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w, ../assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Una vista Sheet: fórmulas sobre los Datasets del Workspace." loading="lazy"></button><figcaption>Una vista Sheet: fórmulas sobre los Datasets del Workspace.</figcaption></figure>
-    </div>
-
-    <div class="cap-row split split-rev">
-      <div>
         <h3>También las tablas y campos de sus extensiones</h3>
         <p class="sub">La mayoría de las empresas usan Business Central con aplicaciones y personalizaciones.</p>
         <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar, con sus propios títulos en el idioma del usuario.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Tablas relacionadas encuentra los vínculos que declaran sus relaciones de tabla, en ambos sentidos: combine una tabla personalizada con Customer o Item sin escribir ninguna clave.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sus FlowFields se calculan como los calcula Business Central. Fíltrelos, agrúpelos y totalícelos como cualquier otro campo.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Sus informes funcionan como Datasets de informe, y los scripts AL también leen sus tablas.</span></li></ul><p class="cap-plan">Free: diseñe y previsualice consultas · Pro: ejecute sus propios Workspaces con ellas</p>
         <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/extension-fields.mp4" data-video-poster="../assets/landing/video/extension-fields.webp" data-video-caption="De un Workspace en blanco a una tabla dinámica en vivo en dos minutos: combine Customer con una tabla personalizada Customer Segment, añada una columna calculada Target y agrupe por segmento."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Vea lo fácil que es crearlo</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/extension-fields-2400.webp" data-lightbox-srcset="../assets/landing/extension-fields-800.webp 800w, ../assets/landing/extension-fields-1600.webp 1600w, ../assets/landing/extension-fields-2400.webp 2400w" data-lightbox-caption="El ALive Query Designer con una tabla de otra extensión." aria-label="Ver captura a tamaño completo: El ALive Query Designer con una tabla de otra extensión."><img src="../assets/landing/extension-fields-2400.webp" srcset="../assets/landing/extension-fields-800.webp 800w, ../assets/landing/extension-fields-1600.webp 1600w, ../assets/landing/extension-fields-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="El ALive Query Designer con una tabla de otra extensión." loading="lazy"></button><figcaption>El ALive Query Designer con una tabla de otra extensión.</figcaption></figure>
-    </div>
-
-    <div class="cap-row split">
-      <div>
-        <h3>Scripts AL integrados en Workspaces, sin publicar extensiones</h3>
-        <p class="sub">Cuando una consulta visual no basta, escriba la lógica directamente en el editor e intérprete de AL integrado en el Studio. Sin proyectos de VS Code, sin publicar ninguna extensión y con resultados en vivo al instante.</p>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lee todas las tablas estándar y las tablas y campos de sus extensiones, con los propios permisos de BC de cada usuario.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.</span></li></ul><p class="cap-plan">Free: en nueve plantillas · Pro: escriba y ejecute los suyos · Pro + AI: ALive AI los escribe, corrige y explica</p>
-        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai-script.mp4" data-video-poster="../assets/landing/video/ai-script.webp" data-video-caption="Script AL: para saldos acumulados movimiento a movimiento que una consulta no puede expresar, ALive AI escribe y compila un script AL de solo lectura usando solo metadatos."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver a ALive AI escribir un script AL</span></button></p>
-      </div>
-      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/script-editor-2400.webp" data-lightbox-srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w, ../assets/landing/script-editor-2400.webp 2400w" data-lightbox-caption="Un Dataset de script en el editor del Studio." aria-label="Ver captura a tamaño completo: Un Dataset de script en el editor del Studio."><img src="../assets/landing/script-editor-2400.webp" srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w, ../assets/landing/script-editor-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 640px" width="2400" height="1350" alt="Un Dataset de script en el editor del Studio." loading="lazy"></button><figcaption>Un Dataset de script en el editor del Studio.</figcaption></figure>
     </div>
 
     <div class="cap-row split split-rev">
@@ -1755,6 +1737,26 @@ html:has(.video-modal[open]) nav.top {
         <p class="cap-action"><button type="button" class="btn" data-video-src="../assets/landing/video/financial-report.mp4" data-video-poster="../assets/landing/video/financial-report.webp" data-video-caption="Elija informes financieros de BC, seleccione periodo y empresas, explore estados y gráficos en cascada y navegue al detalle en Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver el vídeo de informes financieros</span></button></p>
       </div>
       <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/financial-report-2400.webp" data-lightbox-srcset="../assets/landing/financial-report-800.webp 800w, ../assets/landing/financial-report-1600.webp 1600w, ../assets/landing/financial-report-2400.webp 2400w" data-lightbox-caption="Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace." aria-label="Ver captura a tamaño completo: Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace."><img src="../assets/landing/financial-report-2400.webp" srcset="../assets/landing/financial-report-800.webp 800w, ../assets/landing/financial-report-1600.webp 1600w, ../assets/landing/financial-report-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1454" alt="Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace." loading="lazy"></button><figcaption>Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace.</figcaption></figure>
+    </div>
+
+    <div class="cap-row split">
+      <div>
+        <h3>Una hoja de cálculo dentro del Workspace</h3>
+        <p class="sub">La vista Sheet pone hojas de fórmulas junto a las tablas dinámicas y los gráficos, con los datos en vivo del Workspace.</p>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Las fórmulas leen directamente cada Dataset del Workspace: DATASET.SUM, DATASET.LOOKUP, DATASET.ROWS y más.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Nada que pegar ni actualizar: cada ejecución llena las fórmulas con las cifras de hoy.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>La edición, los formatos de número y las fórmulas de una hoja de cálculo, dentro de Business Central.</span></li></ul><p class="cap-plan">Free: en tres plantillas (Ratios financieros, Cuadro de mando de ventas, Fondo de maniobra) · Pro: en sus propios Workspaces</p>
+        <p class="more"><a href="../analysis/workspace-sheet-view.html">Cómo funciona la vista Sheet (en inglés)</a></p>
+      </div>
+      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/sheet-2400.webp" data-lightbox-srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w, ../assets/landing/sheet-2400.webp 2400w" data-lightbox-caption="Una vista Sheet: fórmulas sobre los Datasets del Workspace." aria-label="Ver captura a tamaño completo: Una vista Sheet: fórmulas sobre los Datasets del Workspace."><img src="../assets/landing/sheet-2400.webp" srcset="../assets/landing/sheet-800.webp 800w, ../assets/landing/sheet-1600.webp 1600w, ../assets/landing/sheet-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 1120px" width="2400" height="1350" alt="Una vista Sheet: fórmulas sobre los Datasets del Workspace." loading="lazy"></button><figcaption>Una vista Sheet: fórmulas sobre los Datasets del Workspace.</figcaption></figure>
+    </div>
+
+    <div class="cap-row split split-rev">
+      <div>
+        <h3>Scripts AL integrados en Workspaces, sin publicar extensiones</h3>
+        <p class="sub">Cuando una consulta visual no basta, escriba la lógica directamente en el editor e intérprete de AL integrado en el Studio. Sin proyectos de VS Code, sin publicar ninguna extensión y con resultados en vivo al instante.</p>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Lee todas las tablas estándar y las tablas y campos de sus extensiones, con los propios permisos de BC de cada usuario.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.</span></li></ul><p class="cap-plan">Free: en nueve plantillas · Pro: escriba y ejecute los suyos · Pro + AI: ALive AI los escribe, corrige y explica</p>
+        <p class="cap-action"><button type="button" class="btn-sec" data-video-src="../assets/landing/video/ai-script.mp4" data-video-poster="../assets/landing/video/ai-script.webp" data-video-caption="Script AL: para saldos acumulados movimiento a movimiento que una consulta no puede expresar, ALive AI escribe y compila un script AL de solo lectura usando solo metadatos."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Ver a ALive AI escribir un script AL</span></button></p>
+      </div>
+      <figure class="shot-fig"><button type="button" class="shot-btn" data-lightbox-src="../assets/landing/script-editor-2400.webp" data-lightbox-srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w, ../assets/landing/script-editor-2400.webp 2400w" data-lightbox-caption="Un Dataset de script en el editor del Studio." aria-label="Ver captura a tamaño completo: Un Dataset de script en el editor del Studio."><img src="../assets/landing/script-editor-2400.webp" srcset="../assets/landing/script-editor-800.webp 800w, ../assets/landing/script-editor-1600.webp 1600w, ../assets/landing/script-editor-2400.webp 2400w" sizes="(max-width: 53.75em) calc(100vw - 32px), 640px" width="2400" height="1350" alt="Un Dataset de script en el editor del Studio." loading="lazy"></button><figcaption>Un Dataset de script en el editor del Studio.</figcaption></figure>
     </div>
 
     <div class="cap-row split">
@@ -2206,6 +2208,8 @@ html:has(.video-modal[open]) nav.top {
       t.tabIndex = selected ? 0 : -1;
     });
     positionSegThumb(bar, thumb, tabs[nextIdx], false);
+    const count = bar?.querySelector('.step-count');
+    if (count) count.textContent = `${nextIdx + 1} / ${tabs.length}`;
 
     clearTimeout(animTimerRef.id);
     panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
@@ -2232,6 +2236,35 @@ html:has(.video-modal[open]) nav.top {
         panels.forEach(p => p?.classList.remove('is-entering', 'is-leaving'));
       }, 600);
     }
+  }
+
+  // a horizontal swipe moves one slide; a touch on a video's control bar is left to the video
+  function bindSwipe(el, onDir) {
+    if (!el) return;
+    let x = 0;
+    let y = 0;
+    let off = false;
+    el.addEventListener('touchstart', e => {
+      off = e.touches.length !== 1;
+      if (off) return;
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+      const v = e.target.closest('video');
+      if (v && y > v.getBoundingClientRect().bottom - 56) off = true;
+    }, { passive: true });
+    el.addEventListener('touchend', e => {
+      if (off || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) onDir(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  // the phone stepper's arrow buttons
+  function bindStepper(wrap, tabs, getIdx, go) {
+    wrap?.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+      const d = Number(b.dataset.step);
+      go((getIdx() + d + tabs.length) % tabs.length, d);
+    }));
   }
 
   // a hidden slide's image loads when the slide shows, and the next one with it
@@ -2294,25 +2327,9 @@ html:has(.video-modal[open]) nav.top {
       selectHeroSlide(next, dir);
       syncHeroCarousel();
     });
-    if (heroStageFrame) {
-      let touchX = 0;
-      let touchY = 0;
-      heroStageFrame.addEventListener('touchstart', e => {
-        if (e.touches.length !== 1) return;
-        touchX = e.touches[0].clientX;
-        touchY = e.touches[0].clientY;
-      }, { passive: true });
-      heroStageFrame.addEventListener('touchend', e => {
-        if (e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - touchX;
-        const dy = e.changedTouches[0].clientY - touchY;
-        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          if (dx < 0) selectHeroSlide((heroIdx + 1) % heroTabs.length, 1);
-          else selectHeroSlide((heroIdx - 1 + heroTabs.length) % heroTabs.length, -1);
-          syncHeroCarousel();
-        }
-      }, { passive: true });
-    }
+    const heroStep = (i, d) => { selectHeroSlide(i, d); syncHeroCarousel(); };
+    bindSwipe(heroStageFrame, d => heroStep((heroIdx + d + heroTabs.length) % heroTabs.length, d));
+    bindStepper(heroStage.querySelector('.stage-controls'), heroTabs, () => heroIdx, heroStep);
     heroStage.addEventListener('mouseenter', () => { heroHover = true; syncHeroCarousel(); });
     heroStage.addEventListener('mouseleave', () => { heroHover = false; syncHeroCarousel(); });
     heroStage.addEventListener('focusin', e => {
@@ -2375,6 +2392,8 @@ html:has(.video-modal[open]) nav.top {
   if (demoTabBar && demoTabs.length) {
     observeSegThumb(demoTabBar, demoThumb, () => demoTabs[demoIdx]);
     bindTabKeys(demoTabs, () => demoIdx, (next, dir) => selectDemoTab(next, dir));
+    bindStepper(document.querySelector('.demo-theater .stepper'), demoTabs, () => demoIdx, selectDemoTab);
+    bindSwipe(demoStage, d => selectDemoTab((demoIdx + d + demoTabs.length) % demoTabs.length, d));
   }
   document.querySelectorAll('[role="tab"][data-tab-group]').forEach(tab => {
     tab.addEventListener('click', () => {
@@ -2423,19 +2442,6 @@ html:has(.video-modal[open]) nav.top {
     updateHeroPauseBtn();
     syncHeroCarousel();
     pauseAllDemos();
-  });
-
-  // 5. Template explorer category filter
-  const tplTabs = [...document.querySelectorAll('[data-tpl-filter]')];
-  const tplDir = document.getElementById('tpl-directory');
-  const tplGroups = [...document.querySelectorAll('.tpl-group[data-tpl-cat]')];
-  tplTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.tplFilter;
-      tplTabs.forEach(t => t.setAttribute('aria-pressed', String(t === tab)));
-      tplGroups.forEach(g => { g.hidden = cat !== 'all' && g.dataset.tplCat !== cat; });
-      if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
-    });
   });
 
   // the comparison on a phone: ALive next to one alternative at a time
