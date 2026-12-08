@@ -690,6 +690,24 @@ h3 {
   color: var(--fg);
 }
 .vid { margin: 0; }
+.vid-steps { margin-top: 6px; font-size: var(--fs-sm); color: var(--muted); }
+.vid-steps summary {
+  cursor: pointer;
+  width: fit-content;
+  margin: 0 auto;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+}
+.vid-steps summary::-webkit-details-marker { display: none; }
+.vid-steps summary::after { content: '+'; font-family: var(--font-display); font-weight: 700; }
+.vid-steps[open] summary::after { content: '-'; }
+.vid-steps ol { max-width: 62ch; margin: 0 auto; padding-left: 1.4em; }
+.vid-steps li + li { margin-top: 4px; }
 .vid video {
   display: block;
   width: 100%;
@@ -956,6 +974,23 @@ h3 {
 }
 
 /* Comparison table */
+/* the alternative switch shows on a phone only */
+.cmp-switch {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+.cmp-fit {
+  margin-top: 18px;
+  max-width: 62ch;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -1405,20 +1440,23 @@ html:has(.video-modal[open]) nav.top {
     padding-block: 12px;
     margin-block: -12px;
   }
-  .mark { padding-block: 8px; margin-block: -8px; }
+  .mark { display: inline-flex; padding-block: 8px; margin-block: -8px; }
   /* the comparison: one card per row, each value labelled with its column */
   .table-wrap { overflow: visible; border: 0; border-radius: 0; background: none; }
   .cmp-table { min-width: 0; }
   .cmp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cmp-table tbody, .cmp-table tr, .cmp-table th, .cmp-table td { display: block; }
+  .cmp-switch { display: flex; }
   .cmp-table tbody { display: grid; gap: 12px; }
-  .cmp-table tr { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
-  .cmp-table tbody th { width: auto; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: var(--fs-body); }
-  .cmp-table td { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  /* one card per row: the question, then ALive and the chosen alternative side by side */
+  .cmp-table tr { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+  .cmp-table tbody th { grid-column: 1 / -1; width: auto; padding: 12px 14px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: var(--fs-body); }
+  .cmp-table td { padding: 10px 14px; border-bottom: 0; }
+  .cmp-table td + td { border-left: 1px solid var(--line); }
+  .table-wrap[data-cmp="bi"] .col-excel, .table-wrap[data-cmp="excel"] .col-bi { display: none; }
   .cmp-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
   .cmp-table td.col-alive::before { color: var(--accent-dk); }
   .cmp-table tbody tr th, .cmp-table tbody tr:last-child th { border-bottom: 1px solid var(--line); }
-  .cmp-table tr td:last-child { border-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1572,23 +1610,23 @@ html:has(.video-modal[open]) nav.top {
       <div class="demo-stage">
         <div id="demo-panel-slice" class="demo-panel stage-slide is-active" role="tabpanel" aria-labelledby="demo-tab-slice">
           <h3>Click any value to slice the whole page</h3>
-          <figure class="shot-fig vid"><video data-src="./assets/landing/video/slice.mp4" data-poster="./assets/landing/video/slice.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="slice" aria-label="Demo video, no sound" aria-describedby="cap-slice"></video><figcaption id="cap-slice">In Open orders and quotes, click bars and donut slices to watch every KPI and chart animate live, then drill through to Sales Detail, inspect source rows, and open the Business Central Sales Order.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/slice.mp4" data-poster="./assets/landing/video/slice.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="slice" aria-label="Demo video, no sound" aria-describedby="cap-slice steps-slice"></video><figcaption id="cap-slice">In Open orders and quotes, click bars and donut slices to watch every KPI and chart animate live, then drill through to Sales Detail, inspect source rows, and open the Business Central Sales Order.</figcaption><details class="vid-steps"><summary>What the video shows</summary><ol id="steps-slice"><li>Open the Open orders and quotes workspace: 38 documents worth 202,997.</li><li>Click the Over 90 days bar in Amount by age and type: every KPI and chart filters to the 20 documents behind it.</li><li>Click the OF slice in Amount by salesperson, then the Relecloud bar in Largest customers: 3 documents, 21,021.</li><li>Right-click Relecloud and drill through to the Sales Detail tab, filtered on that customer.</li><li>Show the source rows of its orders: the three open orders behind the figure.</li><li>Open order 101012 in Business Central’s own Sales Order page.</li></ol></details></figure>
         </div>
         <div id="demo-panel-drill" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-drill" aria-hidden="true" inert>
           <h3>Follow a number back to its Business Central card</h3>
-          <figure class="shot-fig vid"><video data-src="./assets/landing/video/drill.mp4" data-poster="./assets/landing/video/drill.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="drill" aria-label="Demo video, no sound" aria-describedby="cap-drill"></video><figcaption id="cap-drill">From a chart bar in Sales pipeline, drill through to its underlying rows and straight into the Business Central Opportunity card.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/drill.mp4" data-poster="./assets/landing/video/drill.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="drill" aria-label="Demo video, no sound" aria-describedby="cap-drill steps-drill"></video><figcaption id="cap-drill">From a chart bar in Sales pipeline, drill through to its underlying rows and straight into the Business Central Opportunity card.</figcaption><details class="vid-steps"><summary>What the video shows</summary><ol id="steps-drill"><li>Open the Sales pipeline workspace: 20,500 estimated, 410 weighted.</li><li>Click Helena Ray in By salesperson: the funnel, the KPIs and the closing-month chart filter to her opportunities.</li><li>Right-click the bar and drill through to the Opportunities tab: her three open opportunities.</li><li>Click OP100025 to open Business Central’s own Opportunity Card.</li><li>Close the card and go back to the overview, still filtered on Helena Ray.</li></ol></details></figure>
         </div>
         <div id="demo-panel-context" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-context" aria-hidden="true" inert>
           <h3>Open a workspace already filtered to one vendor or customer</h3>
-          <figure class="shot-fig vid"><video data-src="./assets/landing/video/context.mp4" data-poster="./assets/landing/video/context.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="context" aria-label="Demo video, no sound" aria-describedby="cap-context"></video><figcaption id="cap-context">Purchase analysis opened directly from a vendor card, already filtered to Graphic Design Institute.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/context.mp4" data-poster="./assets/landing/video/context.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="context" aria-label="Demo video, no sound" aria-describedby="cap-context steps-context"></video><figcaption id="cap-context">Purchase analysis opened directly from a vendor card, already filtered to Graphic Design Institute.</figcaption><details class="vid-steps"><summary>What the video shows</summary><ol id="steps-context"><li>On the vendor card of Graphic Design Institute, choose Related, then ALive Workspaces.</li><li>Pick Purchase analysis and run it for the last 24 months.</li><li>The workspace opens filtered to that vendor: 105,688 of purchases and 2,375 in open orders.</li><li>Switch to the What we buy tab: purchases by category, the top 10 items, and unit cost by item with a monthly trend line.</li><li>Show the source rows of ATHENS Mobile Pedestal, then open the item in Business Central.</li><li>Close the workspace to return to the vendor card.</li></ol></details></figure>
         </div>
         <div id="demo-panel-financial" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-financial" aria-hidden="true" inert>
           <h3>Turn BC financial reports into interactive multi-company workspaces</h3>
-          <figure class="shot-fig vid"><video data-src="./assets/landing/video/financial-report.mp4" data-poster="./assets/landing/video/financial-report.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="financial-report" aria-label="Demo video, no sound" aria-describedby="cap-financial-report"></video><figcaption id="cap-financial-report">Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/financial-report.mp4" data-poster="./assets/landing/video/financial-report.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="financial-report" aria-label="Demo video, no sound" aria-describedby="cap-financial-report steps-financial-report"></video><figcaption id="cap-financial-report">Pick BC financial reports, choose period and companies, explore statements and waterfall charts, and drill straight back into Business Central.</figcaption><details class="vid-steps"><summary>What the video shows</summary><ol id="steps-financial-report"><li>In Workspace Studio, add a workspace from financial reports and tick three: Capital Structure, Calculation Of Cash Flow and Balance Sheet.</li><li>Each report becomes a dataset with a tab of its own.</li><li>Run the workspace: the dialog asks for the period, the companies and the reports’ own filters.</li><li>Read each statement on its tab, and the Balance Sheet as a waterfall chart.</li><li>In the cash flow statement, click the Open Purchase Orders amount to drill down to Business Central’s own cash flow account.</li></ol></details></figure>
         </div>
         <div id="demo-panel-build" class="demo-panel stage-slide" role="tabpanel" aria-labelledby="demo-tab-build" aria-hidden="true" inert>
           <h3>Build a live workspace from scratch in two minutes</h3>
-          <figure class="shot-fig vid"><video data-src="./assets/landing/video/extension-fields.mp4" data-poster="./assets/landing/video/extension-fields.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="extension-fields" aria-label="Demo video, no sound" aria-describedby="cap-extension-fields"></video><figcaption id="cap-extension-fields">From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment.</figcaption></figure>
+          <figure class="shot-fig vid"><video data-src="./assets/landing/video/extension-fields.mp4" data-poster="./assets/landing/video/extension-fields.webp" width="1600" height="900" muted loop playsinline controls preload="none" data-demo-video="extension-fields" aria-label="Demo video, no sound" aria-describedby="cap-extension-fields steps-extension-fields"></video><figcaption id="cap-extension-fields">From a blank workspace to a live pivot in two minutes: join Customer with a custom Customer Segment table, add a calculated Target column, and group by segment.</figcaption><details class="vid-steps"><summary>What the video shows</summary><ol id="steps-extension-fields"><li>In Workspace Studio, start a blank workspace and design its query in the Query Designer.</li><li>Add the Customer table with No., Name, the Sales (LCY) and Profit (LCY) FlowFields, and the Segment Code extension field.</li><li>From Related, join the custom Customer Segment table and add its Description and Target Margin %.</li><li>Run it: one row per customer, with its segment.</li><li>Add a calculated Target column from Sales (LCY) and the segment’s Target Margin %.</li><li>Switch the view to a pivot and group by segment, then by customer.</li></ol></details></figure>
         </div>
       </div>
     </div>
@@ -1737,7 +1775,14 @@ html:has(.video-modal[open]) nav.top {
       <h2>How ALive Analysis compares</h2>
       <p class="sub">How an inside-BC workspace differs from an external BI platform and an Excel reporting add-in, including where another tool fits better.</p>
     </div>
-    <div class="table-wrap">
+    <div class="cmp-switch">
+      <span id="cmp-with">Compare with</span>
+      <div class="seg-bar" role="group" aria-labelledby="cmp-with">
+        <button type="button" aria-pressed="true" data-cmp-show="bi">BI platform</button>
+        <button type="button" aria-pressed="false" data-cmp-show="excel">Excel add-in</button>
+      </div>
+    </div>
+    <div class="table-wrap" data-cmp="bi">
       <table class="cmp-table" role="table">
         <thead role="rowgroup">
           <tr role="row">
@@ -1747,9 +1792,10 @@ html:has(.video-modal[open]) nav.top {
             <th scope="col" role="columnheader">Excel reporting add-in</th>
           </tr>
         </thead>
-        <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Where the user works</th><td role="cell" class="col-alive" data-label="ALive Analysis">A page inside Business Central</td><td role="cell" data-label="External BI platform">A separate app or portal</td><td role="cell" data-label="Excel reporting add-in">Excel plus a vendor portal</td></tr><tr role="row"><th scope="row" role="rowheader">What to install and run</th><td role="cell" class="col-alive" data-label="ALive Analysis">One BC extension</td><td role="cell" data-label="External BI platform">Cloud service, data model, often a gateway or warehouse</td><td role="cell" data-label="Excel reporting add-in">Per-user Excel add-in plus vendor cloud service</td></tr><tr role="row"><th scope="row" role="rowheader">Where your data lives</th><td role="cell" class="col-alive" data-label="ALive Analysis">Stays inside Business Central</td><td role="cell" data-label="External BI platform">Copied into the external platform</td><td role="cell" data-label="Excel reporting add-in">Pulled into workbooks and vendor service</td></tr><tr role="row"><th scope="row" role="rowheader">Data freshness</th><td role="cell" class="col-alive" data-label="ALive Analysis">Live on every run</td><td role="cell" data-label="External BI platform">As of the last scheduled refresh</td><td role="cell" data-label="Excel reporting add-in">Live on workbook refresh</td></tr><tr role="row"><th scope="row" role="rowheader">Security model</th><td role="cell" class="col-alive" data-label="ALive Analysis">Your user's BC permissions</td><td role="cell" data-label="External BI platform">A second model to build and sync</td><td role="cell" data-label="Excel reporting add-in">Vendor roles plus BC web service access</td></tr><tr role="row"><th scope="row" role="rowheader">Risk of changing data</th><td role="cell" class="col-alive" data-label="ALive Analysis">None, read-only by construction</td><td role="cell" data-label="External BI platform">None on read copy</td><td role="cell" data-label="Excel reporting add-in">Depends on the product; some write back</td></tr><tr role="row"><th scope="row" role="rowheader">BC reports and financial reports</th><td role="cell" class="col-alive" data-label="ALive Analysis">Native sources, calculated by BC</td><td role="cell" data-label="External BI platform">Rebuilt by hand in the BI model</td><td role="cell" data-label="Excel reporting add-in">Rebuilt as spreadsheet formulas</td></tr><tr role="row"><th scope="row" role="rowheader">Back to the BC record</th><td role="cell" class="col-alive" data-label="ALive Analysis">Drilldown and open in context</td><td role="cell" data-label="External BI platform">Typically an external link</td><td role="cell" data-label="Excel reporting add-in">Typically a drilldown inside Excel</td></tr><tr role="row"><th scope="row" role="rowheader">AI and your data</th><td role="cell" class="col-alive" data-label="ALive Analysis">Optional, metadata only, your own key</td><td role="cell" data-label="External BI platform">Usually inspects workspace data</td><td role="cell" data-label="Excel reporting add-in">Usually inspects workbook data</td></tr><tr role="row"><th scope="row" role="rowheader">Data outside Business Central</th><td role="cell" class="col-alive" data-label="ALive Analysis">Business Central only</td><td role="cell" data-label="External BI platform">Many systems in one model</td><td role="cell" data-label="Excel reporting add-in">Supported ERPs</td></tr></tbody>
+        <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Where the user works</th><td role="cell" class="col-alive" data-label="ALive Analysis">A page inside Business Central</td><td role="cell" class="col-bi" data-label="External BI platform">A separate app or portal</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Excel plus a vendor portal</td></tr><tr role="row"><th scope="row" role="rowheader">What to install and run</th><td role="cell" class="col-alive" data-label="ALive Analysis">One BC extension</td><td role="cell" class="col-bi" data-label="External BI platform">Cloud service, data model, often a gateway or warehouse</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Per-user Excel add-in plus vendor cloud service</td></tr><tr role="row"><th scope="row" role="rowheader">Your data</th><td role="cell" class="col-alive" data-label="ALive Analysis">Stays in Business Central, live on every run</td><td role="cell" class="col-bi" data-label="External BI platform">Copied out, as of the last scheduled refresh</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Pulled into workbooks and the vendor service, live on refresh</td></tr><tr role="row"><th scope="row" role="rowheader">Security model</th><td role="cell" class="col-alive" data-label="ALive Analysis">Your user’s BC permissions</td><td role="cell" class="col-bi" data-label="External BI platform">A second model to build and sync</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Vendor roles plus BC web service access</td></tr><tr role="row"><th scope="row" role="rowheader">BC reports and financial reports</th><td role="cell" class="col-alive" data-label="ALive Analysis">Native sources, calculated by BC</td><td role="cell" class="col-bi" data-label="External BI platform">Rebuilt by hand in the BI model</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Rebuilt as spreadsheet formulas</td></tr></tbody>
       </table>
     </div>
+    <p class="cmp-fit">Need many systems in one model, not only Business Central? An external BI platform fits better.</p>
   </div>
 </section>
 
@@ -2391,6 +2437,14 @@ html:has(.video-modal[open]) nav.top {
       if (tplDir) tplDir.classList.toggle('is-filtered', cat !== 'all');
     });
   });
+
+  // the comparison on a phone: ALive next to one alternative at a time
+  const cmpWrap = document.querySelector('.table-wrap[data-cmp]');
+  const cmpBtns = [...document.querySelectorAll('[data-cmp-show]')];
+  cmpBtns.forEach(btn => btn.addEventListener('click', () => {
+    cmpWrap.dataset.cmp = btn.dataset.cmpShow;
+    cmpBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
 
   // 6. Accessible screenshot lightbox
   const lb = document.getElementById('lightbox');

@@ -38,6 +38,7 @@
 
   "ui.zoom": "Ver captura a tamaño completo",
   "ui.video": "Vídeo de demostración, sin sonido",
+  "ui.steps": "Qué muestra el vídeo",
   "ui.close": "Cerrar",
   "ui.prev": "Captura anterior",
   "ui.next": "Captura siguiente",
@@ -69,9 +70,12 @@
   "demos.title.context": "Abra un Workspace ya filtrado por un proveedor o cliente",
   "demos.title.financial": "Convierta informes financieros de BC en Workspaces interactivos multiempresa",
   "demos.title.build": "Cree un Workspace en vivo desde cero en dos minutos",
-  "vid.slice": "En Ofertas y pedidos abiertos, haga clic en barras y sectores para ver cómo se actualizan en vivo cada KPI y gráfico, navegue a Sales Detail, consulte las filas de origen y abra el pedido de venta en Business Central.",
+  "vid.slice": "En Pedidos y ofertas abiertos, haga clic en barras y sectores para ver cómo se actualizan en vivo cada KPI y gráfico, navegue a Sales Detail, consulte las filas de origen y abra el pedido de venta en Business Central.",
+  "vid.slice.steps": "Abra el Workspace Pedidos y ofertas abiertos: 38 documentos por 202.997.|Haga clic en la barra Over 90 days de Amount by age and type: cada KPI y gráfico se filtra a los 20 documentos que hay detrás.|Haga clic en el sector OF de Amount by salesperson y luego en la barra Relecloud de Largest customers: 3 documentos, 21.021.|Haga clic con el botón derecho en Relecloud y use Obtener detalles para ir a la pestaña Sales Detail, filtrada por ese cliente.|Muestre las filas de origen de sus pedidos: los tres pedidos abiertos que forman la cifra.|Abra el pedido 101012 en la página Pedido de venta del propio Business Central.",
   "vid.drill": "Desde una barra del embudo de ventas, navegue a sus filas de origen y directamente hasta la ficha de oportunidad de Business Central.",
+  "vid.drill.steps": "Abra el Workspace Embudo de ventas: 20.500 estimados, 410 ponderados.|Haga clic en Helena Ray en By salesperson: el embudo, los KPI y el gráfico por mes de cierre se filtran a sus oportunidades.|Haga clic con el botón derecho en la barra y use Obtener detalles para ir a la pestaña Opportunities: sus tres oportunidades abiertas.|Haga clic en OP100025 para abrir la ficha de oportunidad del propio Business Central.|Cierre la ficha y vuelva a la vista general, que sigue filtrada por Helena Ray.",
   "vid.context": "Análisis de compras abierto directamente desde la ficha de un proveedor, ya filtrado por Graphic Design Institute.",
+  "vid.context.steps": "En la ficha del proveedor Graphic Design Institute, elija Relacionado y luego ALive Workspaces.|Elija Análisis de compras y ejecútelo para los últimos 24 meses.|El Workspace se abre filtrado por ese proveedor: 105.688 de compras y 2.375 en pedidos abiertos.|Cambie a la pestaña What we buy: compras por categoría, los 10 productos principales y el coste unitario por producto con su tendencia mensual.|Muestre las filas de origen de ATHENS Mobile Pedestal y abra el producto en Business Central.|Cierre el Workspace para volver a la ficha del proveedor.",
   "ai.shot": "Una frase y sale un Workspace. ALive AI elige consultas visuales o un script AL según la pregunta, y muestra su plan antes de conservarlo.",
   "video.pending": "Vídeo pendiente",
 
@@ -126,6 +130,7 @@
   "ext.shot": "El ALive Query Designer con una tabla de otra extensión.",
   "ext.watch": "Vea lo fácil que es crearlo",
   "ext.video": "De un Workspace en blanco a una tabla dinámica en vivo en dos minutos: combine Customer con una tabla personalizada Customer Segment, añada una columna calculada Target y agrupe por segmento.",
+  "ext.video.steps": "En Workspace Studio, empiece un Workspace en blanco y diseñe su consulta en el Query Designer.|Añada la tabla Customer con No., Name, los FlowFields Sales (LCY) y Profit (LCY) y el campo de extensión Segment Code.|Desde Related, combine la tabla personalizada Customer Segment y añada su Description y Target Margin %.|Ejecútelo: una fila por cliente, con su segmento.|Añada una columna calculada Target a partir de Sales (LCY) y el Target Margin % del segmento.|Cambie la vista a tabla dinámica y agrupe por segmento y luego por cliente.",
 
   "scripts.title": "Scripts AL integrados en Workspaces, sin publicar extensiones",
   "scripts.lead": "Cuando una consulta visual no basta, escriba la lógica directamente en el editor e intérprete de AL integrado en el Studio. Sin proyectos de VS Code, sin publicar ninguna extensión y con resultados en vivo al instante.",
@@ -161,6 +166,7 @@
   "sources.still": "Sus informes financieros existentes de Business Central, listos para ejecutarse como Datasets en vivo dentro de un Workspace.",
   "sources.watch": "Ver el vídeo de informes financieros",
   "sources.shot": "Elija informes financieros de BC, seleccione periodo y empresas, explore estados y gráficos en cascada y navegue al detalle en Business Central.",
+  "sources.shot.steps": "En Workspace Studio, añada un Workspace a partir de informes financieros y marque tres: Capital Structure, Calculation Of Cash Flow y Balance Sheet.|Cada informe se convierte en un Dataset con su propia pestaña.|Ejecute el Workspace: el diálogo pide el periodo, las empresas y los filtros propios de los informes.|Lea cada estado en su pestaña, y el Balance Sheet como gráfico en cascada.|En el estado de flujo de caja, haga clic en el importe de Open Purchase Orders para ver el desglose en la propia cuenta de flujo de caja de Business Central.",
 
   "sched.title": "Programaciones opcionales para Workspaces con muchos movimientos",
   "sched.lead": "La mayoría de los Workspaces se ejecutan en vivo a demanda y no necesitan programación. Para los que leen grandes tablas de movimientos en periodos largos, puede programarlos opcionalmente en segundo plano para que se abran al instante.",
@@ -191,7 +197,11 @@
   "compare.col.alive": "ALive Analysis",
   "compare.col.bi": "Plataforma BI externa",
   "compare.col.excel": "Complemento de informes en Excel",
-  "compare.rows": "Dónde trabaja el usuario::Una página dentro de Business Central::Una aplicación o portal aparte::Excel y un portal del proveedor|Qué instalar y mantener::Una extensión de BC::Servicio en la nube, modelo y a menudo gateway o almacén::Complemento por usuario y servicio del proveedor|Dónde viven los datos::Permanecen dentro de Business Central::Se copian en la plataforma externa::Se descargan a libros y al servicio del proveedor|Actualidad de las cifras::En vivo en cada ejecución::Según la última actualización programada::En vivo al actualizar el libro|Modelo de seguridad::Los propios permisos de BC del usuario::Un segundo modelo que diseñar y sincronizar::Roles del proveedor más acceso web a BC|Riesgo de modificar datos::Ninguno, solo lectura por construcción::Ninguno sobre la copia de lectura::Depende del producto; algunos escriben de vuelta|Informes e informes financieros de BC::Orígenes nativos, calculados por BC::Reconstruidos a mano en el modelo BI::Reconstruidos como fórmulas de hoja|Vuelta al registro de BC::Drilldown y abrir en contexto::Habitualmente un enlace externo::Habitualmente un detalle dentro de Excel|IA y sus datos::Opcional, solo metadatos y su propia clave::Normalmente accede a los datos::Normalmente accede a los datos del libro|Datos fuera de Business Central::Solo Business Central::Varios sistemas en un solo modelo::Los ERP compatibles con el complemento",
+  "compare.with": "Comparar con",
+  "compare.short.bi": "Plataforma BI",
+  "compare.short.excel": "Complemento de Excel",
+  "compare.rows": "Dónde trabaja el usuario::Una página dentro de Business Central::Una aplicación o portal aparte::Excel y un portal del proveedor|Qué instalar y mantener::Una extensión de BC::Servicio en la nube, modelo y a menudo gateway o almacén::Complemento por usuario y servicio del proveedor|Sus datos::Permanecen en Business Central, en vivo en cada ejecución::Se copian fuera, según la última actualización programada::Se descargan a libros y al servicio del proveedor, en vivo al actualizar|Modelo de seguridad::Los propios permisos de BC del usuario::Un segundo modelo que diseñar y sincronizar::Roles del proveedor más acceso web a BC|Informes e informes financieros de BC::Orígenes nativos, calculados por BC::Reconstruidos a mano en el modelo BI::Reconstruidos como fórmulas de hoja",
+  "compare.fit": "¿Necesita varios sistemas en un solo modelo, no solo Business Central? Encaja mejor una plataforma BI externa.",
 
   "sec.title": "Sus datos se quedan en Business Central",
   "sec.lead": "ALive Analysis es una extensión dentro de Business Central, no un servicio a su lado. Sus datos no tienen otro sitio adonde ir.",
