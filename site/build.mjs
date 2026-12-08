@@ -69,7 +69,7 @@ function shot(name, captionKey, t, root, defer) {
       ? `${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w, ${full} 2400w`
       : `${root}${img}-800.webp 800w, ${full} 1600w`;
     const [w, h] = SHOT_SIZE[name] ?? (has2400 ? [2400, 1350] : [1600, 900]);
-    body = `<button type="button" class="shot-btn" data-lightbox-src="${full}" data-lightbox-caption="${cap}" aria-label="${zoom}: ${cap}"><img ${defer ? 'data-' : ''}src="${full}" ${defer ? 'data-' : ''}srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${cap}" ${defer ? '' : load}></button>`;
+    body = `<button type="button" class="shot-btn" data-lightbox-src="${full}" data-lightbox-srcset="${srcset}" data-lightbox-caption="${cap}" aria-label="${zoom}: ${cap}"><img ${defer ? 'data-' : ''}src="${full}" ${defer ? 'data-' : ''}srcset="${srcset}" sizes="${sizes}" width="${w}" height="${h}" alt="${cap}" ${defer ? '' : load}></button>`;
   } else {
     const ph = join(site, 'placeholders', `${name}.html`);
     body = existsSync(ph) ? readFileSync(ph, 'utf8') : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['shot.pending'])}</div>`;
@@ -84,7 +84,7 @@ function thumb(name, captionKey, t, root) {
   const has2400 = existsSync(join(out, `${img}-2400.webp`));
   const full = `${root}${img}-${has2400 ? 2400 : 1600}.webp`;
   const body = existsSync(join(out, `${img}-1600.webp`))
-    ? `<button type="button" class="thumb-btn" data-lightbox-src="${full}" data-lightbox-caption="${cap}" data-lightbox-group="gallery" aria-label="${zoom}: ${cap}"><img src="${root}${img}-800.webp" srcset="${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w" sizes="(max-width: 53.75em) 50vw, 270px" width="800" height="450" alt="${cap}" loading="lazy"></button>`
+    ? `<button type="button" class="thumb-btn" data-lightbox-src="${full}" data-lightbox-srcset="${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w${has2400 ? `, ${full} 2400w` : ''}" data-lightbox-caption="${cap}" data-lightbox-group="gallery" aria-label="${zoom}: ${cap}"><img src="${root}${img}-800.webp" srcset="${root}${img}-800.webp 800w, ${root}${img}-1600.webp 1600w" sizes="(max-width: 53.75em) 50vw, 270px" width="800" height="450" alt="${cap}" loading="lazy"></button>`
     : `<div class="shot-ph" role="img" aria-label="${cap}">${esc(t['shot.pending'])}</div>`;
   return `<figure class="shot-fig thumb">${body}<figcaption>${cap}</figcaption></figure>`;
 }
@@ -123,7 +123,9 @@ for (const l of langs) {
       ? `<span class="lang-current" aria-current="page">${esc(texts[m]['lang.name'])}</span>`
       : `<a href="${root}${pathOf(m)}" hreflang="${m}" lang="${m}">${esc(texts[m]['lang.name'])}</a>`))
     .join(' · ');
-  const special = { lang: l, root, canonical, alternates, langswitch, css };
+  const localealt = langs.filter(m => m !== l).map(m => `<meta property="og:locale:alternate" content="${texts[m]['meta.locale']}">`).join('\n');
+  const ogimage = `${BASE}assets/landing/og.jpg`;
+  const special = { lang: l, root, canonical, alternates, langswitch, css, localealt, ogimage };
   const html = template.replace(/\{\{([^}]+)\}\}/g, (whole, tag) => {
     if (tag in special) return special[tag];
     const [kind, arg] = tag.includes(':') ? tag.split(/:(.*)/s) : ['text', tag];
@@ -132,6 +134,12 @@ for (const l of langs) {
       const [name, cap, flag] = arg.split('|');
       if (!(cap in t)) { errors.push(`template: unknown text "${cap}"`); return whole; }
       return media(name, cap, t, root, flag === 'defer');
+    }
+    if (kind === 'count' && arg.includes(',')) {
+      const keys = arg.split(',');
+      const bad = keys.find(k => !(k in t));
+      if (bad) { errors.push(`template: unknown text "${bad}"`); return whole; }
+      return String(keys.reduce((n, k) => n + t[k].split('|').length, 0));
     }
     if (!(arg in t)) { errors.push(`template: unknown text "${arg}"`); return whole; }
     if (kind === 'text') return esc(t[arg]);
