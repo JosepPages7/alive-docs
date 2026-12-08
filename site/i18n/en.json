@@ -123,6 +123,14 @@
 
   "cap.title": "Beyond the templates: what administrators can build",
   "cap.sub": "Combine visual queries, your existing Business Central reports, spreadsheet formulas and AL scripts in one workspace.",
+  "cap.tabs.label": "Capabilities",
+  "cap.prev": "Previous capability",
+  "cap.next": "Next capability",
+  "cap.tab.ext": "Extensions",
+  "cap.tab.sources": "Reports",
+  "cap.tab.sheet": "Spreadsheet",
+  "cap.tab.scripts": "AL scripts",
+  "cap.tab.sched": "Schedules",
 
   "sheet.title": "A spreadsheet inside the workspace",
   "sheet.lead": "The Sheet view puts worksheets of formulas next to the pivots and charts, reading the workspace's live data.",
