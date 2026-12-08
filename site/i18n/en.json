@@ -125,7 +125,7 @@
 
   "ext.title": "Your extensions' tables and fields, included",
   "ext.lead": "Most companies run Business Central with apps and customizations.",
-  "ext.list": "Tables and fields that other extensions add, from AppSource apps or your own, appear in the Query Designer next to the standard ones.|Join them, filter them and total them like any other table.|Tables and fields an extension marks as internal are never offered: the extension keeps its own privacy decision.",
+  "ext.list": "Tables and fields that other extensions add, from AppSource apps or your own, appear in the Query Designer next to the standard ones, under their own captions in the user’s language.|Related Tables finds the links their table relations declare, in both directions: join a custom table to Customer or Item without typing a key.|Their FlowFields calculate the way Business Central calculates them. Filter, group and total them like any other field.|Their reports run as report datasets, and AL scripts read their tables too.",
   "ext.plan": "Free: design and preview queries · Pro: run your own workspaces with them",
   "ext.shot": "The Query Designer with a table from another extension.",
   "ext.watch": "See how easy it is to build",
@@ -134,7 +134,7 @@
 
   "scripts.title": "AL scripts built into Workspaces, with nothing to publish",
   "scripts.lead": "When a visual query is not enough, write complex business logic directly in the Studio's integrated AL editor and interpreter. No VS Code project, no extension to deploy, and instant live results.",
-  "scripts.list": "Integrated AL editor and interpreter with IntelliSense: write, test and run directly inside Business Central without publishing an extension.|Reads every standard table and your extensions' tables and fields, respecting internal visibility and each user's BC permissions.|Read-only and sandboxed by construction: a workspace script cannot write data, post, commit or run codeunits.",
+  "scripts.list": "Integrated AL editor and interpreter with IntelliSense: write, test and run directly inside Business Central without publishing an extension.|Reads every standard table and your extensions' tables and fields, with each user's own BC permissions.|Read-only and sandboxed by construction: a workspace script cannot write data, post, commit or run codeunits.",
   "scripts.plan": "Free: in nine templates · Pro: write and run your own · Pro + AI: ALive AI writes, fixes and explains them",
   "scripts.watch": "Watch ALive AI write an AL script",
   "scripts.shot": "A script dataset in the Studio's editor.",
@@ -216,11 +216,11 @@
   "sec.arch.2.title": "Self-contained Control Add-ins",
   "sec.arch.2.text": "The Query Designer, Workspace Studio, pivot, chart and Sheet views, and the AL script editor run locally in the browser tab from JavaScript bundled in the app, with zero third-party network calls.",
   "sec.arch.3.title": "Built-in read-only AL interpreter",
-  "sec.arch.3.text": "Script datasets execute through an AL interpreter written in AL itself. It is sandboxed by construction: no write, post, commit or codeunit-run paths, while honoring Access = Internal and each user's permission sets.",
+  "sec.arch.3.text": "Script datasets execute through an AL interpreter written in AL itself. It is sandboxed by construction: no write, post, commit or codeunit-run paths, while honoring each user's permission sets.",
   "sec.arch.4.title": "Rolled-back native BC engines",
   "sec.arch.4.text": "Business Central reports and financial reports are executed by Business Central's own engines inside a rolled-back transaction so no run can ever persist a write.",
-  "sec.arch.5.title": "Public AL integration seam for partners",
-  "sec.arch.5.text": "Other extensions can wire their own custom pages into Open in context through a thin public AL API, while ALive Analysis keeps its internal engine and storage closed.",
+  "sec.arch.5.title": "Public AL seam, private objects stay private",
+  "sec.arch.5.text": "Other extensions can wire their own pages into Open in context through a thin public AL API, while ALive Analysis keeps its own engine and storage closed. Tables and fields an extension marks Access = Internal are never offered or run, in queries or scripts: the extension keeps its own privacy decision.",
   "sec.arch.6.title": "Optional AI, kept in a separate app",
   "sec.arch.6.text": "ALive AI installs as its own extension so ALive Analysis alone never makes an outbound call. When installed, it sends schema metadata only using your own AI provider key.",
 

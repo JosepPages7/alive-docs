@@ -125,7 +125,7 @@
 
   "ext.title": "También las tablas y campos de sus extensiones",
   "ext.lead": "La mayoría de las empresas usan Business Central con aplicaciones y personalizaciones.",
-  "ext.list": "Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar.|Combínelos, fíltrelos y totalícelos como cualquier otra tabla.|Las tablas y los campos que una extensión marca como internos nunca se ofrecen: la extensión mantiene su propia decisión de privacidad.",
+  "ext.list": "Las tablas y los campos que añaden otras extensiones, de AppSource o propias, aparecen en el ALive Query Designer junto a los estándar, con sus propios títulos en el idioma del usuario.|Tablas relacionadas encuentra los vínculos que declaran sus relaciones de tabla, en ambos sentidos: combine una tabla personalizada con Customer o Item sin escribir ninguna clave.|Sus FlowFields se calculan como los calcula Business Central. Fíltrelos, agrúpelos y totalícelos como cualquier otro campo.|Sus informes funcionan como Datasets de informe, y los scripts AL también leen sus tablas.",
   "ext.plan": "Free: diseñe y previsualice consultas · Pro: ejecute sus propios Workspaces con ellas",
   "ext.shot": "El ALive Query Designer con una tabla de otra extensión.",
   "ext.watch": "Vea lo fácil que es crearlo",
@@ -134,7 +134,7 @@
 
   "scripts.title": "Scripts AL integrados en Workspaces, sin publicar extensiones",
   "scripts.lead": "Cuando una consulta visual no basta, escriba la lógica directamente en el editor e intérprete de AL integrado en el Studio. Sin proyectos de VS Code, sin publicar ninguna extensión y con resultados en vivo al instante.",
-  "scripts.list": "Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.|Lee todas las tablas estándar y las tablas y campos de sus extensiones, respetando la visibilidad interna y los permisos de BC de cada usuario.|De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.",
+  "scripts.list": "Editor e intérprete de AL con IntelliSense integrados: escriba, pruebe y ejecute directamente dentro de Business Central sin publicar una extensión.|Lee todas las tablas estándar y las tablas y campos de sus extensiones, con los propios permisos de BC de cada usuario.|De solo lectura y aislado por construcción: un script de Workspace no puede escribir datos, registrar, confirmar transacciones ni ejecutar codeunits.",
   "scripts.plan": "Free: en nueve plantillas · Pro: escriba y ejecute los suyos · Pro + AI: ALive AI los escribe, corrige y explica",
   "scripts.watch": "Ver a ALive AI escribir un script AL",
   "scripts.shot": "Un Dataset de script en el editor del Studio.",
@@ -216,11 +216,11 @@
   "sec.arch.2.title": "Control Add-ins autocontenidos",
   "sec.arch.2.text": "El ALive Query Designer, el ALive Workspace Studio, las vistas de tabla dinámica, gráfico y Sheet, y el editor de scripts AL se ejecutan en la pestaña del navegador con JavaScript empaquetado en la propia app, sin llamadas de red a terceros.",
   "sec.arch.3.title": "Intérprete AL de solo lectura integrado",
-  "sec.arch.3.text": "Los Datasets de script se ejecutan en un intérprete AL escrito en el propio AL. Está aislado por construcción: no tiene rutas de escritura, registro, commit ni ejecución de codeunits, y respeta Access = Internal y los permisos de cada usuario.",
+  "sec.arch.3.text": "Los Datasets de script se ejecutan en un intérprete AL escrito en el propio AL. Está aislado por construcción: no tiene rutas de escritura, registro, commit ni ejecución de codeunits, y respeta los permisos de cada usuario.",
   "sec.arch.4.title": "Motores nativos de BC con reversión de transacción",
   "sec.arch.4.text": "Los informes e informes financieros de Business Central los calcula el propio motor de Business Central dentro de una transacción revertida, de modo que ninguna ejecución puede grabar cambios.",
-  "sec.arch.5.title": "Punto de integración AL público para partners",
-  "sec.arch.5.text": "Otras extensiones pueden conectar sus propias páginas a Abrir en contexto mediante una API AL pública ligera, mientras ALive Analysis mantiene cerrados su motor interno y su almacenamiento.",
+  "sec.arch.5.title": "API AL pública, objetos privados que siguen privados",
+  "sec.arch.5.text": "Otras extensiones pueden conectar sus propias páginas a Abrir en contexto mediante una API AL pública ligera, mientras ALive Analysis mantiene cerrados su motor y su almacenamiento. Las tablas y los campos que una extensión marca con Access = Internal nunca se ofrecen ni se ejecutan, ni en consultas ni en scripts: la extensión mantiene su propia decisión de privacidad.",
   "sec.arch.6.title": "IA opcional, separada en otra aplicación",
   "sec.arch.6.text": "ALive AI se instala como extensión independiente para que ALive Analysis por sí sola nunca haga llamadas salientes. Al instalarla, envía solo metadatos de esquema con su propia clave de proveedor de IA.",
 
