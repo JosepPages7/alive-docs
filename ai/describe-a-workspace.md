@@ -45,7 +45,7 @@ description: How to have ALive AI design a new workspace from a description in t
 
 By default, the assistant designs over 27 standard tables: Customer, Vendor, Item, G/L Account, Project, Resource, Fixed Asset, Bank Account, Salesperson/Purchaser and Location; their ledger entries (G/L, customer, vendor, item, value, project, resource, fixed asset and bank account ledger entries); the sales and purchase headers and lines; G/L budget names and entries, dimension values and item categories. An administrator can add or remove tables on the **Tables for New Designs** page. To learn more, see [Set up ALive AI](set-up-alive-ai.md#tables-for-new-designs).
 
-If what you ask needs a table that isn't in the list, the assistant usually ends with "The AI model answered without a workspace. Try again, or describe the analysis in other words." Ask your administrator to add the table.
+If what you ask needs a table that isn't in the list, the assistant usually ends with "The AI model answered without a workspace:" followed by its answer, which says what data is missing. Ask your administrator to add the table.
 
 ## Limits
 
