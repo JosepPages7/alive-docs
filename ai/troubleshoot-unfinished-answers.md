@@ -13,7 +13,8 @@ When a run fails, the dialog keeps its previous result. The requests the run sen
 
 | Message | Cause and fix |
 |---|---|
-| The AI model answered without a workspace. Try again, or describe the analysis in other words. | The model ended without a design. Often the analysis needs tables the assistant can't use, or the description is unclear. Name the tables and fields, or design that part by hand. |
+| The AI model answered without a workspace: followed by the model's answer | The model ended without a design and says why. Often no table the assistant can use holds the data (payroll, a module that isn't installed), or the description is unclear. Ask your administrator to add the table to **Tables for New Designs**, name the tables and fields, or design that part by hand. |
+| The AI model answered without a workspace. Try again, or describe the analysis in other words. | The model ended without a design and without saying why. Name the tables and fields, or design that part by hand. |
 | The AI model answered without a script. Try again, or say it in other words. | Describe the script more precisely and choose **Regenerate**. |
 | The AI model answered without views. Try again, or say it in other words. | Choose **Regenerate**, or say what the views should show. |
 | The AI model gave no explanation. Try again. | Choose **Regenerate**. |
