@@ -957,6 +957,34 @@ h3 {
   max-width: 38ch;
 }
 
+/* It speaks Business Central: four points, each with what another tool makes you build */
+#bc { border-bottom: 1px solid var(--line); }
+.bc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+}
+.bc-grid h3 {
+  margin-bottom: 8px;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.bc-grid p {
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  max-width: 60ch;
+}
+.bc-grid .bc-else {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-tint);
+  font-style: italic;
+}
+.bc-grid a { font-size: var(--fs-sm); font-weight: 600; }
+
 /* Comparison table */
 /* the alternative switch shows on a phone only */
 .cmp-switch {
@@ -1388,7 +1416,7 @@ html:has(.video-modal[open]) nav.top {
   .hero-action { display: grid; justify-items: center; }
   .block .inner, .security .inner { padding-block: 52px; }
   .pain .inner { padding-block: 48px; }
-  .split, .pain-grid, .steps, .compat-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
+  .split, .pain-grid, .steps, .compat-grid, .bc-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
   .steps { gap: 20px; }
   .step-card:not(:last-child)::after {
     top: calc(100% + 1px);

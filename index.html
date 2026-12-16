@@ -989,6 +989,34 @@ h3 {
   max-width: 38ch;
 }
 
+/* It speaks Business Central: four points, each with what another tool makes you build */
+#bc { border-bottom: 1px solid var(--line); }
+.bc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+}
+.bc-grid h3 {
+  margin-bottom: 8px;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.bc-grid p {
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  max-width: 60ch;
+}
+.bc-grid .bc-else {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-tint);
+  font-style: italic;
+}
+.bc-grid a { font-size: var(--fs-sm); font-weight: 600; }
+
 /* Comparison table */
 /* the alternative switch shows on a phone only */
 .cmp-switch {
@@ -1420,7 +1448,7 @@ html:has(.video-modal[open]) nav.top {
   .hero-action { display: grid; justify-items: center; }
   .block .inner, .security .inner { padding-block: 52px; }
   .pain .inner { padding-block: 48px; }
-  .split, .pain-grid, .steps, .compat-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
+  .split, .pain-grid, .steps, .compat-grid, .bc-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
   .steps { gap: 20px; }
   .step-card:not(:last-child)::after {
     top: calc(100% + 1px);
@@ -1726,6 +1754,41 @@ html:has(.video-modal[open]) nav.top {
         </details>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="bc">
+  <div class="inner">
+    <div class="section-head">
+      <h2>It speaks Business Central</h2>
+      <p class="sub">Your dimensions, your fiscal calendar and which figures are balances are already set up in Business Central. ALive Analysis reads them from there, so nobody has to model them again.</p>
+    </div>
+    <ul class="bc-grid">
+      <li>
+        <h3>Dimensions as columns</h3>
+        <p>Show any dimension of a ledger entry, document or journal line, such as Department or Project, as a column of its own, with its value name if you want it. Group, pivot and total by it like any other column. A financial report splits by one dimension in a single run, with Business Central's own total.</p>
+        <p class="bc-else">In an external BI platform, dimension sets are typically modeled by hand and kept in step with Business Central.</p>
+        <a href="./analysis/query-dimension-columns.html">In the documentation</a>
+      </li>
+      <li>
+        <h3>Your fiscal calendar and BC dates</h3>
+        <p>Fiscal years and periods come from your own Accounting Periods, even a year that starts in July. Run a workspace for this fiscal year, the fiscal year to date or the previous one, and group by Fiscal Year and Fiscal Period when your year isn't the calendar year. The work date and date formulas mean what they mean in Business Central.</p>
+        <p class="bc-else">Elsewhere, a calendar table typically has to be built to match your periods and kept up to date.</p>
+        <a href="./analysis/workspace-run-options.html">In the documentation</a>
+      </li>
+      <li>
+        <h3>Balances that are not added up</h3>
+        <p>A balance, such as cash in the bank, inventory or open receivables, totals to its last period: the balance at the end of June, not January to June added together. Across banks or accounts it still adds up. When the Business Central field is a balance, such as Balance at Date, a new column of a query split by period starts this way by itself. The Cash position template shows it.</p>
+        <p class="bc-else">In an external BI platform, each balance typically needs a measure written for it.</p>
+        <a href="./analysis/workspace-layout-columns.html">In the documentation</a>
+      </li>
+      <li>
+        <h3>Figures calculated by Business Central</h3>
+        <p>FlowFields such as Balance (LCY) or Sales (LCY) are calculated by Business Central itself, for the dates and filters of the run. Tables and fields show with their captions in each user's language.</p>
+        <p class="bc-else">Elsewhere, these totals are typically recalculated from the ledger entries, and must still match Business Central.</p>
+        <a href="./analysis/query-flowfilters.html">In the documentation</a>
+      </li>
+    </ul>
   </div>
 </section>
 
