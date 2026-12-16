@@ -24,7 +24,7 @@ Point at a column header and choose its arrow, or right-click the header, for th
 | **Filter…** | Opens the column's filter. See [Filter views and pages](workspace-filters.md). |
 | **Filter the page by** *column*… | Adds a page filter on the column. |
 | **Pin Column** | Keeps the column at the left or right edge while you scroll. |
-| **Value Aggregation** | Number columns: **Sum**, **Average**, **Min**, **Max**, **Count** or **None** for the totals. |
+| **Value Aggregation** | Number columns: **Sum**, **Average**, **Min**, **Max**, **Count**, **Last period** (a balance in a dataset split by period: the total is its last period) or **None** for the totals. |
 | **Show As** | Number columns: draws the cells as a **Data Bar**, a **Color Scale** or **Icons by rule**. See [Icons by rule](#icons-by-rule). |
 | **Autosize This Column** / **Autosize All Columns** | Fits the column widths to their content. |
 | **Group by** / **Ungroup by** *column* | Groups or ungroups by the column. |

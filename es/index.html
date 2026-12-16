@@ -989,6 +989,34 @@ h3 {
   max-width: 38ch;
 }
 
+/* It speaks Business Central: four points, each with what another tool makes you build */
+#bc { border-bottom: 1px solid var(--line); }
+.bc-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 48px;
+}
+.bc-grid h3 {
+  margin-bottom: 8px;
+  font-size: var(--fs-body);
+  color: var(--ink);
+}
+.bc-grid p {
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  max-width: 60ch;
+}
+.bc-grid .bc-else {
+  padding-left: 12px;
+  border-left: 2px solid var(--accent-tint);
+  font-style: italic;
+}
+.bc-grid a { font-size: var(--fs-sm); font-weight: 600; }
+
 /* Comparison table */
 /* the alternative switch shows on a phone only */
 .cmp-switch {
@@ -1420,7 +1448,7 @@ html:has(.video-modal[open]) nav.top {
   .hero-action { display: grid; justify-items: center; }
   .block .inner, .security .inner { padding-block: 52px; }
   .pain .inner { padding-block: 48px; }
-  .split, .pain-grid, .steps, .compat-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
+  .split, .pain-grid, .steps, .compat-grid, .bc-grid, .sec-grid, .prices { grid-template-columns: 1fr; gap: 28px; }
   .steps { gap: 20px; }
   .step-card:not(:last-child)::after {
     top: calc(100% + 1px);
@@ -1726,6 +1754,41 @@ html:has(.video-modal[open]) nav.top {
         </details>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="bc">
+  <div class="inner">
+    <div class="section-head">
+      <h2>Habla el idioma de Business Central</h2>
+      <p class="sub">Sus dimensiones, su calendario fiscal y qué cifras son saldos ya están configurados en Business Central. ALive Analysis los lee de ahí, así que nadie tiene que volver a modelarlos.</p>
+    </div>
+    <ul class="bc-grid">
+      <li>
+        <h3>Dimensiones como columnas</h3>
+        <p>Muestre cualquier dimensión de un movimiento, un documento o una línea de diario, como Departamento o Proyecto, en una columna propia, con el nombre de su valor si lo desea. Agrupe, cree tablas dinámicas y totalice por ella como por cualquier otra columna. Un informe financiero se divide por una dimensión en una sola ejecución, con el total del propio Business Central.</p>
+        <p class="bc-else">En una plataforma BI externa, los conjuntos de dimensiones suelen modelarse a mano y mantenerse al día con Business Central.</p>
+        <a href="../analysis/query-dimension-columns.html">En la documentación (en inglés)</a>
+      </li>
+      <li>
+        <h3>Su calendario fiscal y las fechas de BC</h3>
+        <p>Los ejercicios y periodos salen de sus propios periodos contables, aunque el ejercicio empiece en julio. Ejecute un Workspace para este ejercicio, el ejercicio hasta la fecha o el anterior, y agrupe por Ejercicio y Periodo fiscal cuando su ejercicio no coincida con el año natural. La fecha de trabajo y las fórmulas de fecha significan lo mismo que en Business Central.</p>
+        <p class="bc-else">En otras herramientas suele haber que crear una tabla de calendario que coincida con sus periodos y mantenerla al día.</p>
+        <a href="../analysis/workspace-run-options.html">En la documentación (en inglés)</a>
+      </li>
+      <li>
+        <h3>Saldos que no se suman</h3>
+        <p>Un saldo, como la tesorería, las existencias o los cobros pendientes, totaliza en su último periodo: el saldo a final de junio, no la suma de enero a junio. Entre bancos o cuentas sí se suma. Cuando el campo de Business Central es un saldo, como Saldo a la fecha, una columna nueva de una consulta dividida por periodo empieza así sola. La plantilla Posición de tesorería lo muestra.</p>
+        <p class="bc-else">En una plataforma BI externa, cada saldo suele necesitar una medida escrita a propósito.</p>
+        <a href="../analysis/workspace-layout-columns.html">En la documentación (en inglés)</a>
+      </li>
+      <li>
+        <h3>Cifras calculadas por Business Central</h3>
+        <p>Los campos FlowField, como Saldo (DL) o Ventas (DL), los calcula el propio Business Central, para las fechas y los filtros de la ejecución. Las tablas y los campos se muestran con su título en el idioma de cada usuario.</p>
+        <p class="bc-else">En otras herramientas, estos totales suelen recalcularse a partir de los movimientos, y aun así tienen que cuadrar con Business Central.</p>
+        <a href="../analysis/query-flowfilters.html">En la documentación (en inglés)</a>
+      </li>
+    </ul>
   </div>
 </section>
 

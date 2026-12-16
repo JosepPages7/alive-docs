@@ -33,7 +33,7 @@ Select a column to edit it in the **Properties** panel.
 | **Kind** | **Dataset column** shows a source column. **Calculated column** shows the result of a formula. |
 | **Source column** / **Formula** | The source column it shows, or its formula. |
 | **Data type** | **Text**, **Number**, **Boolean**, **Date**, **Date/Time**, **Time** or **Enum**. |
-| **Totals** | How the column totals in group rows and the grand total, and the starting aggregation in a pivot: **Sum**, **Average**, **Min**, **Max**, **Count**, **First**, **Last** or none. A calculated column can also use **Formula on totals**. |
+| **Totals** | How the column totals in group rows and the grand total, and the starting aggregation in a pivot: **Sum**, **Average**, **Min**, **Max**, **Count**, **First**, **Last**, **Last period** or none. **Last period** is for a balance in a dataset split by period: its total is the last period, not the periods added up, and across accounts it still adds up. A new column starts on it when the Business Central field is a balance, such as Balance at Date. A calculated column can also use **Formula on totals**. |
 | **Format** | **Text**, **Decimal** or **Date/Time**. |
 | **Decimals** | Number columns: 0 to 6, or **All**. |
 | **Blank zero** | Number columns: shows zero as an empty cell. |
