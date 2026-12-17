@@ -786,7 +786,8 @@ h3 {
   border-top: 1px solid var(--line);
 }
 /* a capability is a section of its own: its title sits between h2 and body */
-.cap-row h3 {
+.cap-row h3,
+.bc-part > h3 {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   line-height: 1.25;
@@ -957,8 +958,13 @@ h3 {
   max-width: 38ch;
 }
 
-/* It speaks Business Central: four points, each with what another tool makes you build */
-#bc { border-bottom: 1px solid var(--line); }
+/* What you don't have to model again: the compare section's evidence, four points, each with what another tool makes you build */
+.bc-part {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.bc-part > .sub { margin-bottom: 32px; }
 .bc-grid {
   list-style: none;
   margin: 0;
@@ -967,7 +973,7 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 48px;
 }
-.bc-grid h3 {
+.bc-grid h4 {
   margin-bottom: 8px;
   font-size: var(--fs-body);
   color: var(--ink);

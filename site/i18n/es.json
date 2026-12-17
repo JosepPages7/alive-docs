@@ -119,8 +119,8 @@
   "tpl.list.projects": "Proyectos|Consumo y facturación de proyectos por tipo",
   "tpl.list.service": "Contratos y productos de servicio|Pedidos de servicio",
 
-  "bc.title": "Habla el idioma de Business Central",
-  "bc.sub": "Sus dimensiones, su calendario fiscal y qué cifras son saldos ya están configurados en Business Central. ALive Analysis los lee de ahí, así que nadie tiene que volver a modelarlos.",
+  "bc.title": "Lo que no tiene que volver a modelar",
+  "bc.sub": "Las dimensiones, el calendario fiscal y los saldos ya están configurados en Business Central; ALive Analysis los lee de ahí.",
   "bc.1.title": "Dimensiones como columnas",
   "bc.1.text": "Muestre cualquier dimensión de un movimiento, un documento o una línea de diario, como Departamento o Proyecto, en una columna propia, con el nombre de su valor si lo desea. Agrupe, cree tablas dinámicas y totalice por ella como por cualquier otra columna. Un informe financiero se divide por una dimensión en una sola ejecución, con el total del propio Business Central.",
   "bc.1.else": "En una plataforma BI externa, los conjuntos de dimensiones suelen modelarse a mano y mantenerse al día con Business Central.",

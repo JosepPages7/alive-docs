@@ -119,8 +119,8 @@
   "tpl.list.projects": "Projects|Project usage and invoicing by type",
   "tpl.list.service": "Service contracts and items|Service orders",
 
-  "bc.title": "It speaks Business Central",
-  "bc.sub": "Your dimensions, your fiscal calendar and which figures are balances are already set up in Business Central. ALive Analysis reads them from there, so nobody has to model them again.",
+  "bc.title": "What you don't have to model again",
+  "bc.sub": "Dimensions, the fiscal calendar and balances are already set up in Business Central; ALive Analysis reads them from there.",
   "bc.1.title": "Dimensions as columns",
   "bc.1.text": "Show any dimension of a ledger entry, document or journal line, such as Department or Project, as a column of its own, with its value name if you want it. Group, pivot and total by it like any other column. A financial report splits by one dimension in a single run, with Business Central's own total.",
   "bc.1.else": "In an external BI platform, dimension sets are typically modeled by hand and kept in step with Business Central.",
