@@ -87,6 +87,8 @@ exporting to Excel, an external BI platform or an Excel reporting add-in.
 
 1. Inside Business Central, the BC the reader already knows, beats flash.
 2. Show the real product: real captures, no mock UI standing in for it.
-3. Publish limits as plainly as claims; never claim what nothing backs.
+3. Never claim what nothing backs. The limits stay recorded in
+   `Docs/positioning.md`; the page does not recommend another tool (owner,
+   2026-12-17).
 4. Security claims are precise about scope (ALive Analysis vs ALive AI).
 5. One page, every language: no text outside the translation files.

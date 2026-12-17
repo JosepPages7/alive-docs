@@ -818,7 +818,8 @@ h3 {
   border-top: 1px solid var(--line);
 }
 /* a capability is a section of its own: its title sits between h2 and body */
-.cap-row h3 {
+.cap-row h3,
+.bc-part > h3 {
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
   line-height: 1.25;
@@ -989,8 +990,13 @@ h3 {
   max-width: 38ch;
 }
 
-/* It speaks Business Central: four points, each with what another tool makes you build */
-#bc { border-bottom: 1px solid var(--line); }
+/* What you don't have to model again: the compare section's evidence, four points, each with what another tool makes you build */
+.bc-part {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.bc-part > .sub { margin-bottom: 32px; }
 .bc-grid {
   list-style: none;
   margin: 0;
@@ -999,7 +1005,14 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 48px;
 }
-.bc-grid h3 {
+/* title, text, BI box and link line up across a row */
+.bc-grid li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.bc-grid h4 {
   margin-bottom: 8px;
   font-size: var(--fs-body);
   color: var(--ink);
@@ -1011,9 +1024,21 @@ h3 {
   max-width: 60ch;
 }
 .bc-grid .bc-else {
-  padding-left: 12px;
-  border-left: 2px solid var(--accent-tint);
-  font-style: italic;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+}
+.bc-else span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 .bc-grid a { font-size: var(--fs-sm); font-weight: 600; }
 
@@ -1027,12 +1052,6 @@ h3 {
   margin-bottom: 14px;
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: var(--muted);
-}
-.cmp-fit {
-  margin-top: 18px;
-  max-width: 62ch;
-  font-size: var(--fs-sm);
   color: var(--muted);
 }
 .table-wrap {
@@ -1757,41 +1776,6 @@ html:has(.video-modal[open]) nav.top {
   </div>
 </section>
 
-<section class="block" id="bc">
-  <div class="inner">
-    <div class="section-head">
-      <h2>It speaks Business Central</h2>
-      <p class="sub">Your dimensions, your fiscal calendar and which figures are balances are already set up in Business Central. ALive Analysis reads them from there, so nobody has to model them again.</p>
-    </div>
-    <ul class="bc-grid">
-      <li>
-        <h3>Dimensions as columns</h3>
-        <p>Show any dimension of a ledger entry, document or journal line, such as Department or Project, as a column of its own, with its value name if you want it. Group, pivot and total by it like any other column. A financial report splits by one dimension in a single run, with Business Central's own total.</p>
-        <p class="bc-else">In an external BI platform, dimension sets are typically modeled by hand and kept in step with Business Central.</p>
-        <a href="./analysis/query-dimension-columns.html">In the documentation</a>
-      </li>
-      <li>
-        <h3>Your fiscal calendar and BC dates</h3>
-        <p>Fiscal years and periods come from your own Accounting Periods, even a year that starts in July. Run a workspace for this fiscal year, the fiscal year to date or the previous one, and group by Fiscal Year and Fiscal Period when your year isn't the calendar year. The work date and date formulas mean what they mean in Business Central.</p>
-        <p class="bc-else">Elsewhere, a calendar table typically has to be built to match your periods and kept up to date.</p>
-        <a href="./analysis/workspace-run-options.html">In the documentation</a>
-      </li>
-      <li>
-        <h3>Balances that are not added up</h3>
-        <p>A balance, such as cash in the bank, inventory or open receivables, totals to its last period: the balance at the end of June, not January to June added together. Across banks or accounts it still adds up. When the Business Central field is a balance, such as Balance at Date, a new column of a query split by period starts this way by itself. The Cash position template shows it.</p>
-        <p class="bc-else">In an external BI platform, each balance typically needs a measure written for it.</p>
-        <a href="./analysis/workspace-layout-columns.html">In the documentation</a>
-      </li>
-      <li>
-        <h3>Figures calculated by Business Central</h3>
-        <p>FlowFields such as Balance (LCY) or Sales (LCY) are calculated by Business Central itself, for the dates and filters of the run. Tables and fields show with their captions in each user's language.</p>
-        <p class="bc-else">Elsewhere, these totals are typically recalculated from the ledger entries, and must still match Business Central.</p>
-        <a href="./analysis/query-flowfilters.html">In the documentation</a>
-      </li>
-    </ul>
-  </div>
-</section>
-
 <section class="block" id="capabilities">
   <div class="inner">
     <div class="section-head">
@@ -1872,7 +1856,7 @@ html:has(.video-modal[open]) nav.top {
   <div class="inner">
     <div class="section-head">
       <h2>How ALive Analysis compares</h2>
-      <p class="sub">How an inside-BC workspace differs from an external BI platform and an Excel reporting add-in, including where another tool fits better.</p>
+      <p class="sub">How an inside-BC workspace differs from an external BI platform and an Excel reporting add-in.</p>
     </div>
     <div class="cmp-switch">
       <span id="cmp-with">Compare with</span>
@@ -1894,7 +1878,36 @@ html:has(.video-modal[open]) nav.top {
         <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Where the user works</th><td role="cell" class="col-alive" data-label="ALive Analysis">A page inside Business Central</td><td role="cell" class="col-bi" data-label="External BI platform">A separate app or portal</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Excel plus a vendor portal</td></tr><tr role="row"><th scope="row" role="rowheader">What to install and run</th><td role="cell" class="col-alive" data-label="ALive Analysis">One BC extension</td><td role="cell" class="col-bi" data-label="External BI platform">Cloud service, data model, often a gateway or warehouse</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Per-user Excel add-in plus vendor cloud service</td></tr><tr role="row"><th scope="row" role="rowheader">Your data</th><td role="cell" class="col-alive" data-label="ALive Analysis">Stays in Business Central, live on every run</td><td role="cell" class="col-bi" data-label="External BI platform">Copied out, as of the last scheduled refresh</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Pulled into workbooks and the vendor service, live on refresh</td></tr><tr role="row"><th scope="row" role="rowheader">Security model</th><td role="cell" class="col-alive" data-label="ALive Analysis">Your user’s BC permissions</td><td role="cell" class="col-bi" data-label="External BI platform">A second model to build and sync</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Vendor roles plus BC web service access</td></tr><tr role="row"><th scope="row" role="rowheader">BC reports and financial reports</th><td role="cell" class="col-alive" data-label="ALive Analysis">Native sources, calculated by BC</td><td role="cell" class="col-bi" data-label="External BI platform">Rebuilt by hand in the BI model</td><td role="cell" class="col-excel" data-label="Excel reporting add-in">Rebuilt as spreadsheet formulas</td></tr></tbody>
       </table>
     </div>
-    <p class="cmp-fit">Need many systems in one model, not only Business Central? An external BI platform fits better.</p>
+    <div class="bc-part" id="bc">
+      <h3>What you don't have to model again</h3>
+      <p class="sub">Dimensions, the fiscal calendar and balances are already set up in Business Central; ALive Analysis reads them from there.</p>
+      <ul class="bc-grid">
+        <li>
+          <h4>Dimensions as columns</h4>
+          <p>Show any dimension of a ledger entry, document or journal line, such as Department or Project, as a column of its own, with its value name if you want it. Group, pivot and total by it like any other column. A financial report splits by one dimension in a single run, with Business Central's own total.</p>
+          <p class="bc-else"><span>In a BI platform</span>Dimension sets are typically modeled by hand and kept in step with Business Central.</p>
+          <a href="./analysis/query-dimension-columns.html">In the documentation</a>
+        </li>
+        <li>
+          <h4>Your fiscal calendar and BC dates</h4>
+          <p>Fiscal years and periods come from your own Accounting Periods, even a year that starts in July. Run a workspace for this fiscal year, the fiscal year to date or the previous one, and group by Fiscal Year and Fiscal Period when your year isn't the calendar year. The work date and date formulas mean what they mean in Business Central.</p>
+          <p class="bc-else"><span>In a BI platform</span>A calendar table typically has to be built to match your periods and kept up to date.</p>
+          <a href="./analysis/workspace-run-options.html">In the documentation</a>
+        </li>
+        <li>
+          <h4>Balances that are not added up</h4>
+          <p>A balance, such as cash in the bank, inventory or open receivables, totals to its last period: the balance at the end of June, not January to June added together. Across banks or accounts it still adds up. When the Business Central field is a balance, such as Balance at Date, a new column of a query split by period starts this way by itself. The Cash position template shows it.</p>
+          <p class="bc-else"><span>In a BI platform</span>Each balance typically needs a measure written for it.</p>
+          <a href="./analysis/workspace-layout-columns.html">In the documentation</a>
+        </li>
+        <li>
+          <h4>Figures calculated by Business Central</h4>
+          <p>FlowFields such as Balance (LCY) or Sales (LCY) are calculated by Business Central itself, for the dates and filters of the run. Tables and fields show with their captions in each user's language.</p>
+          <p class="bc-else"><span>In a BI platform</span>These totals are typically recalculated from the ledger entries, and must still match Business Central.</p>
+          <a href="./analysis/query-flowfilters.html">In the documentation</a>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
