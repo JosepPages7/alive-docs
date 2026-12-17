@@ -1005,6 +1005,13 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 48px;
 }
+/* title, text, BI box and link line up across a row */
+.bc-grid li {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
 .bc-grid h4 {
   margin-bottom: 8px;
   font-size: var(--fs-body);
