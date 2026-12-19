@@ -24,7 +24,7 @@ web
 
 ALive Analysis (ALive Workspaces) is a Business Central extension: pivots,
 charts, KPIs, slicers and spreadsheets on a page inside Business Central,
-with 46 ready templates, reading live BC data with each user's own BC
+with 53 ready templates, reading live BC data with each user's own BC
 permissions. The page succeeds when a BC user or admin understands that,
 trusts it, and goes to the documentation or (once it exists) the AppSource
 offer.
@@ -76,7 +76,7 @@ exporting to Excel, an external BI platform or an Excel reporting add-in.
 - Real screenshots and muted clips captured on a Business Central Docker
   container (CRONUS demo company, English): `assets/landing/*.webp`,
   `assets/landing/video/`. Capture rules: `site/SHOTS.md`.
-- 46 templates, whose figures an automated test reconciles with the BC
+- 53 templates, whose figures an automated test reconciles with the BC
   ledgers.
 - **Absent, never fabricate:** customers, logos, testimonials, case studies,
   benchmarks, ratings, press, an AppSource listing (the badge says "Coming

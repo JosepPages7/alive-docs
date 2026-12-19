@@ -14,7 +14,7 @@ Help for ALive Analysis and ALive AI for Microsoft Dynamics 365 Business Central
 
 ## Quick links
 
-- Get started: [ALive Analysis overview](../analysis/alive-analysis-overview.md) · [Starter templates (46)](../analysis/workspace-templates.md) · [Permissions & sharing](../analysis/workspace-permissions.md)
+- Get started: [ALive Analysis overview](../analysis/alive-analysis-overview.md) · [Starter templates (53)](../analysis/workspace-templates.md) · [Permissions & sharing](../analysis/workspace-permissions.md)
 - Build and explore: [Workspace Studio](../analysis/workspace-studio.md) · [Use the workspace viewer](../analysis/workspace-viewer.md) · [Query Designer](../analysis/query-designer.md)
 - Sandboxed scripting: [Code datasets (scripts)](../analysis/workspace-script-dataset.md) · [Script language overview](../analysis/script-language.md) · [Script language reference](../analysis/script-reference.md)
 - Optional AI assistant: [ALive AI overview](../ai/alive-ai-overview.md) · [Set up ALive AI](../ai/set-up-alive-ai.md) · [What ALive AI sends](../ai/what-alive-ai-sends.md)
