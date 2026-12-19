@@ -5,7 +5,7 @@ description: The ready-made workspaces that ship with ALive Analysis, grouped by
 
 # Starter templates
 
-ALive Analysis includes 46 ready-made workspaces, called templates, that you can create in one step and then adapt.
+ALive Analysis includes 53 ready-made workspaces, called templates, that you can create in one step and then adapt.
 
 ## Create a workspace from a template
 
@@ -38,7 +38,7 @@ For a template that reads entries:
 - Run it for a short period. See [Ask for filters at run](workspace-run-options.md).
 - Or schedule it, so it runs in the background and opens at once with that data. You schedule a workspace on the **ALive Workspaces** page, and a scheduled run is personal. See [Schedule a workspace to run in the background](workspace-schedule.md).
 
-Twelve templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Daily sales**, **G/L activity detail**, **Item sales by customer**, **Payment behaviour**, **Project usage and invoicing by type**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 34 are fast.
+Fourteen templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Customer delivery performance**, **Daily sales**, **G/L activity detail**, **Inventory aging**, **Item sales by customer**, **Payment behaviour**, **Project usage and invoicing by type**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 39 are fast.
 
 ## The templates
 
@@ -52,6 +52,7 @@ Most templates ask for the period when they run and start from a default period,
 | **Cash flow forecast** | The cash expected in and out by due date: open customer and vendor entries and the outstanding amounts of open sales and purchase orders, next to the balance of the bank accounts. An overdue item stays in the month it fell due. | Reads entries | None |
 | **Cash position** | The bank accounts month by month: each account's balance at the end of every month, next to the month's movement. | Fast | Last 12 months |
 | **Customer and vendor ledger detail** | The customer and vendor ledger entries of the period, one by one: amount, remaining amount, document and due date, by customer or vendor and by document type. A vendor's invoices are negative, as in Business Central. | Reads entries | This month |
+| **Customer credit & exposure** | Each customer's live credit exposure today: balance, overdue balance, shipped not invoiced and open sales orders against the credit limit, with utilization %, overdue % and customers over or near their limit. | Fast | None |
 | **Financial ratios** | Margins, returns and the balance sheet structure for the period against the same period a year earlier, from each G/L account's **Account Category**: tiles, trends by month, both statements and a [Sheet view](workspace-sheet-view.md) with every formula. The current and quick ratios aren't included, because they depend on how your chart of accounts is set up. | Fast | This fiscal year |
 | **Fixed assets** | Each fixed asset in its depreciation books: acquisition cost, accumulated depreciation and book value by class and by asset, and the acquisitions and depreciation month by month. An asset shows once for each depreciation book, so pick the book in the slicer. | Fast | Last 12 months |
 | **G/L activity detail** | The general ledger entries of the period, one by one: debit, credit and amount by account, document and source code. A second page shows each account's opening balance, movement and closing balance. A period that ends on a year's last day leaves out the year-end closing entries. | Reads entries | This month |
@@ -67,6 +68,7 @@ Most templates ask for the period when they run and start from a default period,
 
 | Template | What it shows | Mark | Default period |
 | --- | --- | --- | --- |
+| **Customer delivery performance** | The sales shipment lines posted in the period against the promised, requested or planned delivery date: the on-time %, the late lines and the days late, by customer, by item and by month. It counts lines, not quantities. | Reads entries | Last 12 months |
 | **Customer retention** | Each customer's sales in the period beside the same period a year earlier: the new, rising, falling and lost customers, and how much of last year's sales was kept. A change of more than 10 % counts as rising or falling. | Fast | Last 12 months |
 | **Customers by quintile** | The customers with sales in the period, ranked by their sales and split into five groups with the same number of customers: how much of the sales each fifth brings, the average sales per customer and the margin. | Fast | Last 12 months |
 | **Daily sales** | The sales day by day: sales, profit and number of invoices, beside the same day a month earlier. Run for the month to date, it compares this month so far with the same days of last month. | Reads entries | Month to date |
@@ -97,6 +99,7 @@ Most templates ask for the period when they run and start from a default period,
 | --- | --- | --- | --- |
 | **ABC analysis** | The items with sales in the period, ranked by sales and classed A, B and C: the few items that make 80 % of the sales, the next 15 % and the long tail of the last 5 %. | Fast | Last 12 months |
 | **Bin contents** | Every bin content of the warehouse with the quantity in it now: by location, zone, bin and item, with the empty bins and the ones below their minimum or above their maximum. Empty when no location uses bins. | Fast | None |
+| **Inventory aging** | Every open item ledger entry with positive remaining stock today in age buckets at the work date (0-30, 31-60, 61-90, 91-180 and over 180 days): value at unit cost by bucket, location and item, for all inventory items without requiring item tracking. | Reads entries | None |
 | **Inventory by location** | Each item's stock in each location: the quantity on hand and its value at unit cost by location and by category, the items worth most, and the net change month by month. | Fast | Last 12 months |
 | **Slow-moving stock** | Each item's stock on hand today beside what it sold in the period: the stock with no sale at all, the stock beyond what the whole period sold, and their value, by item and by category. | Fast | Last 12 months |
 | **Stock by lot and serial number** | What is on hand of each lot and each serial number today: remaining quantity and value by item, location and expiration date, with what has expired and what expires soon. Empty when item tracking is not used. | Reads entries | None |
@@ -115,6 +118,7 @@ Most templates ask for the period when they run and start from a default period,
 | --- | --- | --- | --- |
 | **Projects** | Each project and its tasks: budget cost against actual cost, billable against invoiced, what is left to invoice and how much of the usage was invoiced (realization %), by project and by customer, and the actual cost and invoicing month by month. | Fast | Last 12 months |
 | **Project usage and invoicing by type** | What the projects used and what was invoiced in the period, by type (resources, items and G/L accounts): quantity, cost and amount by resource or item, by project and by month. | Reads entries | Last 12 months |
+| **Resource utilization & profitability** | Each resource month by month from its own FlowFields: capacity, usage, sales, utilization %, billability % and margin by resource group and by resource. | Fast | Last 12 months |
 
 ### Service
 
@@ -127,21 +131,24 @@ Most templates ask for the period when they run and start from a default period,
 
 | Template | What it shows | Mark | Default period |
 | --- | --- | --- | --- |
-| **CEO dashboard** | Five pages: an overview with KPI tiles, sales, profit and loss against the G/L budget, cash and working capital, and the order backlog. | Fast | Fiscal year to date |
+| **Approvals backlog** | Open approval entries waiting right now: bottlenecks by approver, pending amounts by document type, overdue requests and days waiting. Empty when approval workflows aren't active. | Fast | None |
+| **CEO dashboard** | Five pages: an overview with KPI tiles (including live inventory value), sales, profit and loss against the G/L budget, cash and working capital, and the order backlog. | Fast | Fiscal year to date |
+| **Multi-company group overview** | Sales, gross margin, income statement by account category, cash, receivables and payables side by side across all companies you choose at run time. | Fast | Fiscal year to date |
 
 ### System
 
 | Template | What it shows | Mark | Default period |
 | --- | --- | --- | --- |
+| **Master data hygiene** | One fast multi-output script scanning items, customers and vendors for common setup gaps and anomalies (missing categories, zero unit cost, negative stock, missing posting or VAT groups, missing payment terms or email, and blocked records with stock or balance), with direct drilldowns to each card. | Fast | None |
 | **System health** | The job queue entries and their state, the job runs of the last 30 days with their errors and durations, and the changes of the last 30 days by table and user. The changes page is empty while the Change Log is off. | Reads entries | None |
 
 ## How to read each workspace
 
-Most templates include a **How to read** panel that explains their figures, for example what counts as overdue or how a percentage is calculated on the totals. The **CEO dashboard** has none, and **Sales scorecard** and **Working capital** explain their figures in the worksheet itself.
+Every template includes a **How to read** panel that explains its figures, for example what counts as overdue or how a percentage is calculated on the totals.
 
 ## Open a template's workspace from a record
 
-Some templates open from a card or a list, already filtered to that record: for example **Sales analysis** from a customer, **Purchase analysis** from a vendor, **Actual vs budget**, **G/L by period** and **G/L activity detail** from a G/L account, **Cash position** from a bank account, **Projects** and **Project usage and invoicing by type** from a project, **Sales by salesperson** from a salesperson, **Open orders and quotes** from a customer or a vendor, **Fixed assets** from a fixed asset and **Service orders** and **Service contracts and items** from a customer. See [Open a workspace from a card or list](workspace-open-in-context.md).
+Many templates open directly from a card or list, already filtered to that record — covering every standard context table: for example **Sales analysis**, **Customer credit & exposure** and **Customer retention** from a customer, **Purchase analysis** and **Rising and falling vendors** from a vendor, **Item sales & margin**, **Inventory aging** and **Supply and demand** from an item, **Actual vs budget**, **G/L by period**, **G/L by dimension** and **G/L activity detail** from a G/L account, **Cash position** and **Cash flow forecast** from a bank account, **Projects** and **Project usage and invoicing by type** from a project, **Resource utilization & profitability** from a resource, **Sales by salesperson** and **Sales pipeline** from a salesperson, **Inventory by location** and **Stock by lot and serial number** from a location, **Fixed assets** from a fixed asset, and **Service orders** and **Service contracts and items** from a customer. See [Open a workspace from a card or list](workspace-open-in-context.md).
 
 ## Adapt a template
 
