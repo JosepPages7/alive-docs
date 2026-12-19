@@ -5,7 +5,7 @@ description: What ALive AI is, what it does for workspace administrators, what i
 
 # ALive AI overview
 
-ALive AI is an add-on for ALive Analysis in Business Central that helps administrators design ALive Workspaces and scripts—and lets authorized users get suggested views—with an AI model, without sending any business data to the model.
+ALive AI is an add-on for ALive Analysis in Business Central that helps administrators design ALive Workspaces and scripts with an AI model, and lets authorized users get suggested views, without sending any business data to the model.
 
 ALive AI is a separate, optional extension installed alongside [ALive Analysis](../analysis/). Without ALive AI, ALive Analysis works as usual and makes no outbound AI calls.
 

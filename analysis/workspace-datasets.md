@@ -49,7 +49,7 @@ Open the dataset's **⋯** menu (Dataset actions), or right-click the dataset:
 | **Rows in the first message** | How many rows reach the viewer in the first batch. Each next batch doubles, up to 20,000 rows. |
 | **Rows read to discover the columns** | Code datasets (and shown for query datasets, which discover columns without scanning rows). How many rows the Studio reads when discovering columns. |
 | **Max rows** | The most rows a full run reads (defaults to 1,000,000). Leave blank for no limit. |
-| **Only read committed entries** | Query datasets (under **Advanced**). Leaves out uncommitted rows from an in-progress posting—safer for scheduled snapshots, though slower when a query looks up another table per row. |
+| **Only read committed entries** | Query datasets (under **Advanced**). Leaves out uncommitted rows from an in-progress posting. Safer for scheduled snapshots, though slower when a query looks up another table per row. |
 
 A financial report dataset has its switch, **Ask for these options at run**, in its **Financial report options** dialog (the pencil) instead. See [Financial report datasets](workspace-financial-report-dataset.md).
 
