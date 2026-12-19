@@ -1,0 +1,5 @@
+---
+layout: null
+sitemap: false
+---
+[{% assign first = true %}{% for p in site.pages %}{% if p.dir == '/analysis/' or p.dir == '/ai/' %}{% if p.title %}{% unless first %},{% endunless %}{% assign first = false %}{"title":{{ p.title | jsonify }},"description":{{ p.description | default: "" | jsonify }},"url":{{ p.url | relative_url | jsonify }},"section":{% if p.dir == '/ai/' %}"ai"{% else %}"analysis"{% endif %},"sectionTitle":{% if p.dir == '/ai/' %}"ALive AI"{% else %}"ALive Analysis"{% endif %},"content":{{ p.content | markdownify | strip_html | normalize_whitespace | truncate: 1800 | jsonify }}}{% endif %}{% endif %}{% endfor %}]

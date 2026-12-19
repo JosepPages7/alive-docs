@@ -5,11 +5,12 @@ description: Step-by-step setup of ALive AI on the ALive AI Setup page, from the
 
 # Set up ALive AI
 
-An ALive AI administrator sets up ALive AI once per environment on the **ALive AI Setup** page.
+An ALive AI administrator sets up ALive AI once per environment on the **ALive AI Setup** page—or by running the **Set up ALive AI** guide from Business Central's **Assisted Setup** page.
 
 ## Before you start
 
 - ALive Analysis and ALive AI are installed.
+- In an online production environment, users who run the assistant need the **ALive Pro + AI** plan (sandboxes are open for evaluation).
 - You have the **ALV AI Admin** permission set (or SUPER). To learn more, see [ALive AI permissions](permissions.md).
 - You have an account and a key with an AI provider. To choose one, see [AI providers](providers.md).
 
@@ -24,7 +25,7 @@ An ALive AI administrator sets up ALive AI once per environment on the **ALive A
 7. Optionally, set the caps and **Log Retention (Days)**, and choose **Tables for New Designs** to change the tables the assistant designs with. To learn more, see [Usage caps and the request log](caps-and-request-log.md) and [Tables for new designs](#tables-for-new-designs).
 8. Choose **Test Connection**. ALive AI sends two short, fixed requests. When they succeed, a message names the model, the number of requests and the tokens.
 9. Check that the **Status** field shows: "Ready: requests are sent to the chosen provider."
-10. Give the users who design workspaces the **ALV AI User** permission set. They also need **ALV Workspace Admin** from ALive Analysis.
+10. Give the users who design workspaces **ALV AI User** and **ALV Workspace Admin** (from ALive Analysis). To let non-admin workspace users use **Suggest views…** in the viewer, assign **ALV AI User**, **ALV Workspace User**, and **ALV WS Suggest Views**.
 
 Users who have the Workspace Studio open must close and reopen it to see the assistant's actions.
 
@@ -63,7 +64,7 @@ The list doesn't limit what is sent about a workspace or script that already exi
 
 ## Sandbox environments
 
-- A sandbox blocks outbound calls from extensions until they are allowed. On the **Extension Management** page, select **ALive AI**, choose **Configure**, and turn on **Allow HttpClient Requests**.
+- A sandbox blocks outbound calls from extensions until they are allowed. On the **Extension Management** page, select **ALive AI**, choose **Configure**, and turn on **Allow HttpClient Requests**. (The **Azure OpenAI** provider sends through Business Central's own Azure OpenAI module instead of `HttpClient`.)
 - In an environment copied into a sandbox, ALive AI is off, the keys are deleted and the notice agreements withdrawn. Endpoints, models, caps, the tables for new designs and the request log stay.
 
 The setup applies to all companies in the environment.

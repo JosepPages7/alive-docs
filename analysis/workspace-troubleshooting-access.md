@@ -21,7 +21,15 @@ You tried to open the **ALive Workspace Studio**, share a workspace, or export o
 
 ### Save the default views from the Workspace Studio: run the workspace from there.
 
-Default views can only be saved from a viewer opened with **Run** in the Studio. The same applies to **Add columns to a dataset** and **Ask for suggested views**.
+Default views can only be saved from a viewer opened with **Run** in the Studio. The same applies to **Add columns to a dataset**.
+
+### You do not have permission to ask for suggested views. Ask your administrator for the "ALV WS SUGGEST VIEWS" permission set.
+
+You tried to run **Suggest views…** (with ALive AI) without being a workspace administrator or holding **ALive Workspaces Suggest Views** (in addition to **ALive Workspaces User** and **ALive AI User**). Ask an administrator to assign it.
+
+### This is a custom workspace, and running it needs the ALive Pro plan. The workspaces made from a template run without it.
+
+In an online production environment, running a custom workspace (or setting up a report dataset, which runs the report) requires the **ALive Pro** plan. Workspaces created from the 46 starter templates run on the **Free** plan while their data sources stay unchanged; in the Studio, choose **Restore the template** to revert edited sources if needed.
 
 ### Several permission sets named "\<permission set\>" exist (in different scopes or extensions). Use the lookup to pick the exact one.
 
@@ -29,7 +37,7 @@ On the **Permissions** page, choose the permission set with the lookup instead o
 
 ### The ALive Workspaces page is empty
 
-You have no workspace user permission set, or no workspace is shared with you yet. See [ALive Workspaces](alive-workspaces-page.md).
+When no workspaces appear, a banner explains why: administrators see a link to **Open Workspace Studio** to create workspaces, and users see a notice that no workspace is shared with them yet. See [ALive Workspaces](alive-workspaces-page.md).
 
 ## Opening from a card or list
 
@@ -65,9 +73,9 @@ Names must be unique, whatever the capitalization.
 
 Choose **Yes** to replace the workspace with the one in the file. It keeps its permissions, and its users' views reset to the imported default views.
 
-### The file "\<file\>" does not contain an ALive workspace.
+### The file "\<file\>" does not contain an ALive workspace. / The file "\<file\>" does not contain a workspace definition.
 
-The .zip file doesn't come from a workspace export, for example it's a queries export. Import it on the matching page instead.
+The `.zip` file doesn't come from a workspace export. Export a workspace from the **ALive Workspace Studio** (**…** > **Export…** or **Export all…**) and import that file instead.
 
 ## Related information
 

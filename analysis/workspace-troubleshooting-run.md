@@ -53,7 +53,15 @@ Your Business Central permissions don't allow you to read a table the dataset us
 
 ### SandboxViolation: \<statement\> is not allowed in sandboxed scripts - persisted data cannot be created, modified or deleted at line \<n\>
 
-Workspace scripts can't write to the database. Use temporary records instead. See [Code datasets (scripts)](workspace-script-dataset.md).
+Workspace scripts can't write to the database or run Business Central objects. Use `temporary` records for in-memory buffers instead. See [Troubleshoot scripts](script-troubleshooting.md).
+
+### StepLimit: the script was stopped after \<limit\> statements at line \<n\>
+
+The script hit the workspace's **Script statement limit** (often an infinite loop). Check the script's loops, or raise **Script statement limit** in **Workspace settings**. See [Troubleshoot scripts](script-troubleshooting.md).
+
+### This is a custom workspace, and running it needs the ALive Pro plan.
+
+In an online production environment, custom workspaces require the **ALive Pro** plan. See [Troubleshoot opening and saving workspaces](workspace-troubleshooting-access.md).
 
 ## Reports and financial reports
 
@@ -79,6 +87,7 @@ For messages of report and financial report datasets, see [Troubleshoot report a
 
 ## Related information
 
+- [Troubleshoot scripts](script-troubleshooting.md)
 - [Ask for filters at run](workspace-run-options.md)
 - [Troubleshoot opening and saving workspaces](workspace-troubleshooting-access.md)
 - [Troubleshoot report and financial report datasets](workspace-troubleshooting-reports.md)

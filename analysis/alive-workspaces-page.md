@@ -9,9 +9,11 @@ The **ALive Workspaces** page lists every workspace you're allowed to run, so yo
 
 ## Open a workspace
 
-1. Choose the search icon, enter **ALive Workspaces**, and then choose the related link.
-2. Find the workspace in the list. The workspaces are listed by name.
+1. Choose the search icon, enter **ALive Workspaces**, and then choose the related link (or open a workspace directly from the **ALive Workspaces** part on the Business Manager, Accountant, Accounting Manager, CEO and President, or Sales Manager Role Center).
+2. Find the workspace in the list. When any listed workspace has a **Group**, workspaces appear in collapsible sections by group (with ungrouped ones under **Other**); otherwise they are listed by name.
 3. Choose the name, or select the line and choose **Open**.
+
+Workspace administrators also see a **Workspace Studio** action on the page (and in the Role Center part) to open the **ALive Workspace Studio**.
 
 A workspace opens in the workspace viewer and runs at once. If its datasets ask for filters or options, you're asked for them first.
 
@@ -38,7 +40,7 @@ When you choose the **ALive Workspaces** action on a card or list, for example o
 
 ## The list is empty
 
-If the page shows nothing, or doesn't show a workspace you expect:
+If the page shows nothing, a banner explains why: administrators see a link to **Open Workspace Studio**, and users see a notice that no workspace is shared with them yet. If a workspace you expect is missing:
 
 - Ask your administrator to assign **ALive Workspaces User** to you.
 - Ask your administrator to share the workspace with a permission set you have. See [Who can see and run workspaces](workspace-permissions.md).

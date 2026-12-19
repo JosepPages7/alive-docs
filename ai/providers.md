@@ -31,9 +31,9 @@ The **Providers** list on the **ALive AI Setup** page has one row per provider.
 | Column | What it does |
 |---|---|
 | **Provider** | The AI provider. |
-| **Endpoint** | The https:// base address of the provider, for example `https://api.anthropic.com` or `https://api.openai.com/v1`. Only https:// addresses are accepted. A trailing slash is removed. |
+| **Endpoint** | The https:// base address of the provider, for example `https://api.anthropic.com` or `https://api.openai.com/v1`. Only https:// addresses are accepted. A trailing slash is removed. `*.openai.azure.com` endpoints are accepted only on the **Azure OpenAI** row. |
 | **Model** | The model or deployment name the requests ask for. The model must support tool calling. |
-| **Max Output Tokens** | The longest answer the provider may return, in tokens. 0 leaves it to the provider (for Anthropic, 0 means 16000). Keep 0 for an OpenAI reasoning model (GPT-5, the o series): those refuse this limit. |
+| **Max Output Tokens** | The longest answer the provider may return, in tokens. 0 leaves it to the provider (for Anthropic, 0 means 16000). Keep 0 for OpenAI or Azure OpenAI reasoning models (GPT-5, the o series): those refuse this limit. |
 | **Key** | Shows **Set** or **Not set**. The key is kept in isolated storage and never shown again. |
 | **Notice** | Shows **Agreed** or **Not agreed**: whether an administrator agreed to the provider's notice for its endpoint. Choose the value to open the notice. |
 
@@ -46,7 +46,7 @@ Only an ALive AI administrator can set or delete a key.
 
 ## Cost
 
-Requests are billed by the provider to the account of the key. A single conversation with the assistant can take several requests (up to 20). To limit use, set the monthly caps. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
+Requests are billed by the provider to the account of the key. A single conversation with the assistant can take several requests (up to 20 for workspaces and scripts; up to 10 for Suggest views). To limit use, set the monthly caps. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
 
 ## Related information
 

@@ -12,7 +12,7 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 ## Improve a workspace
 
 1. In the **ALive Workspace Studio**, open the workspace.
-2. On the **File** menu, choose **Improve this workspace…**.
+2. Open the workspace menu (**…**) and choose **Improve this workspace…**.
 3. In the **Improve this workspace** dialog, optionally say what should be better: faster datasets, another breakdown, a figure to add. Or choose a sample: **Faster** or **Compare with last year**.
 4. Choose **Generate**.
 5. Review the result, and then choose **Keep it**, **Regenerate** or **Discard it**.
@@ -20,7 +20,7 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 | Field | What it shows |
 |---|---|
 | **What Changes** | What the AI model changed in the workspace and why. |
-| **Changed Datasets** | Each dataset the AI model changed or added, with its tables. |
+| **Changed Datasets** | Each dataset the AI model changed, added, or removed, with its tables. |
 | **Query Advisor Tips** | The Query Advisor tips the changed datasets still have. Review them in the Query Designer. |
 | **Sent to the AI Provider** | How many requests the improvement took and their tokens. Choose the value to see the exact text of the last request, with the hidden values as placeholders. |
 
@@ -31,14 +31,14 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 - Only the datasets the assistant changes or adds. The other datasets, with their layouts and views, stay as they are.
 - A changed dataset keeps its layout, settings and views. A report or financial report dataset that keeps the same report keeps its options.
 - An added dataset runs once a view of the viewer shows it.
-- The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Review the views before you save: a view the assistant leaves out is removed.
-- The assistant doesn't remove datasets.
+- The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Existing **Sheet** and **Text** views are always preserved as-is, and the assistant can add a new **Sheet** view when you explicitly ask for one (if none exists yet). Review the views before you save: other views the assistant leaves out are removed.
+- The assistant can also remove datasets you no longer need (together with their views and translations), while always keeping at least one dataset and preserving any dataset that another kept append or script-output dataset depends on.
 - Besides the tables for new designs, the assistant can use the tables the workspace already reads, custom ones included. The workspace is sent with all its datasets.
 
 ## Explain a workspace
 
 1. In the **ALive Workspace Studio**, open the workspace.
-2. On the **File** menu, choose **Explain this workspace…**. The **Explain this workspace** dialog opens and starts the explanation at once.
+2. Open the workspace menu (**…**) and choose **Explain this workspace…**. The **Explain this workspace** dialog opens and starts the explanation at once.
 3. Read the **Explanation**: what the workspace shows, each dataset, and the views and pages.
 4. Optionally, type a question and choose **Regenerate** to ask again.
 5. Choose **Close**.

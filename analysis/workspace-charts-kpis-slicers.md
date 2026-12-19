@@ -22,8 +22,8 @@ Pick a chart type, then add fields to the wells:
 
 | Chart type | Notes |
 | --- | --- |
-| **Bar**, **Line**, **Area** | The general charts. **Stacked** and **Horizontal** are chart options. |
-| **Pie** | Uses the first category and the first value. **Donut** is a chart option. |
+| **Bar**, **Line**, **Area** | The general charts. **Stacked**, **100 %** (for stacked Bar and Area), and **Horizontal** are chart options. |
+| **Pie** | Uses the first category and the first value. **Donut** and **Center total** (for Donut) are chart options. |
 | **Scatter** | Needs two values (X and Y); a third sets the point size. |
 | **Waterfall** | A bridge of the first value along the categories. Over a financial report, its total lines show as subtotal bars. |
 | **Bar + line** | Each value drawn as bars or as a line, set on the value. Needs two values. |

@@ -14,7 +14,7 @@ A scheduled run is personal: it reads the data with your own permissions, and on
 1. Choose the search icon, enter **ALive Workspaces**, and then choose the related link.
 2. Select the workspace and choose **Schedule...**.
 3. If the workspace's datasets ask for filters or options, the run dialog opens first. The values you choose there are the ones every scheduled run uses. Choose **Cancel** to schedule nothing.
-4. In the **Schedule** dialog, make sure **Scheduled** is on, then choose the **Time** and the days, from **Monday** to **Sunday**. A new schedule starts as Monday to Friday at 06:00.
+4. In the **Schedule** dialog, make sure **Scheduled** is on, then choose the **Time** and the days, from **Monday** to **Sunday**. A new schedule starts as Monday to Friday at a staggered time between 06:00 and 06:29 so runs don't all start at the same minute.
 5. Choose **OK**.
 
 The workspace runs at that time on the chosen days, at most once a day. The first run is at the next chosen day and time.
@@ -39,6 +39,7 @@ Open the workspace as usual. When your last scheduled run in this company is the
 - Drilling down to Business Central pages shows the current data, which can differ from the scheduled result.
 - The workspace runs as usual, without the scheduled result, when:
   - an administrator has changed its datasets since the run,
+  - you no longer have read permission on one of its source tables or lack the required Pro plan for a custom workspace,
   - you open it from a card or list (it's then filtered to the record), or
   - you have no scheduled run of it in this company.
 
@@ -72,6 +73,8 @@ Each user's scheduled result of a workspace is stored compressed, up to a limit 
 4. Choose **OK**.
 
 Deleting or renaming a workspace removes its scheduled results and its schedules. After a rename, users schedule it again.
+
+Administrators can also configure Business Central **Retention Policies** for the **ALV Workspace Snapshot** and **ALV Analysis Saved Values** tables to purge expired snapshots and saved filter values automatically.
 
 ## Troubleshoot scheduled runs
 

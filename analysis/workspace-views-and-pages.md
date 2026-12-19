@@ -9,14 +9,16 @@ You can show several views at once by splitting the viewer into panes, and group
 
 ## Panes
 
-A pane holds one or more views as tabs. To place views side by side:
+A pane holds one or more views as tabs. Open any side panel (**View**, **Filters**, or **Calculated**) to rearrange panes and tabs—while the side panel is closed, the viewer stays in reading mode. To place views side by side:
 
 - Drag a view tab to an edge of a pane. Drag the bar between two panes to resize them.
 - Or choose the active tab (or right-click a tab) and choose **Panes**, then **New pane to the right**, **New pane to the left**, **New pane below** or **New pane above**.
 
 The same **Panes** menu has **Move to the pane** to move the view into another pane, and **One pane for all views** to put every view back in a single pane. Drag tabs to reorder them or to move them between panes.
 
-When several panes are open, the active pane has a colored frame. The **View** panel on the right always edits the active view, and its name shows under the panel title.
+When a page has two or more panes, each pane header has a **Maximize** / **Restore** button (also in the tab menu, even while reading) to temporarily fill the screen with that pane; press **Esc** to restore it. Maximize state is never saved.
+
+When several panes are open and the side panel is open, the active pane has a colored frame. The **View** panel on the right always edits the active view, and its name shows under the panel title.
 
 ## Pages
 

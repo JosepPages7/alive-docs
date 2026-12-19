@@ -12,7 +12,7 @@ ALive AI sends the AI provider definitions of your data and the text you type, n
 - Definitions of tables and fields: names, captions, types, keys, relations and FlowField formulas.
 - Report names and the columns their definition declares (the report doesn't run), and the names and descriptions of your financial reports.
 - The workspaces and scripts the assistant designs, or that you ask it to improve, fix or explain.
-- For **Suggest views**, the column list of one dataset.
+- For **Suggest views**, the column list of one dataset (without calculated column formulas; for script datasets and Append datasets over scripts, columns whose names or titles were computed dynamically are sent only by column ID).
 - What compiling a script reports.
 - ALive AI's own instructions. Administrators can read them with **AI Instructions** on the **ALive AI Setup** page.
 - The text you type, and the model's earlier answers in the same conversation.
@@ -31,7 +31,7 @@ A workspace or script can hold values someone typed in, such as a customer numbe
 
 - Hidden: filter values, the texts and numbers in a script, the values in a calculated column's formula, and dimension codes.
 - Not hidden: date formulas such as `<-CY>..<CY>`, date words such as `WORKDATE`, option and Boolean values, whole numbers from 0 to 100 in scripts and formulas, and the names you gave things (workspace title, dataset, view and page names, column titles).
-- Never sent: report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats.
+- Never sent: report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats, **Sheet** view workbooks (cells and formulas), **Text** view contents, workspace translations, and query diagram geometry.
 
 For a script, you can choose **Send as written** in the **Values** option of the dialog. The default is **Hide values**. To learn more, see [Write, fix or explain a script](script-assistant.md).
 

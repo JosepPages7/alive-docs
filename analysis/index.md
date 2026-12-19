@@ -41,6 +41,14 @@ ALive Analysis adds workspaces and a visual query designer to Business Central, 
 - [Add calculated columns](workspace-calculated-columns.md)
 - [Manage workspaces](workspace-manage.md): rename, copy, delete, export, import and translate.
 
+## Scripting (Sandboxed AL)
+
+- [Code datasets (scripts)](workspace-script-dataset.md): `Dataset.*` functions, multiple outputs, and how scripts run in workspaces.
+- [Script language overview](script-language.md): script structure, AL compatibility, and read-only sandbox rules.
+- [Script language reference](script-reference.md): data types, statements, operators, built-in functions, record methods, and text/collection methods.
+- [Request pages and saved values](script-request-pages.md): `requestpage` syntax, `SaveValues`, and Period/Dimension bindings.
+- [Troubleshoot scripts](script-troubleshooting.md): compile errors, sandbox messages, `Dataset.*` errors, and runtime errors.
+
 ## Query Designer
 
 - [Build a query with the Query Designer](query-designer.md)

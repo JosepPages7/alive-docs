@@ -5,12 +5,12 @@ description: The ready-made workspaces that ship with ALive Analysis, grouped by
 
 # Starter templates
 
-ALive Analysis includes 44 ready-made workspaces, called templates, that you can create in one step and then adapt.
+ALive Analysis includes 46 ready-made workspaces, called templates, that you can create in one step and then adapt.
 
 ## Create a workspace from a template
 
 1. Open the **ALive Workspace Studio**.
-2. In the **Workspaces** panel, choose **+**, and then choose **From a template…**. You can also choose **File** > **New from a template…**. The **New from a template** dialog opens.
+2. In the **Workspaces** panel, choose **+**, and then choose **From a template…** (or open a workspace's **…** menu and choose **New from a template…**). The **New from a template** dialog opens.
 3. To narrow the list, choose a group on the left, such as **Finance** or **Sales**, or type in **Search templates**. The search looks in the title and the description of each template. Choose **All templates** to see every template again.
 4. Choose the card of a template.
 
@@ -18,7 +18,7 @@ The Studio creates the workspace, named after the template (with a number, such 
 
 To close the dialog without creating a workspace, choose **X** or press Esc.
 
-The templates' titles and texts are also available in Spanish. The worksheet labels of the **Financial ratios** and **Sales scorecard** Sheet views are in English for every user.
+The templates' titles, texts, and Sheet view labels are also available in Spanish.
 
 No template contains a financial report, because financial reports are your company's own. To start from them, choose **From a financial report…** instead. See [Financial report datasets](workspace-financial-report-dataset.md).
 
@@ -38,7 +38,7 @@ For a template that reads entries:
 - Run it for a short period. See [Ask for filters at run](workspace-run-options.md).
 - Or schedule it, so it runs in the background and opens at once with that data. You schedule a workspace on the **ALive Workspaces** page, and a scheduled run is personal. See [Schedule a workspace to run in the background](workspace-schedule.md).
 
-Twelve templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Daily sales**, **G/L activity detail**, **Item sales by customer**, **Payment behaviour**, **Project usage and invoicing by type**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 32 are fast.
+Twelve templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Daily sales**, **G/L activity detail**, **Item sales by customer**, **Payment behaviour**, **Project usage and invoicing by type**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 34 are fast.
 
 ## The templates
 
@@ -70,6 +70,7 @@ Most templates ask for the period when they run and start from a default period,
 | **Customer retention** | Each customer's sales in the period beside the same period a year earlier: the new, rising, falling and lost customers, and how much of last year's sales was kept. A change of more than 10 % counts as rising or falling. | Fast | Last 12 months |
 | **Customers by quintile** | The customers with sales in the period, ranked by their sales and split into five groups with the same number of customers: how much of the sales each fifth brings, the average sales per customer and the margin. | Fast | Last 12 months |
 | **Daily sales** | The sales day by day: sales, profit and number of invoices, beside the same day a month earlier. Run for the month to date, it compares this month so far with the same days of last month. | Reads entries | Month to date |
+| **Dormant customers** | The customers who bought in the period you run but not in its last 90 days: their last sale, the days without buying and what they bought, to win them back before they are lost. | Fast | Last 12 months |
 | **Item sales & margin** | Sales, cost and margin by item and month, with the item category: sales against margin % for each item, the Pareto of sales, best sellers and the monthly pattern. | Fast | This fiscal year |
 | **Item sales by category** | A code dataset (script) with sales, cost and margin by item and month and the whole item category tree, at any depth: a drill from the top category down to the item. | Fast | This fiscal year |
 | **Item sales by customer** | What each customer bought of each item: quantity, sales, cost and margin by customer, item and month. | Reads entries | This fiscal year |
@@ -86,6 +87,7 @@ Most templates ask for the period when they run and start from a default period,
 | --- | --- | --- | --- |
 | **Purchase analysis** | Purchases by vendor and month, with the discounts received: top vendors, countries, the monthly trend and today's open orders, plus purchases by item category and each item's average unit cost. | Fast | This fiscal year |
 | **Purchases by item and location** | What was bought of each item in each location month by month: amount, quantity and average unit cost by location, by category and by item. | Fast | Last 12 months |
+| **Replenishment by vendor** | Each vendor's purchased items: stock, open orders and the period's usage against the item's reorder point, to see what is below it and by how much. A report, not a planning run. | Fast | Last 12 months |
 | **Rising and falling vendors** | Each vendor's purchases in the period beside the same period a year earlier: the change, the vendors rising and falling most, and the new and the lost ones. A change of more than 10 % counts as rising or falling. | Fast | Last 12 months |
 | **Vendor delivery performance** | The purchase receipt lines posted in the period against the date the vendor promised, or the expected receipt date when none was promised: the on-time %, the late lines and the days late, by vendor, by item and by month. It counts lines, not quantities. | Reads entries | Last 12 months |
 
@@ -143,7 +145,7 @@ Some templates open from a card or a list, already filtered to that record: for 
 
 ## Adapt a template
 
-A workspace created from a template is an ordinary workspace: change its datasets, layout columns, views and settings as you like. Changes don't affect the template, and you can create a fresh copy at any time.
+A workspace created from a template can be customized freely: you can change its name, views, layout, settings, and translations while keeping it on the **Free** plan. Changing a template's data sources (such as editing a query, a script, or adding/removing a dataset) turns it into a custom workspace, which needs the **Pro** plan in online production environments. In the Studio, **Restore the template** reverts the data sources back to the shipped template at any time. Changes don't affect the template itself, and you can create a fresh copy whenever you like.
 
 ## Related information
 

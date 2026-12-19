@@ -20,6 +20,7 @@ ALive AI checks these in this order before every request. A request they stop is
 | Choose an AI provider on the ALive AI Setup page first. | Choose a provider in the **Provider** field. |
 | Enter the model of the `<provider>` provider on the ALive AI Setup page. | Fill in **Model** on the provider's row in the **Providers** list. |
 | Enter an https:// endpoint for the `<provider>` provider on the ALive AI Setup page. | Fill in **Endpoint** with an https:// address. |
+| An Azure OpenAI endpoint (`*.openai.azure.com`) is used only through the Azure OpenAI provider... | `*.openai.azure.com` addresses are accepted only on the **Azure OpenAI** row so Business Central's AI module handles them. Choose **Azure OpenAI** in **Provider** instead. |
 | Enter the key of the `<provider>` provider on the ALive AI Setup page. | Choose **Set Key** on the provider's row. |
 | Nothing is sent to the `<provider>` provider until an administrator agrees to its notice for its endpoint: Provider Notice on the ALive AI Setup page. | Choose **Provider Notice** and then **Agree**. The notice asks again after the endpoint changes. See [The provider notice](provider-notice.md). |
 | ALive AI has sent `<n>` requests this month, the monthly cap set on the ALive AI Setup page. | Raise **Monthly Request Cap**, or wait for next month. |
@@ -40,6 +41,8 @@ When an environment is copied into a sandbox, ALive AI is turned off in the copy
 | `<user>` agreed for another endpoint (`<host>`). Agree again for this one. | The endpoint changed after the agreement. Read the notice and choose **Agree**. |
 | Only an ALive AI administrator can change the key of an AI provider. | You need the **ALV AI Admin** permission set. |
 | Only an ALive AI administrator can agree to the notice of an AI provider or withdraw the agreement. | You need the **ALV AI Admin** permission set. |
+| To add a table, you also need the ALV Workspace Admin permission set of ALive Analysis... | Assign **ALV Workspace Admin** alongside **ALV AI Admin** to add rows to **Tables for New Designs**. |
+| Table `<n>` cannot be used in a workspace, so the assistant cannot design with it either. | That table is hidden (`Access = Internal`) or otherwise unavailable to workspaces. Pick a public table instead. |
 
 ## Related information
 

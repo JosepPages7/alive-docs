@@ -1,23 +1,27 @@
 ---
-title: ALive for Business Central
-description: Help for the ALive apps for Microsoft Dynamics 365 Business Central - ALive Code, ALive Analysis and ALive AI.
+title: Documentation
+description: Help for ALive Analysis and ALive AI for Microsoft Dynamics 365 Business Central.
 ---
 
-# ALive for Business Central
+# ALive Analysis & ALive AI Documentation
 
-Help for the ALive apps for Microsoft Dynamics 365 Business Central. Open the help of the app you use.
+Welcome to the documentation for **ALive Analysis** and **ALive AI** for Microsoft Dynamics 365 Business Central.
 
-| App | What it does |
-|---|---|
-| [ALive Code](../code/) | Write and run AL code directly inside Business Central, save it as programs, and browse data with the Data Explorer. |
-| [ALive Analysis](../analysis/) | Analyze Business Central data in workspaces (pivots, charts, KPIs and a spreadsheet view), built with the Query Designer or sandboxed scripts. |
-| [ALive AI](../ai/) | An AI assistant that designs ALive Analysis workspaces and scripts. Only metadata is sent to the AI provider, never record values. |
+| App | What it does | Start here |
+| --- | --- | --- |
+| **ALive Analysis** | Interactive workspaces (lists, pivots, charts, KPIs, slicers, and a spreadsheet view) inside Business Central, built from visual queries, read-only sandboxed AL scripts, Business Central reports, and financial reports. | [ALive Analysis documentation](../analysis/) |
+| **ALive AI** | An optional AI assistant add-on for ALive Analysis that designs workspaces, writes and fixes sandboxed scripts, and suggests views—sending only schema metadata to your chosen AI provider, never record values. | [ALive AI documentation](../ai/) |
 
-## Three separate extensions
+## Quick links
 
-ALive Code, ALive Analysis and ALive AI are three separate Business Central extensions. Each one is installed on its own, and you can use an app only when it's installed in your environment:
+- **Get started:** [ALive Analysis overview](../analysis/alive-analysis-overview.md) · [Starter templates (46)](../analysis/workspace-templates.md) · [Permissions & sharing](../analysis/workspace-permissions.md)
+- **Build & explore:** [Workspace Studio](../analysis/workspace-studio.md) · [Use the workspace viewer](../analysis/workspace-viewer.md) · [Query Designer](../analysis/query-designer.md)
+- **Sandboxed scripting:** [Code datasets (scripts)](../analysis/workspace-script-dataset.md) · [Script language overview](../analysis/script-language.md) · [Script language reference](../analysis/script-reference.md)
+- **Optional AI assistant:** [ALive AI overview](../ai/alive-ai-overview.md) · [Set up ALive AI](../ai/set-up-alive-ai.md) · [What ALive AI sends](../ai/what-alive-ai-sends.md)
 
-- **ALive Code** and **ALive Analysis** don't depend on each other. Your organization can install either one, or both.
-- **ALive AI** is an add-on for ALive Analysis. It can be installed only together with ALive Analysis, and its assistant appears in ALive Analysis pages.
+## Two separate extensions
 
-If you can't find a page or an action that this help describes, check on the **Extension Management** page that the app is installed, or ask your administrator.
+- **ALive Analysis** is a standalone Business Central extension that makes no outbound calls of its own.
+- **ALive AI** is an optional add-on extension installed alongside ALive Analysis when you want AI-assisted workspace and script design.
+
+If you can't find a page or action described in this documentation, check on Business Central's **Extension Management** page that the extension is installed, or ask your administrator.

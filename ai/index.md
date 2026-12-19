@@ -9,7 +9,7 @@ ALive AI is an AI assistant for ALive Analysis workspaces in Business Central. I
 
 ## Get started
 
-- [ALive AI overview](alive-ai-overview.md): what ALive AI is, what it does for workspace administrators, what it needs, and what it is not for.
+- [ALive AI overview](alive-ai-overview.md): what ALive AI is, what it does for workspace designers and authorized users, what it needs, and what it is not for.
 - [What ALive AI sends to the AI provider](what-alive-ai-sends.md): what a request contains and never contains, how values are hidden, and where data is stored.
 - [Set up ALive AI](set-up-alive-ai.md): step-by-step setup on the ALive AI Setup page, from the Copilot capability to a successful connection test, and the tables the assistant designs with.
 - [The provider notice](provider-notice.md): what the provider notice says, when it appears, and how an administrator agrees or withdraws.
@@ -27,14 +27,14 @@ ALive AI is an AI assistant for ALive Analysis workspaces in Business Central. I
 ## Administration
 
 - [Usage caps and the request log](caps-and-request-log.md): limit monthly requests and tokens, read the ALive AI Requests log, and set its retention.
-- [ALive AI permissions](permissions.md): which permission sets administrators and workspace designers need, and what each allows.
+- [ALive AI permissions](permissions.md): which permission sets administrators, workspace designers, and users who ask for suggested views need.
 
 ## Use the assistant
 
 - [Describe a workspace](describe-a-workspace.md): have ALive AI design a new workspace in the Workspace Studio, and what to check before saving.
 - [Improve or explain a workspace](improve-or-explain-a-workspace.md): have ALive AI improve the open workspace, or explain what it shows.
 - [Write, fix or explain a script](script-assistant.md): use ALive AI in the code editor, and how a script's values are hidden.
-- [Suggest views](suggest-views.md): get pivot, chart and KPI views of a dataset proposed in the workspace viewer.
+- [Suggest views](suggest-views.md): get list, pivot, chart, KPI and slicer views (arranged in panes) of a dataset proposed in the workspace viewer.
 
 ## Troubleshooting
 

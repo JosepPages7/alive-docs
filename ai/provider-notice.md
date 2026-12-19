@@ -22,7 +22,7 @@ The provider notes:
 - **Gemini**: use a key of a paid Google Cloud project. Under the Gemini API terms, Google may use what its unpaid tier receives to improve its products, and people may review it.
 - **Mistral**: use a key of a paid (Scale) plan. On the free Experiment plan, Mistral may use the requests to train its models unless you opt out.
 - **Azure OpenAI**: the requests go to your own Azure OpenAI resource, through Business Central's Azure OpenAI module.
-- **OpenAI**, **OpenAI-compatible** and **OpenAI-compatible 2** with an endpoint other than `api.openai.com`: the requests go to the server at this endpoint, under the terms of whoever runs it. Check those terms before you agree.
+- **OpenAI-compatible**, **OpenAI-compatible 2**, or any provider (**OpenAI**, **Anthropic**, **Gemini**, **Mistral**) pointed at a custom endpoint instead of its default vendor host: the requests go to the server at this endpoint, under the terms of whoever runs it. Check those terms before you agree.
 
 ALive AI has its own notice because Business Central's standard privacy notice says that data goes to Microsoft services, which isn't true of most providers.
 

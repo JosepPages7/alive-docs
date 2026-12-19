@@ -12,12 +12,13 @@ This article explains why the assistant's actions might not show, and what the m
 **Describe a workspace…**, **Improve this workspace…** and **Explain this workspace…** in the Studio, the assistant button of the code editor, and **Suggest views…** in the viewer show only when all of these are true:
 
 - ALive AI is installed and **Enabled** on the **ALive AI Setup** page.
+- In an online production environment, the user is covered by the **ALive Pro + AI** plan (sandboxes are open for evaluation).
 - The **ALive Workspace Assistant** capability is active on the **Copilot & agent capabilities** page.
 - You have the **ALV AI User** permission set (or **ALV AI Admin**).
 
 The Studio checks when it opens: after a change to the setup, close the Studio and open it again.
 
-**Suggest views…** also needs a workspace administrator who ran the workspace from the Studio. It doesn't show when a workspace runs from anywhere else.
+**Suggest views…** in the viewer requires either **ALV Workspace Admin** or **ALV WS Suggest Views** (assigned directly or through a security group, alongside **ALV Workspace User** and **ALV AI User**). It is available in any run of a workspace you can open.
 
 ## A message instead of the dialog
 
@@ -28,6 +29,7 @@ If the provider, model, endpoint, key, notice agreement or a monthly cap is miss
 | Message | Cause and fix |
 |---|---|
 | Only a workspace administrator can design workspaces. | You need the **ALV Workspace Admin** permission set of ALive Analysis. |
+| You do not have permission to ask for suggested views. Ask your administrator for the "ALV WS Suggest Views" permission set. | Assign **ALV WS Suggest Views** (directly or via a security group) alongside **ALV Workspace User** and **ALV AI User**, or assign **ALV Workspace Admin**. |
 | Describe the analysis you need first. | Type a description, or choose a sample, before **Generate**. |
 | Describe what the script should show first. | Type what the script should show before **Generate**. |
 | The editor has no script yet. | Fix and explain need a script in the editor. Use **Write a script…** instead. |

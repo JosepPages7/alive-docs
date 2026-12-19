@@ -54,20 +54,27 @@ The chart button next to a value sets how its cells are drawn, as in a list: **D
 
 ## Icons by rule
 
-**Icons by rule** marks each number with an arrow and a color: an up arrow in green from the **High from** value, a down arrow in red below the **Low below** value, and an orange dot between them. Without values, the sign decides: positive values go up, negative values go down, and zero is the dot. **Lower is better (high reads red)** swaps the colors for costs or overdue days; the arrows keep pointing the same way.
+**Icons by rule** marks each number with an arrow and a color: an up arrow in green from the **High from** value, a down arrow in red below the **Low below** value, and an orange dot between them. Without values, the sign decides: positive values go up, negative values go down, and zero is the dot. **Lower is better** swaps the colors for costs or overdue days (high values read red, low values read green); the arrows keep pointing the same way.
 
 To set the values, choose **Show As** > **Rule…** after you choose **Icons by rule**. For a percentage, such as **% of grand total**, type the values in percent: 10 means 10 %.
 
 Export gives the numbers to Excel, not the icons.
 
-## Table options
+## Table and pivot options
+
+Under **Table options**:
 
 | Option | What it does |
 | --- | --- |
 | **Grand total** | Shows the grand total row at the **Bottom**, at the **Top**, or not at all. |
 | **Fit the columns to the width** | Stretches the columns to fill the pane. Resizing a column turns it off. |
-| **Tree rows (expand / collapse)** | Pivot: shows nested row fields as an expandable tree. |
-| **Color the totals** | Pivot: data bars and color scales also color subtotals and totals. |
+
+Under **Pivot options** (pivot views):
+
+| Option | What it does |
+| --- | --- |
+| **Tree rows (expand / collapse)** | Shows nested row fields as an expandable tree. |
+| **Color the totals** | Data bars and color scales also color subtotals (leaving the grand total plain). |
 
 ## Related information
 

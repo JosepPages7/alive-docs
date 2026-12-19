@@ -11,7 +11,7 @@ A workspace is a saved analysis that collects data from one or more sources and 
 
 | Part | What it is |
 | --- | --- |
-| **Dataset** | One set of rows. Each dataset has exactly one source, chosen when you add it: a query, a script (code), a Business Central report or a Business Central financial report. A workspace can have several datasets. See [Add and manage datasets](workspace-datasets.md). |
+| **Dataset** | One set of rows. Each dataset has one source, chosen when you add it: a query, a script (code), a Business Central report, a Business Central financial report, or an append of other datasets. A workspace can have several datasets. See [Add and manage datasets](workspace-datasets.md). |
 | **Layout columns** | The columns a dataset offers to its views: their titles, formats, totals, calculated columns and what a click on a cell opens. See [Design the layout columns of a dataset](workspace-layout-columns.md). |
 | **View** | A tab that shows one dataset in one of these modes: **List**, **Pivot**, **Graphics**, **KPI**, **Slicer** or **Text**. A workspace can have many views of the same dataset. A workspace can also have one **Sheet** view, a spreadsheet whose formulas read every dataset. See [The Sheet view](workspace-sheet-view.md). |
 | **Pane** | An area of the screen that holds one or more views as tabs. Views can sit side by side or one above the other. |

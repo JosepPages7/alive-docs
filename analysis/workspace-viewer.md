@@ -13,14 +13,14 @@ The viewer opens when you open a workspace from the **ALive Workspaces** page, f
 
 | Part | What it's for |
 | --- | --- |
-| Panes and view tabs | Each tab is a view of one dataset. Choose **+** after the tabs to add a view; with several datasets, you pick which one. |
-| Side panel (right edge) | Three panels: **View** (the mode and its fields), **Filters** and **Calculated**. Choose a button to open its panel and again to close it. Drag the panel's edge to resize it. The panel starts closed in a workspace that has designed views, such as one created from a template, and open in a new blank workspace; after that, each workspace keeps it as you left it. |
+| Panes and view tabs | Each tab is a view of one dataset. Choose **+** after the tabs to add a view; with several datasets, you pick which one. When a page has two or more panes, each pane header has a **Maximize** / **Restore** button (never saved). |
+| Side panel (right edge) | Three panels: **View** (the mode and its fields), **Filters** and **Calculated**. Choose a button to open its panel and again to close it. Drag the panel's edge to resize it. The panel starts closed in a workspace that has designed views, such as one created from a template, and open in a new blank workspace; after that, each workspace keeps it as you left it. While the side panel is closed, the viewer stays in reading mode (you can't drag tabs between panes or rename/rearrange views until you open a side panel). |
 | Buttons at the bottom of the right edge | The **Views** menu, **Refresh** (F5) and **Full screen**. |
 | Page tabs (bottom) | Shown when the workspace has two or more pages. |
 | Filter bar (top) | Shown when page filters exist. See [Filter views and pages](workspace-filters.md). It also shows **Data as of \<date and time\>** when the workspace opened with your scheduled result; **Refresh** runs it with the current data. See [Schedule a workspace to run in the background](workspace-schedule.md). |
 | Details pane | Shows the source rows behind a cell. See [Drill down to source rows and Business Central pages](workspace-drilldown.md). |
 
-A pane shows **Not run yet**, **Running…** or the dataset's error while it has no rows.
+A pane shows **Not run yet**, **Running…** or the dataset's error while it has no rows. In a viewer opened from the Studio, a failed script dataset offers **Edit code…** (and **Fix with AI…** when ALive AI is installed). In an online sandbox without Pro, custom workspaces show an **Evaluation · not licensed** stamp per pane.
 
 ## View modes
 
@@ -38,20 +38,22 @@ Choose the active tab, or right-click any tab:
 | Item | What it does |
 | --- | --- |
 | **Refresh this dataset** | Runs only this view's dataset again. Shown when the workspace has several datasets. |
-| **Rename** / **Duplicate** | Renames or copies the view. You can also double-click the active tab to rename it. |
-| **Panes** / **Pages** | Moves the view to another pane or page. See [Arrange views in panes and pages](workspace-views-and-pages.md). |
+| **Maximize** / **Restore** | Temporarily fills the viewer with this pane (shown when a page has two or more panes; never saved). |
+| **Rename** / **Duplicate** | Renames or copies the view (available while the side panel is open; you can also double-click the active tab to rename it then). |
+| **Panes** / **Pages** | Moves the view to another pane or page (available while the side panel is open). See [Arrange views in panes and pages](workspace-views-and-pages.md). |
 | **Expand all groups** / **Collapse all groups** | For a grouped list. |
 | **Reset this view** | Clears the view's settings: it becomes a plain list of the dataset's layout columns, as designed. |
-| **Export** | **To Excel** or **To CSV**; a chart also **As an image (PNG)**. |
-| **Delete** | Deletes the view. The last view can't be deleted. |
+| **Export** | **To Excel** or **To CSV** (requires Business Central's `EXCEL EXPORT ACTION` permission set); a chart also **As an image (PNG)**. |
+| **Delete** | Deletes the view (available while the side panel is open; the last view can't be deleted). |
 
-The tab menu of a Sheet view offers only **Rename**, **Panes**, **Pages** and **Delete**.
+The tab menu of a Sheet view is shown only while the side panel is open and offers **Rename**, **Panes**, **Pages** and **Delete**.
 
 ## The Views menu
 
 | Item | Who | What it does |
 | --- | --- | --- |
 | **Run options…** | Everyone | Runs the workspace again and asks for its filters first. See [Ask for filters at run](workspace-run-options.md). |
+| **Suggest views…** | Administrators, or users with **ALive Workspaces Suggest Views** + **ALive AI User** (when ALive AI is installed) | Asks ALive AI to propose list, pivot, chart, KPI, and slicer views for a dataset. See [Suggest views](../ai/suggest-views.md). |
 | **Save as default views for all users…** | Administrators, in a viewer opened from the Studio | Saves the current views, panes and pages as everyone's starting point. |
 | **New page** | Everyone | Adds a page with a new view. |
 | **Reset the pane layout** | Administrators, in a viewer opened from the Studio | Puts every view of the page back in one pane. |
@@ -61,7 +63,7 @@ Your changes to views, panes and pages are saved for you automatically.
 
 ## Export
 
-**To Excel** exports the view's values with their number formats, so Excel can calculate with them. **To CSV** exports the text as shown. A **Graphics** or **KPI** view exports the data it shows as a table: its fields, filters and Top / Bottom limits, one row per member. A **Graphics** view also exports **As an image (PNG)**. **Slicer**, **Text** and **Sheet** views have no export. The Details pane has its own **Export**.
+**To Excel** and **To CSV** require Business Central's **`EXCEL EXPORT ACTION`** permission set. **To Excel** exports the view's values with their number formats, so Excel can calculate with them. **To CSV** exports the text as shown. A **Graphics** or **KPI** view exports the data it shows as a table: its fields, filters and Top / Bottom limits, one row per member. A **Graphics** view also exports **As an image (PNG)**. **Slicer**, **Text** and **Sheet** views have no export. The Details pane has its own **Export**. In an online sandbox without Pro, custom workspace exports include an evaluation note.
 
 ## Status bar
 
@@ -72,13 +74,14 @@ When the designer turned on **Show the status bar** in the workspace settings, a
 | Key | Action |
 | --- | --- |
 | F5 | Refresh. |
-| Esc | Closes the viewer, unless a field, a dialog or a menu has the focus. |
+| Esc | Restores a maximized Details pane or maximized view pane first; otherwise closes the viewer (unless a field, dialog, or menu has the focus). |
 
 ## On a phone
 
 On a phone, or in any narrow window, the viewer adapts:
 
 - Each page shows its views in one pane, one view at a time. Choose a view's tab to switch. The panes you set up on a wider screen come back there.
+- Sheet views are desktop-only and show a message to open the workspace on a wider screen.
 - The side panel opens over the views. Choose the arrow at its top to close it.
 - Touch and hold a pivot value, a group row, a chart mark or a KPI tile to open its menu, as a right-click does on a computer.
 

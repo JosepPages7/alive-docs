@@ -1,6 +1,41 @@
-title: ALive for Business Central
-description: Help for the ALive apps for Microsoft Dynamics 365 Business Central - ALive Code, ALive Analysis and ALive AI.
+title: ALive Analysis & ALive AI Documentation
+description: Documentation for ALive Analysis and ALive AI for Microsoft Dynamics 365 Business Central.
 plugins:
   - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
 exclude:
   - site
+  - .worktrees
+  - PRODUCT.md
+  - .impeccable
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: "analysis"
+    values:
+      layout: docs
+      section: analysis
+      section_title: ALive Analysis
+  - scope:
+      path: "ai"
+    values:
+      layout: docs
+      section: ai
+      section_title: ALive AI
+  - scope:
+      path: "help"
+    values:
+      layout: docs
+      section: help
+      section_title: Documentation
+  - scope:
+      path: "code"
+    values:
+      layout: code
+      sitemap: false

@@ -12,7 +12,7 @@ A financial report dataset calculates a Business Central financial report, such 
 Financial reports are your company's own, so no starter template can include them. Instead, create a workspace directly from the financial reports you already have, such as your balance sheet and income statement.
 
 1. Open the **ALive Workspace Studio**.
-2. In the **Workspaces** panel, choose **+**, and then choose **From a financial report…**. You can also choose **File** > **From a financial report…**.
+2. In the **Workspaces** panel, choose **+**, and then choose **From a financial report…** (or open a workspace's **…** menu and choose **From a financial report…**).
 3. In the **Pick the financial reports** dialog, turn on **Include** for every financial report you want, and then choose **OK**.
 4. If you included one financial report, the **Financial report options** dialog opens. Set the options, and then choose **OK**. If you included several, each one starts with the options of its financial report in Business Central.
 5. Choose **Save**.
