@@ -13,8 +13,11 @@ Find the message you see, then follow the fix. Parts in square brackets, such as
 |---|---|
 | Add at least one table before running. / The query is empty. Add at least one table before running it. | Add a table with **Add Table**. |
 | Add at least one visible field to the QBE grid before running. / The query has no visible fields. Show at least one field in the QBE grid. | Select **Show** on at least one field. |
-| Join all tables before running: [tables] / Data item [name] has no join. Every table except the first must be joined to a table before it. | Join the listed tables to a table that was added before them. See [Add tables and joins](query-tables-and-joins.md). |
+| Join all tables before running: [tables] / Data item [name] has no join. Join it to a table before it, or use it to scope a FlowFilter of a table after it. | Join the listed table to a table added before it, or use it to scope a FlowFilter of a later table. See [Add tables and joins](query-tables-and-joins.md). |
+| Data item [name] and the tables joined to it are not joined to the rest of the query. Join one of them to a table that is, or remove them. | All tables in a query must form one connected group. Connect the separate group to the rest of the query, or remove it. |
+| No other table is joined to data item [name], the first table of the query. Join a table to it, or remove it. | Connect another table to the first table, or remove the unused first table. |
 | Table [number] of data item [name] does not exist (anymore) or is not a normal table. / Field [number] of data item [name] no longer exists in table [table]. | The table or field was removed from Business Central. Remove it from the query. |
+| Table [number] of data item [name] is not available in ALive Analysis. / Field [name] of data item [name] is not available in ALive Analysis. | The table is marked `Access = Internal` or the field is not `Public`. Hidden tables and fields are unavailable in ALive Analysis; remove them from the query. |
 | You do not have permission to read table [table]. | Your permissions don't allow reading that table. Remove it from the query, or ask an administrator for read access. |
 
 ## Totals and sorting

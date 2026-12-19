@@ -25,7 +25,7 @@ When a run fails, the dialog keeps its previous result. The requests the run sen
 |---|---|
 | The AI model's answer was cut off at its output token limit. Raise Max Output Tokens of the provider on the ALive AI Setup page, or ask for a smaller workspace. | Raise **Max Output Tokens** of the provider in the **Providers** list, or ask for less. The script and views dialogs show the same message without "or ask for a smaller workspace". |
 
-With the Azure OpenAI provider, ALive AI can't tell that an answer was cut off. If its results look incomplete, raise **Max Output Tokens** or set it to 0.
+With the Azure OpenAI provider, truncated tool-call arguments are detected and trigger this message, while cut-off plain-text answers cannot be detected. If plain-text results look incomplete, raise **Max Output Tokens** or set it to 0.
 
 ## The model ran out of requests
 

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if page.title %}{{ page.title }} · {{ page.section_title | default: 'ALive Docs' }}{% else %}{{ site.title }}{% endif %}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  {% seo title=false %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='6' fill='%230e7c86'/%3E%3Crect x='6' y='14' width='3.4' height='6' rx='1' fill='%23fff'/%3E%3Crect x='11.3' y='10' width='3.4' height='10' rx='1' fill='%23fff'/%3E%3Crect x='16.6' y='6' width='3.4' height='14' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ '/assets/fonts/plus-jakarta-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/docs/docs.css' | relative_url }}">
+</head>
+<body class="docs-body" data-search-index="{{ '/assets/docs/search-index.json' | relative_url }}" data-section="{{ page.section | default: 'analysis' }}">
+  <a class="skip-link" href="#doc-content">Skip to content</a>
+
+  {% assign current_section = page.section | default: 'analysis' %}
+  {% if current_section == 'help' %}
+    {% assign nav_key = 'analysis' %}
+  {% else %}
+    {% assign nav_key = current_section %}
+  {% endif %}
+  {% assign nav_groups = site.data.nav[nav_key] %}
+
+  {% assign found_current = false %}
+  {% assign prev_item = nil %}
+  {% assign next_item = nil %}
+  {% assign current_group_title = nil %}
+  {% for group in nav_groups %}
+    {% for item in group.items %}
+      {% if found_current and next_item == nil %}
+        {% assign next_item = item %}
+      {% endif %}
+      {% if item.url == page.url %}
+        {% assign found_current = true %}
+        {% assign current_group_title = group.group %}
+      {% elsif found_current == false %}
+        {% assign prev_item = item %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <button type="button" class="icon-btn mobile-nav-btn" id="mobile-nav-toggle" aria-expanded="false" aria-controls="docs-sidebar" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a class="brand" href="{{ '/' | relative_url }}">
+          <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="currentColor"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          <span class="brand-name">ALive</span>
+          <span class="brand-badge">Docs</span>
+        </a>
+        <nav class="product-tabs" aria-label="Product documentation">
+          <a href="{{ '/analysis/' | relative_url }}" class="{% if current_section == 'analysis' %}is-active{% endif %}"{% if current_section == 'analysis' %} aria-current="true"{% endif %}>ALive Analysis</a>
+          <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}"{% if current_section == 'ai' %} aria-current="true"{% endif %}>ALive AI</a>
+        </nav>
+      </div>
+      <div class="docs-header-right">
+        <button type="button" class="search-trigger" id="search-open" aria-label="Search documentation">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="search-trigger-label">Search docs…</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <a class="header-home-link" href="{{ '/' | relative_url }}">Website</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Documentation navigation">
+      <div class="sidebar-mobile-head">
+        <span class="sidebar-mobile-title">{{ page.section_title | default: 'Documentation' }}</span>
+        <button type="button" class="icon-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-mobile-tabs">
+        <a href="{{ '/analysis/' | relative_url }}" class="{% if current_section == 'analysis' %}is-active{% endif %}">ALive Analysis</a>
+        <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}">ALive AI</a>
+      </div>
+      <nav class="sidebar-nav">
+        {% for group in nav_groups %}
+          {% assign group_has_active = false %}
+          {% for item in group.items %}
+            {% if item.url == page.url %}{% assign group_has_active = true %}{% endif %}
+          {% endfor %}
+          <details class="nav-group" open>
+            <summary class="nav-group-title{% if group_has_active %} has-active{% endif %}">
+              <span>{{ group.group }}</span>
+              <svg class="nav-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <ul class="nav-list">
+              {% for item in group.items %}
+                <li>
+                  <a href="{{ item.url | relative_url }}" class="nav-link{% if item.url == page.url %} is-active{% endif %}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+
+        <div class="sidebar-companion">
+          {% if current_section == 'ai' %}
+            <a class="companion-card" href="{{ '/analysis/' | relative_url }}">
+              <span class="companion-kicker">Core app</span>
+              <span class="companion-title">ALive Analysis docs &rarr;</span>
+            </a>
+          {% else %}
+            <a class="companion-card" href="{{ '/ai/' | relative_url }}">
+              <span class="companion-kicker">Optional add-on</span>
+              <span class="companion-title">ALive AI docs &rarr;</span>
+            </a>
+          {% endif %}
+        </div>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="doc-content">
+      <div class="docs-content-wrap">
+        {% if current_section != 'help' %}
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="{{ '/help/' | relative_url }}">Docs</a></li>
+            <li><a href="{{ page.dir | relative_url }}">{{ page.section_title }}</a></li>
+            {% if current_group_title and page.name != 'index.md' %}
+            <li><span>{{ current_group_title }}</span></li>
+            {% endif %}
+          </ol>
+        </nav>
+        {% endif %}
+
+        <article class="doc-article" id="doc-article">
+          {{ content }}
+        </article>
+
+        {% if current_section != 'help' %}
+        {% if prev_item or next_item %}
+        <nav class="doc-pager" aria-label="Page navigation">
+          {% if prev_item %}
+          <a class="pager-card pager-prev" href="{{ prev_item.url | relative_url }}">
+            <span class="pager-label">&larr; Previous</span>
+            <span class="pager-title">{{ prev_item.title }}</span>
+          </a>
+          {% else %}
+          <div></div>
+          {% endif %}
+          {% if next_item %}
+          <a class="pager-card pager-next" href="{{ next_item.url | relative_url }}">
+            <span class="pager-label">Next &rarr;</span>
+            <span class="pager-title">{{ next_item.title }}</span>
+          </a>
+          {% endif %}
+        </nav>
+        {% endif %}
+        {% endif %}
+
+        <footer class="docs-footer">
+          <span>ALive Analysis &amp; ALive AI for Microsoft Dynamics 365 Business Central</span>
+          <span class="docs-footer-links">
+            <a href="{{ '/' | relative_url }}">Website</a>
+            <a href="{{ '/help/' | relative_url }}">Docs hub</a>
+            <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+          </span>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="docs-toc" id="docs-toc" aria-label="On this page" hidden>
+      <div class="toc-inner">
+        <p class="toc-heading">On this page</p>
+        <ul class="toc-list" id="toc-list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <dialog class="search-modal" id="search-modal" aria-label="Search documentation">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg class="ico search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="search-input" placeholder="Search ALive Analysis, Sandboxed AL scripts, and ALive AI…" autocomplete="off" spellcheck="false" aria-label="Search documentation">
+        <button type="button" class="search-esc" id="search-close" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-filters" role="group" aria-label="Filter results by product">
+        <button type="button" class="filter-chip is-active" data-search-filter="all">All</button>
+        <button type="button" class="filter-chip" data-search-filter="analysis">ALive Analysis</button>
+        <button type="button" class="filter-chip" data-search-filter="ai">ALive AI</button>
+      </div>
+      <div class="search-results" id="search-results" role="listbox" aria-label="Search results">
+        <p class="search-empty">Type to search across ALive Analysis, Sandboxed AL scripting, Query Designer, and ALive AI.</p>
+      </div>
+      <div class="search-foot">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> to navigate</span>
+        <span><kbd>Enter</kbd> to open</span>
+        <span><kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="{{ '/assets/docs/docs.js' | relative_url }}" defer></script>
+</body>
+</html>

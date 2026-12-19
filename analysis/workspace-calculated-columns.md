@@ -32,14 +32,15 @@ Useful functions:
 | `iif` | `iif(data.Amount > 1000, "High", "Low")` |
 | `coalesce` | `coalesce(data.Name2, data.Name, "-")` |
 | `isBlank` | `isBlank(data.Email)` |
-| `roundTo` | `roundTo(data.Amount * 1.21, 2)` |
-| `text`, `left`, `right`, `len` | `left(data.No, 3)` |
-| `year`, `quarter`, `month`, `day`, `weekday` | `year(data.PostingDate)` |
-| `dateDiff` | `dateDiff(data.DueDate, data.PostingDate, "days")` |
-| `workDate` | `dateDiff(workDate(), data.DueDate, "days")` uses the Business Central work date. |
+| `roundTo`, `round`, `abs`, `min`, `max` | `roundTo(data.Amount * 1.21, 2)` |
+| `text`, `left`, `right`, `mid`, `len`, `upper`, `lower`, `trim`, `substitute`, `contains` | `left(data.No, 3)` |
+| `filterText` | `filterText(data.Name)` (escapes `&`, `\|`, `..`, `*` for drilldown filters) |
+| `year`, `quarter`, `month`, `day`, `weekday`, `date` | `year(data.PostingDate)` |
+| `dateDiff`, `dateAdd`, `startOf`, `endOf` | `dateDiff(data.DueDate, data.PostingDate, "days")` |
+| `workDate`, `calcDate`, `fiscalYearStart`, `fiscalYearEnd` | `calcDate("<-CM>", workDate())` uses Business Central date formulas and accounting periods. |
 | `formatDate` | `formatDate(data.PostingDate, "dd/MM/yyyy")` |
 
-The usual operators work too: `+ - * / % ^`, comparisons such as `==` and `!=`, and `condition ? a : b`.
+Operators: arithmetic `+ - * / % ^` (or `**`), text concatenation `&` (`+` adds numbers only), comparisons `=` / `==`, `<>` / `!=`, `<`, `<=`, `>`, `>=`, logic `&&`, `||`, `!`, and `condition ? a : b`. Decimal arithmetic is exact, and dividing by zero returns blank rather than an error.
 
 In a query or report dataset, a formula can also read the filters the dataset ran with: `filters.<key>` gives the filter text, and `ranges.<key>.from` and `ranges.<key>.to` give the start and end of a filter that is one range. For example, the end of the run's posting date range lets you calculate days overdue at the end of the period instead of today.
 

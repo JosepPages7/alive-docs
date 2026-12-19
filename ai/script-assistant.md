@@ -13,6 +13,8 @@ The script assistant writes the script of a code dataset from a description, fix
 2. In the **Workspace Code** editor, choose the assistant button (the spark icon, "Write, fix or explain this script with the assistant").
 3. On the **Assistant** menu, choose **Write a script…**, **Fix this script…** or **Explain this script…**. Fix and explain need a script in the editor.
 
+When a script fails at runtime in a viewer opened from the Studio, the viewer's error banner also offers **Fix with AI…** next to **Edit code…**, which opens the editor and launches **Fix this script…** directly with that run error.
+
 ## Write a script
 
 1. In the **Write a script** dialog, describe what the dataset should show: the figures, by what and over which period. Or choose a sample: **Running balance** or **Top 10 and the rest**.
@@ -56,5 +58,6 @@ To fix or explain a script, the **Values** option decides how the script is sent
 
 ## Related information
 
+- [Script language overview](../analysis/script-language.md)
 - [What ALive AI sends to the AI provider](what-alive-ai-sends.md)
 - [Troubleshoot the assistant](troubleshoot-assistant.md)

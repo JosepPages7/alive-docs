@@ -40,7 +40,7 @@ To create the link, do one of the following:
 - Choose **Related** and pick a table under **Scope by**.
 - Drag the FlowFilter onto the matching field of the other table.
 
-The link line is dashed. The fields of the related table are ordinary columns that you can show and filter.
+The link line is dashed. The fields of the related table are ordinary columns that you can show and filter. A table whose only role is scoping a FlowFilter (for example, two **Dimension Value** tables scoping **Global Dimension 1 Filter** and **Global Dimension 2 Filter** on **Customer**) doesn't need a normal join of its own.
 
 Entries with a blank code belong to no related record, so they're missing from the result. To add them, select **+ blank** in the **Show** cell of the linked FlowFilter (Code and Text FlowFilters only). They come last, under blank columns of the related table.
 

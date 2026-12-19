@@ -91,11 +91,11 @@ The causes of `#REF!`, `#VALUE!` and `#NUM!` are also listed in a note over the 
 - A workspace with a Sheet view runs all its datasets, because its formulas can read any of them.
 - The Sheet view needs a larger add-in, so a workspace with one takes longer to open than one without. If you see **This sheet opens in the sheet viewer: close the workspace and open it again.**, close the workspace and open it again.
 - On a phone, or in any narrow window, the Sheet view shows **Open this workspace on a wider screen to use its sheet.** instead of the spreadsheet.
-- The tab menu of a Sheet view offers **Rename**, **Panes**, **Pages** and **Delete**. It has no export.
-- A cell's text isn't translated. The labels you write show as written for every user.
+- The tab menu of a Sheet view (**Rename**, **Panes**, **Pages**, and **Delete**) is available when the side panel is open. It has no export.
+- Worksheet tab names and typed cell labels can be translated in the workspace's **Translations…** dialog under **Sheet of \<view\>** (formula cells, rich text, comments, numbers, and tab names referenced by a formula are left as written). See [Manage workspaces](workspace-manage.md).
 
 ## Related information
 
-- [Starter templates](workspace-templates.md): **Financial ratios** and **Sales scorecard** include a Sheet view.
+- [Starter templates](workspace-templates.md): **Financial ratios**, **Sales scorecard**, and **Working capital** include a Sheet view.
 - [Arrange views in panes and pages](workspace-views-and-pages.md)
 - [Use the workspace viewer](workspace-viewer.md)

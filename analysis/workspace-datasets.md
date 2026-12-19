@@ -47,8 +47,9 @@ Open the dataset's **⋯** menu (Dataset actions), or right-click the dataset:
 | **Output** | Code datasets. The script output this dataset shows. Pick it in the list of the names the script passes to `Dataset.SetOutput`. **(default)** means the rows the script adds before it chooses any output. |
 | **Let users add calculated columns** | Lets users of the viewer add their own calculated columns to the views of this dataset. |
 | **Rows in the first message** | How many rows reach the viewer in the first batch. Each next batch doubles, up to 20,000 rows. |
-| **Rows read to discover the columns** | Query and code datasets. How many rows the Studio reads when it discovers the dataset's columns. |
-| **Max rows (0 = all)** | The most rows a run reads. 0 means no limit. |
+| **Rows read to discover the columns** | Code datasets (and shown for query datasets, which discover columns without scanning rows). How many rows the Studio reads when discovering columns. |
+| **Max rows** | The most rows a full run reads (defaults to 1,000,000). Leave blank for no limit. |
+| **Only read committed entries** | Query datasets (under **Advanced**). Leaves out uncommitted rows from an in-progress posting—safer for scheduled snapshots, though slower when a query looks up another table per row. |
 
 A financial report dataset has its switch, **Ask for these options at run**, in its **Financial report options** dialog (the pencil) instead. See [Financial report datasets](workspace-financial-report-dataset.md).
 

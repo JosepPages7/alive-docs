@@ -1,0 +1,166 @@
+analysis:
+  - group: Get started
+    items:
+      - title: ALive Analysis
+        url: /analysis/
+      - title: ALive Analysis overview
+        url: /analysis/alive-analysis-overview.html
+      - title: ALive Workspaces page
+        url: /analysis/alive-workspaces-page.html
+      - title: Permissions & sharing
+        url: /analysis/workspace-permissions.html
+
+  - group: Use a workspace
+    items:
+      - title: ALive Workspaces overview
+        url: /analysis/workspaces-overview.html
+      - title: Workspace viewer
+        url: /analysis/workspace-viewer.html
+      - title: Panes and pages
+        url: /analysis/workspace-views-and-pages.html
+      - title: List and pivot views
+        url: /analysis/workspace-list-and-pivot.html
+      - title: Chart, KPI & slicer views
+        url: /analysis/workspace-charts-kpis-slicers.html
+      - title: The Sheet view
+        url: /analysis/workspace-sheet-view.html
+      - title: Filter views and pages
+        url: /analysis/workspace-filters.html
+      - title: Drill down & BC pages
+        url: /analysis/workspace-drilldown.html
+      - title: Ask for filters at run
+        url: /analysis/workspace-run-options.html
+      - title: Open from a card or list
+        url: /analysis/workspace-open-in-context.html
+      - title: Scheduled runs
+        url: /analysis/workspace-schedule.html
+
+  - group: Design a workspace
+    items:
+      - title: Workspace Studio
+        url: /analysis/workspace-studio.html
+      - title: Starter templates (46)
+        url: /analysis/workspace-templates.html
+      - title: Add and manage datasets
+        url: /analysis/workspace-datasets.html
+      - title: Query datasets
+        url: /analysis/workspace-query-dataset.html
+      - title: Report datasets
+        url: /analysis/workspace-report-dataset.html
+      - title: Financial report datasets
+        url: /analysis/workspace-financial-report-dataset.html
+      - title: Append datasets
+        url: /analysis/workspace-append-dataset.html
+      - title: Layout columns
+        url: /analysis/workspace-layout-columns.html
+      - title: Calculated columns
+        url: /analysis/workspace-calculated-columns.html
+      - title: Manage & translate workspaces
+        url: /analysis/workspace-manage.html
+
+  - group: Scripting (Sandboxed AL)
+    items:
+      - title: Code datasets (scripts)
+        url: /analysis/workspace-script-dataset.html
+      - title: Script language overview
+        url: /analysis/script-language.html
+      - title: Script language reference
+        url: /analysis/script-reference.html
+      - title: Request pages & saved values
+        url: /analysis/script-request-pages.html
+      - title: Troubleshoot scripts
+        url: /analysis/script-troubleshooting.html
+
+  - group: Query Designer
+    items:
+      - title: Build a query
+        url: /analysis/query-designer.html
+      - title: Tables and joins
+        url: /analysis/query-tables-and-joins.html
+      - title: Fields, filters & sorting
+        url: /analysis/query-fields-and-filters.html
+      - title: Group and total rows
+        url: /analysis/query-totals.html
+      - title: FlowFields & FlowFilters
+        url: /analysis/query-flowfilters.html
+      - title: Dimension columns
+        url: /analysis/query-dimension-columns.html
+      - title: Multi-company queries
+        url: /analysis/query-multi-company.html
+      - title: Run & work with results
+        url: /analysis/query-run-and-results.html
+      - title: Query Advisor tips
+        url: /analysis/query-advisor.html
+
+  - group: Troubleshooting
+    items:
+      - title: Opening & saving workspaces
+        url: /analysis/workspace-troubleshooting-access.html
+      - title: Running workspaces
+        url: /analysis/workspace-troubleshooting-run.html
+      - title: Reports & financial reports
+        url: /analysis/workspace-troubleshooting-reports.html
+      - title: Query Designer
+        url: /analysis/query-troubleshooting.html
+      - title: Query run errors
+        url: /analysis/query-run-errors.html
+
+ai:
+  - group: Get started
+    items:
+      - title: ALive AI
+        url: /ai/
+      - title: ALive AI overview
+        url: /ai/alive-ai-overview.html
+      - title: What ALive AI sends
+        url: /ai/what-alive-ai-sends.html
+      - title: Set up ALive AI
+        url: /ai/set-up-alive-ai.html
+      - title: The provider notice
+        url: /ai/provider-notice.html
+
+  - group: AI providers
+    items:
+      - title: Supported providers
+        url: /ai/providers.html
+      - title: Anthropic
+        url: /ai/provider-anthropic.html
+      - title: OpenAI
+        url: /ai/provider-openai.html
+      - title: Azure OpenAI
+        url: /ai/provider-azure-openai.html
+      - title: Google Gemini
+        url: /ai/provider-gemini.html
+      - title: Mistral
+        url: /ai/provider-mistral.html
+      - title: OpenAI-compatible
+        url: /ai/provider-openai-compatible.html
+
+  - group: Administration
+    items:
+      - title: Usage caps & request log
+        url: /ai/caps-and-request-log.html
+      - title: ALive AI permissions
+        url: /ai/permissions.html
+
+  - group: Use the assistant
+    items:
+      - title: Describe a workspace
+        url: /ai/describe-a-workspace.html
+      - title: Improve or explain a workspace
+        url: /ai/improve-or-explain-a-workspace.html
+      - title: Write, fix or explain a script
+        url: /ai/script-assistant.html
+      - title: Suggest views
+        url: /ai/suggest-views.html
+
+  - group: Troubleshooting
+    items:
+      - title: Setup issues
+        url: /ai/troubleshoot-setup.html
+      - title: AI provider errors
+        url: /ai/troubleshoot-provider-errors.html
+      - title: Assistant issues
+        url: /ai/troubleshoot-assistant.html
+      - title: Unfinished AI answers
+        url: /ai/troubleshoot-unfinished-answers.html

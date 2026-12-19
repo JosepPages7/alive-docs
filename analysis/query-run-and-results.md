@@ -17,6 +17,8 @@ Run a query from the Query Designer to see its rows in the Results view, then sw
 
 Open the menu next to **Run** and pick a value under **Rows to load**: 1,000, 5,000 (the default), 20,000 or 100,000. The limit is the maximum number of rows a run loads. With **Totals** on, it's the maximum number of groups.
 
+In an online production environment on the **Free** plan, Query Designer runs are capped at a **1,000-row preview** (**First 1,000 rows: a preview. The ALive Pro plan loads them all.** / **First 1,000 groups: a preview. The ALive Pro plan loads them all.**). Full runs require the **ALive Pro** plan.
+
 ## Read the status
 
 The status in the toolbar shows the progress and the outcome of the run:

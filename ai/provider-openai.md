@@ -31,7 +31,7 @@ The **OpenAI** provider sends ALive AI's requests to OpenAI's models through the
 ## Things to know
 
 - With the endpoint `https://api.openai.com/v1`, the notice links to OpenAI's enterprise privacy page (`https://openai.com/enterprise-privacy/`). Your organization's agreement with OpenAI governs what OpenAI does with the requests.
-- The **OpenAI** row works with any endpoint that speaks the same API. With another endpoint, the notice says that the requests go to the server at that endpoint, under the terms of whoever runs it. To keep OpenAI set up next to another service, use one of the **OpenAI-compatible** rows for the other service instead. To learn more, see [Use an OpenAI-compatible service or your own model](provider-openai-compatible.md).
+- The **OpenAI** row works with any endpoint that speaks the same API except `*.openai.azure.com` (which must use the **Azure OpenAI** provider). With another endpoint, the notice says that the requests go to the server at that endpoint, under the terms of whoever runs it. To keep OpenAI set up next to another service, use one of the **OpenAI-compatible** rows for the other service instead. To learn more, see [Use an OpenAI-compatible service or your own model](provider-openai-compatible.md).
 - If an answer is cut off at the output token limit, the assistant stops with a message that asks you to raise **Max Output Tokens**.
 
 ## Related information

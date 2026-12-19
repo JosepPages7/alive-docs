@@ -5,3 +5,4 @@ site/clips/*/.hyperframes/
 site/clips/*/node_modules/
 site/clips/*/AGENTS.md
 site/clips/*/CLAUDE.md
+.worktrees/

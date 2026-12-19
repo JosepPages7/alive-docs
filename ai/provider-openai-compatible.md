@@ -25,7 +25,7 @@ Two rows let you keep two such services set up next to the others, and switch be
    | **Model** | The service's model name. |
    | **Max Output Tokens** | 0 leaves the limit to the service. |
 
-3. Choose **Set Key** and enter the service's key. ALive AI sends it as a bearer token (for an Azure OpenAI address, in the `api-key` header).
+3. Choose **Set Key** and enter the service's key. ALive AI sends it as a bearer token (for Azure AI Foundry endpoints under `*.cognitiveservices.azure.com` or `*.services.ai.azure.com`, in the `api-key` header).
 4. In the **Provider** field, choose the row you filled in.
 5. Turn on **Enabled**, read the provider notice, and choose **Agree**. The notice says that the requests go to the server at this endpoint, under the terms of whoever runs it. Check those terms before you agree.
 6. Choose **Test Connection**.
@@ -38,9 +38,9 @@ Two rows let you keep two such services set up next to the others, and switch be
 | xAI | `https://api.x.ai/v1` |
 | Groq | `https://api.groq.com/openai/v1` |
 | OpenRouter (one key, many models) | `https://openrouter.ai/api/v1` |
-| Your Azure OpenAI resource, directly | `https://RESOURCE.openai.azure.com/openai/v1` (model = the deployment name) |
+| Azure AI Foundry | `https://RESOURCE.services.ai.azure.com/models` or `https://RESOURCE.cognitiveservices.azure.com/openai/v1` |
 
-A service with its own, different API can't be connected this way.
+`*.openai.azure.com` endpoints are refused on OpenAI-compatible rows—use the **Azure OpenAI** provider instead so Business Central's AI module handles the request. See [Use Azure OpenAI with ALive AI](provider-azure-openai.md). A service with its own, different API can't be connected this way.
 
 ## Your own model
 

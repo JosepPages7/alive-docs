@@ -13,8 +13,8 @@ You need the **ALive Workspaces Admin** permission set (or SUPER) to open the St
 
 | Part | What it's for |
 | --- | --- |
-| **Workspaces** panel (left) | Lists every workspace. Select one to open it. The open workspace has a **…** button with all its actions (the workspace menu). Right-click another workspace for its actions. |
-| Toolbar | The green **Run** button, the workspace name (a dot means unsaved changes), problem warnings, and full screen. |
+| **Workspaces** panel (left) | Lists every workspace, grouped under foldable headers when any workspace has a **Group**. Select one to open it. When no workspace exists yet, the Studio shows a welcome card pointing to **+**. The open workspace has a **…** button with all its actions; right-click another workspace for its actions. |
+| Toolbar | The green **Run** button, the open workspace's **…** (Workspace actions) button, the workspace name (a dot means unsaved changes), problem warnings, full screen, and **?** (Help). |
 | **Datasets** panel | The datasets of the open workspace. |
 | Layout columns | The columns of the selected dataset. |
 | **Properties** panel (right) | The properties of the selected layout column. |
@@ -42,10 +42,14 @@ Open the workspace menu (**…**) and choose **Settings…**. Choosing **OK** sa
 | --- | --- |
 | **Title** | Shown as the viewer heading and in the **ALive Workspaces** list. Blank means the workspace name is used. |
 | **Description** | Shown next to the title in the **ALive Workspaces** list. |
+| **Group** | Free text (with suggestions from groups already in use) that organizes workspaces into collapsible sections in the **ALive Workspaces** list, the Role Center part, and the Studio's **Workspaces** panel. Blank places the workspace under **Other** once any workspace uses a group. |
 | **Default period at run** | The **Period** the run dialog starts with, such as **This fiscal year**. When set, the dialog opens even when only one dataset asks for dates. Each user's last choice wins. See [Ask for filters at run](workspace-run-options.md). |
 | **Show the status bar (rows, time, statistics)** | Shows a status bar in the viewer with the row counts, the run time and other statistics. Off by default. |
+| **Script statement limit** | Under **Viewer**: the maximum number of statements one run of a Code dataset's script may execute, to stop runaway loops. Leave blank for no limit. |
 | **Open from (card and list)** | One check box per kind of record, such as Customer or Item. When checked, the **ALive Workspaces** action on that card and list opens this workspace filtered to the record. See [Open a workspace from a card or list](workspace-open-in-context.md). |
 | **Snapshot size limit (MB)** | Under **Scheduled runs**: the most one user's scheduled result of this workspace may take, compressed. A larger one fails and the previous one stays. Blank means 50 MB. See [Schedule a workspace to run in the background](workspace-schedule.md). |
+
+When you edit a template workspace's data sources on the Free plan, the Studio shows a plan notice; choose **Restore the template** to revert its data sources back to the shipped template if needed.
 
 ## Unsaved changes
 

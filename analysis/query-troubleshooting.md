@@ -19,7 +19,9 @@ Find the message you see, then follow the fix. Parts in square brackets, such as
 
 | Message | Cause and fix |
 |---|---|
-| This table is not joined yet. Click to pick a related table, or drag one of its fields onto a field of another table. | Every table except the first must be joined. Choose the **!** badge, or drag a field onto a field of another table. |
+| This table is not joined yet. Click to pick a related table, or drag one of its fields onto a field of another table. | Every table must be joined to another table or scope a FlowFilter of a later table. Choose the **!** badge, or drag a field onto a field of another table. |
+| [table] and the tables joined to it are not joined to the rest of the query. | All tables in a query must form one connected group. Join one of them to the rest of the query, or remove the disconnected group. |
+| [table] is the outer loop of [child] through a normal join, and only a table that scopes a FlowFilter (∇) may stand without a join of its own. | Join the table to an earlier table, or link it through a FlowFilter instead. |
 | Child and parent must be different tables. | In the **Join** dialog, pick two different tables. |
 | This join would create a cycle. Swap child and parent. | The chosen child is already, directly or through other tables, a parent of the chosen parent. Swap the two tables in the **Join** dialog. |
 | Choose the join fields first. | Fill in at least one **Child field** and **Parent field** pair. |

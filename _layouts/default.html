@@ -1,39 +1,36 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
-  <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-{% seo %}
-    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
-    {% include head-custom.html %}
-  </head>
-  <body>
-    <div class="container-lg px-3 my-5 markdown-body">
-      {% if site.title and site.title != page.title %}
-      <h1><a href="{{ "/help/" | absolute_url }}">{{ site.title }}</a></h1>
-      {% endif %}
-
-      {% comment %} Breadcrumb back to the product's index (primer's default layout + this block) {% endcomment %}
-      {% assign product_dir = page.dir | remove: "/" %}
-      {% assign products = "code:ALive Code|analysis:ALive Analysis|ai:ALive AI" | split: "|" %}
-      {% for entry in products %}
-        {% assign pair = entry | split: ":" %}
-        {% if pair[0] == product_dir and page.name != "index.md" %}
-      <nav aria-label="Breadcrumb"><p><a href="{{ "/help/" | relative_url }}">Home</a> &rsaquo; <a href="{{ page.dir | relative_url }}">{{ pair[1] }}</a></p></nav>
-        {% endif %}
-      {% endfor %}
-
-      {{ content }}
-
-      {% if site.github.private != true and site.github.license %}
-      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
-        This site is open source. {% github_edit_link "Improve this page" %}
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if page.title %}{{ page.title }} · ALive Analysis{% else %}{{ site.title }}{% endif %}</title>
+  {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+  {% seo title=false %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='6' fill='%230e7c86'/%3E%3Crect x='6' y='14' width='3.4' height='6' rx='1' fill='%23fff'/%3E%3Crect x='11.3' y='10' width='3.4' height='10' rx='1' fill='%23fff'/%3E%3Crect x='16.6' y='6' width='3.4' height='14' rx='1' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ '/assets/fonts/plus-jakarta-sans-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/bricolage-grotesque-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/docs/docs.css' | relative_url }}">
+</head>
+<body class="docs-body docs-simple">
+  <header class="docs-header">
+    <div class="docs-header-inner">
+      <div class="docs-header-left">
+        <a class="brand" href="{% if page.lang == 'es' %}{{ '/es/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+          <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="currentColor"/><rect x="6" y="14" width="3.4" height="6" rx="1" fill="#fff"/><rect x="11.3" y="10" width="3.4" height="10" rx="1" fill="#fff"/><rect x="16.6" y="6" width="3.4" height="14" rx="1" fill="#fff"/></svg>
+          <span class="brand-name">ALive Analysis</span>
+        </a>
       </div>
-      {% endif %}
+      <div class="docs-header-right">
+        <a class="header-home-link" href="{{ '/analysis/' | relative_url }}">ALive Analysis Docs</a>
+        <a class="header-home-link" href="{{ '/ai/' | relative_url }}">ALive AI Docs</a>
+      </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
-    <script>anchors.add();</script>
-  </body>
+  </header>
+
+  <main class="docs-simple-main">
+    <article class="doc-article">
+      {{ content }}
+    </article>
+  </main>
+</body>
 </html>

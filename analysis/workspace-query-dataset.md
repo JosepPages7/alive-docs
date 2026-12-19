@@ -36,13 +36,14 @@ A query dataset can open Business Central pages from its cells without any setup
 
 FlowFields, totals and generated date columns don't drill down automatically. You can set any column to open a page of your choice. See [Drill down to source rows and Business Central pages](workspace-drilldown.md).
 
-## Large results
+## Large results and isolation
 
-A query dataset has no row limit by default, and every row travels to the browser. For very large tables:
+A query dataset defaults to **1,000,000** rows (`Max rows`). Clear **Max rows** in the dataset settings for no limit. For very large tables:
 
 - Use totals in the query to group the rows on the server, so fewer rows travel.
-- Set **Max rows (0 = all)** in the dataset settings.
+- Set **Max rows** in the dataset settings to cap the run.
 - Use **Ask at run** filters so users load only what they need.
+- Turn on **Only read committed entries** (under **Advanced** in dataset settings) when you want a query—especially in a scheduled snapshot—to skip uncommitted rows from an in-progress posting.
 
 ## Permissions
 

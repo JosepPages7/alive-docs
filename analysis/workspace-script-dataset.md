@@ -5,7 +5,7 @@ description: How to write the script of a code dataset, the Dataset functions it
 
 # Code datasets (scripts)
 
-A code dataset gets its rows from a script written in the ALive script language, which follows AL syntax: the script reads data and adds the rows the dataset shows.
+A code dataset gets its rows from a script written in ALive's sandboxed AL script language: the script reads Business Central data and adds the rows the dataset shows. For the full syntax, types, built-in functions, and record methods, see [Script language overview](script-language.md) and [Script language reference](script-reference.md).
 
 ## Add a code dataset
 
@@ -21,13 +21,13 @@ The script declares its columns and adds rows with these functions:
 
 | Function | What it does |
 | --- | --- |
-| `Dataset.AddColumn(Name, Caption, Type [, Aggregation])` | Declares a column before the first row. Type is Text, Number, Boolean, Date, DateTime or Time. Aggregation is sum, avg, min, max, count or blank. |
+| `Dataset.AddColumn(Name, Caption, Type [, Aggregation])` | Declares a column before the first row. `Type` is `Text`, `Number`, `Boolean`, `Date`, `DateTime`, or `Time` (aliases such as `Code`, `Decimal`, `Integer`, `BigInteger`, and `Bool` are accepted). `Aggregation` is `sum`, `avg`, `min`, `max`, `count`, or blank (`sum` and `avg` need a `Number` column). |
 | `Dataset.AddRow(Value1, …)` | Adds a row with one value per declared column. |
-| `Dataset.SetValue(Column, Value)` and `Dataset.NextRow()` | Fill a row column by column, then add it. |
-| `Dataset.RowCount()` | The rows added so far. |
-| `Dataset.IsPreview()` | True while the Studio discovers the columns, so the script can skip slow work. |
-| `Dataset.SetOutput(Name)` | Sends the next columns and rows to another output. See below. |
-| `Dataset.Context()` / `Dataset.ContextTable()` | The record filter and table number when the workspace opens from a card or list. See [Open a workspace from a card or list](workspace-open-in-context.md). |
+| `Dataset.SetValue(Column, Value)` and `Dataset.NextRow()` | Fill a row column by column (using the column's internal `Name`, not its caption), then add it. |
+| `Dataset.RowCount()` | The rows added so far to the current output. |
+| `Dataset.IsPreview()` | `true` while the Studio discovers the columns, so the script can exit right after declaring its columns and skip slow work. |
+| `Dataset.SetOutput(Name)` | Sends the next columns and rows to another named output. See below. |
+| `Dataset.Context()` / `Dataset.ContextTable()` | The record filter expression (apply with `SetFilter`, not `SetRange`) and table number (compare with `Database::Customer`, etc.) when the workspace opens from a card or list. See [Open a workspace from a card or list](workspace-open-in-context.md). |
 
 ## What a workspace script can't do
 
@@ -38,13 +38,17 @@ Workspace scripts run in a sandbox, with the permissions of the user who runs th
 - Run codeunits or reports, open pages (`Page.Run`, `Page.RunModal`), or use codeunit variables.
 - Use `Sleep`.
 
-A script that tries gets an error that starts with **SandboxViolation:** or says the statement **is not allowed in sandboxed scripts**.
+A script that tries gets a compile error or a runtime error starting with **SandboxViolation:**. Hidden tables (`Access = Internal`) and non-public fields are also unavailable in ALive Analysis, even as temporary records. You can cap runaway loops with **Script statement limit** in **Workspace settings**. See [Script language overview](script-language.md) and [Troubleshoot scripts](script-troubleshooting.md).
 
 ## Filters at run
 
-A script can declare a `requestpage`. Users fill it in when they run the workspace, and their answers are saved for them. **Refresh** reuses the last answers.
+A script can declare a `requestpage` at the top of the script. Users fill it in when they run the workspace, and their answers are saved per user and company when `SaveValues = true`. **Refresh** reuses the last answers.
 
-When the run dialog asks for a **Period**, it reaches the request page fields bound to these variables: `DateFilter` (Text or Code) gets the date filter, and `StartDate` and `EndDate` (Date) get the first and last date. Dimension filters reach `GlobalDim1Filter`, `GlobalDim2Filter` and `ShortcutDim3Filter` to `ShortcutDim8Filter`. See [Ask for filters at run](workspace-run-options.md).
+When the run dialog asks for a **Period** or **Dimensions**, it binds to request page fields on `DateFilter` (Text or Code), `StartDate` / `EndDate` (Date), `GlobalDim1Filter`, `GlobalDim2Filter`, and `ShortcutDim3Filter` through `ShortcutDim8Filter`. See [Request pages and saved values](script-request-pages.md) and [Ask for filters at run](workspace-run-options.md).
+
+## Translating script texts
+
+A workspace's **Translations…** dialog can translate a script's request page captions, `Message`/`Error`/`Confirm`/`StrMenu` texts, and output text column values. See [Manage workspaces](workspace-manage.md).
 
 ## Several datasets from one script
 
@@ -109,9 +113,13 @@ If the script doesn't write an output a dataset takes, the run fails. See [Troub
 
 ## With the ALive AI app
 
-If the ALive AI app is installed and enabled, the code editor has an **Assistant** menu: **Write a script…**, **Fix this script…** and **Explain this script…**.
+If the ALive AI app is installed and enabled, the code editor has an **Assistant** menu: **Write a script…**, **Fix this script…** and **Explain this script…**. When a script fails while running a workspace from the Studio, the viewer's error banner also offers **Fix with AI…**.
 
 ## Related information
 
+- [Script language overview](script-language.md)
+- [Script language reference](script-reference.md)
+- [Request pages and saved values](script-request-pages.md)
+- [Troubleshoot scripts](script-troubleshooting.md)
 - [Add and manage datasets](workspace-datasets.md)
 - [Troubleshoot running workspaces](workspace-troubleshooting-run.md)

@@ -18,9 +18,11 @@ Access to ALive Workspaces has two levels: administrators design and share works
 | Share workspaces (**Permissions…**) | Yes | No |
 | Save default views for all users | Yes, from a viewer opened in the Studio | No |
 | Change their own views, filters and calculated columns | Yes | Yes |
-| Export a view to Excel or CSV | Yes | Yes |
+| Export a view to Excel or CSV | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) |
+| Schedule workspaces in the background | Yes | With **ALive Workspaces Scheduler** |
+| Suggest views in the viewer (with ALive AI) | Yes | With **ALive Workspaces Suggest Views** and **ALive AI User** |
 
-Both permission sets include what ALive Analysis itself needs to run all four kinds of datasets, including scripts. Access to the business data comes from the user's other permission sets.
+Both base permission sets include what ALive Analysis itself needs to run every kind of dataset, including scripts. Access to the business data comes from the user's other permission sets.
 
 ## Share a workspace
 
@@ -49,7 +51,7 @@ Users find their workspaces on the **ALive Workspaces** page, which lists only w
 
 ## Data permissions still apply
 
-Sharing a workspace doesn't give access to data. Each user sees only what their own Business Central permissions allow: queries respect read permissions and security filters, scripts run with the user's permissions, and a report or financial report runs with the user's own rights to it and its tables.
+Sharing a workspace doesn't give access to data. Each user sees only what their own Business Central permissions allow: queries respect read permissions and security filters, scripts run with the user's permissions, and a report or financial report runs with the user's own rights to it and its tables. Tables and fields marked `Access = Internal` by an extension are never offered or read in ALive Analysis.
 
 Sharing controls which workspaces a user can see and run. It doesn't hide workspace designs at the database level: the **ALive Workspaces User** permission set can read every workspace definition.
 

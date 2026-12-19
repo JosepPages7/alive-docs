@@ -42,7 +42,7 @@ On a Date or DateTime field, the date picker in the **Filter** cell writes a Bus
 | Current + prior year | `<-CY-1Y>..<CY>` |
 | Last 3 years | `<-CY-2Y>..<CY>` |
 | Current month | `<-CM>..<CM>` |
-| Prior month | `<-CM-1M>..<CM-1M>` |
+| Prior month | `<-CM-1M>..<-CM-1D>` |
 | Year to date | `<-CY>..<0D>` |
 
 The formulas are calculated from the work date. When the company's accounting periods aren't plain calendar months, the picker also has a **Fiscal (Accounting Periods)** group: **Current fiscal year** `<-FY>..<FY>`, **Prior fiscal year**, **Fiscal year to date**, **Current accounting period** `<-FP>..<FP>` and **Prior accounting period**. FY and FP work only in ALive queries, not in Business Central's own filters.

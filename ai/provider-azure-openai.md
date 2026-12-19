@@ -32,12 +32,12 @@ The **Azure OpenAI** provider sends ALive AI's requests to your own Azure OpenAI
 
 - Business Central itself sends the request, through its Azure OpenAI module, under the **ALive Workspace Assistant** capability. If the module refuses the request, its message is shown as the error.
 - Azure OpenAI doesn't return token counts to the module, so the tokens in the request log, **Tokens This Month** and the token cap are estimates.
-- ALive AI can't tell when an answer was cut off at the output token limit. If answers look incomplete, set **Max Output Tokens** to 0 or raise it.
+- Plain-text answers cut off at the output token limit cannot be detected by the module, though truncated tool-call arguments are detected and reported. If plain-text answers look incomplete, set **Max Output Tokens** to 0 or raise it.
 - The notice links to Microsoft's page on data, privacy and security for Azure OpenAI (`https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy`).
 
-## Use the resource's v1 address instead
+## Azure OpenAI endpoints must use this provider
 
-You can also reach your resource through its OpenAI-compatible address, `https://RESOURCE.openai.azure.com/openai/v1`, with an **OpenAI-compatible** row. Then the request doesn't go through Business Central's module: enter the v1 address as the endpoint, the deployment name as the model, and the resource's key. To learn more, see [Use an OpenAI-compatible service or your own model](provider-openai-compatible.md).
+ALive AI accepts `*.openai.azure.com` endpoints **only** on the **Azure OpenAI** row, so requests always go through Business Central's AI module and honor your environment's Copilot data movement setting. Entering a `*.openai.azure.com` address on an OpenAI or OpenAI-compatible row is refused. (Azure AI Foundry endpoints under `*.cognitiveservices.azure.com` or `*.services.ai.azure.com` can be configured on an [OpenAI-compatible](provider-openai-compatible.md) row.)
 
 ## Related information
 

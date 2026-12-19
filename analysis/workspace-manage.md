@@ -7,7 +7,7 @@ description: How to rename, copy, delete, export, import and translate workspace
 
 Workspace administrators rename, copy, delete, export, import and translate workspaces from the **Workspaces** panel of the **ALive Workspace Studio**.
 
-The actions are on the workspace menu: the **…** button of the open workspace. Right-click any other workspace for **Rename**, **Delete**, **Permissions…** and **Export…**.
+The actions are on the workspace menu: the **…** button of the open workspace (both in the **Workspaces** panel and next to **Run** in the toolbar). Right-click any other workspace for **Rename**, **Delete**, **Permissions…** and **Export…**.
 
 ## Rename a workspace
 
@@ -47,7 +47,7 @@ The texts you write in a workspace can be shown in each user's Business Central 
 
 1. Choose **Translations…** in the workspace menu.
 2. Choose **Add language** and enter a language code such as **es**, **de** or **fr-CA**. The code **es** also covers regional variants such as es-MX.
-3. Enter the translations of the title, description, dataset names, column titles, and the names of the default views and pages. A blank cell shows the text as written.
+3. Enter the translations of the title, description, group, dataset names, column titles, default view and page names, Text view content, Sheet view tab names and typed cell labels, calculated and script text column values (use **Add value…** for script outputs), script request page captions, and script message/error texts. A blank cell shows the text as written.
 4. Choose **OK**, and then save the workspace.
 
 The workspace name, Business Central's own captions, and users' own views aren't translated.

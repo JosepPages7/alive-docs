@@ -26,7 +26,7 @@ To remove a table, choose the **×** in its header. If the table still has field
 
 ## Join two tables
 
-Every table except the first one must be joined to a table that was added before it. A table that isn't joined yet shows a **!** badge in its header. Choose the badge to pick a related table.
+Every table must belong to one connected group: either joined to a table added before it, or used as a scope-only table on the outer side of a FlowFilter link (for example, two `Dimension Value` boxes each scoping a dimension FlowFilter on `Customer`). A table that isn't connected yet shows a **!** badge in its header. Choose the badge to pick a related table.
 
 There are three ways to create a join:
 
