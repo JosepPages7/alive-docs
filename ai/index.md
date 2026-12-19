@@ -5,7 +5,10 @@ description: Help for ALive AI, the AI assistant that designs ALive Analysis wor
 
 # ALive AI
 
-ALive AI is an AI assistant for ALive Analysis workspaces in Business Central. It sends only metadata to the AI provider you choose, never record values.
+ALive AI is a separate, optional add-on extension for ALive Analysis in Business Central. Without installing it, ALive Analysis works on its own and never contacts any AI service.
+
+> [!NOTE]
+> When installed, ALive AI sends schema metadata only (table and field definitions, never record values) to the AI provider your administrator chooses.
 
 ## Get started
 

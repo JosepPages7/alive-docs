@@ -53,7 +53,7 @@
         </a>
         <nav class="product-tabs" aria-label="Product documentation">
           <a href="{{ '/analysis/' | relative_url }}" class="{% if current_section == 'analysis' %}is-active{% endif %}"{% if current_section == 'analysis' %} aria-current="true"{% endif %}>ALive Analysis</a>
-          <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}"{% if current_section == 'ai' %} aria-current="true"{% endif %}>ALive AI</a>
+          <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}"{% if current_section == 'ai' %} aria-current="true"{% endif %}>ALive AI <span class="tab-tag">Optional</span></a>
         </nav>
       </div>
       <div class="docs-header-right">
@@ -79,7 +79,7 @@
       </div>
       <div class="sidebar-mobile-tabs">
         <a href="{{ '/analysis/' | relative_url }}" class="{% if current_section == 'analysis' %}is-active{% endif %}">ALive Analysis</a>
-        <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}">ALive AI</a>
+        <a href="{{ '/ai/' | relative_url }}" class="{% if current_section == 'ai' %}is-active{% endif %}">ALive AI <span class="tab-tag">Optional</span></a>
       </div>
       <nav class="sidebar-nav">
         {% for group in nav_groups %}
@@ -124,7 +124,7 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
           <ol>
             <li><a href="{{ '/help/' | relative_url }}">Docs</a></li>
-            <li><a href="{{ page.dir | relative_url }}">{{ page.section_title }}</a></li>
+            <li><a href="{{ page.dir | relative_url }}">{{ page.section_title }}</a>{% if current_section == 'ai' %} <span class="crumb-tag">Optional add-on</span>{% endif %}</li>
             {% if current_group_title and page.name != 'index.md' %}
             <li><span>{{ current_group_title }}</span></li>
             {% endif %}
