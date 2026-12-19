@@ -40,7 +40,7 @@ Two rows let you keep two such services set up next to the others, and switch be
 | OpenRouter (one key, many models) | `https://openrouter.ai/api/v1` |
 | Azure AI Foundry | `https://RESOURCE.services.ai.azure.com/models` or `https://RESOURCE.cognitiveservices.azure.com/openai/v1` |
 
-`*.openai.azure.com` endpoints are refused on OpenAI-compatible rows—use the **Azure OpenAI** provider instead so Business Central's AI module handles the request. See [Use Azure OpenAI with ALive AI](provider-azure-openai.md). A service with its own, different API can't be connected this way.
+`*.openai.azure.com` endpoints are refused on OpenAI-compatible rows. Use the **Azure OpenAI** provider instead so Business Central's AI module handles the request. See [Use Azure OpenAI with ALive AI](provider-azure-openai.md). A service with its own, different API can't be connected this way.
 
 ## Your own model
 

@@ -5,7 +5,7 @@ description: How administrators and authorized workspace users get list, pivot, 
 
 # Suggest views
 
-**Suggest views** proposes lists, pivot tables, charts, KPI tiles, and slicers—arranged in panes—for one dataset of a workspace, from the dataset's columns, never from its rows.
+**Suggest views** proposes lists, pivot tables, charts, KPI tiles, and slicers, arranged in panes, for one dataset of a workspace, from the dataset's columns, never from its rows.
 
 ## Before you start
 
@@ -44,7 +44,7 @@ Only the dataset's column metadata: the column titles, data types, field names, 
 
 ## Limits
 
-- Suggest views proposes **list**, **pivot**, **chart**, **KPI**, and **slicer** (page-scoped) views arranged in panes. Sheet views, Text views, cross-page slicers, and conditional formats aren't part of it. To have the assistant design those, use [Improve or explain a workspace](improve-or-explain-a-workspace.md).
+- Suggest views proposes list, pivot, chart, KPI, and slicer (page-scoped) views arranged in panes. Sheet views, Text views, cross-page slicers, and conditional formats aren't part of it. To have the assistant design those, use [Improve or explain a workspace](improve-or-explain-a-workspace.md).
 - Up to 6 views per suggestion, and up to 10 requests per **Generate**.
 - One dataset at a time.
 

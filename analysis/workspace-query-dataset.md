@@ -43,7 +43,7 @@ A query dataset defaults to **1,000,000** rows (`Max rows`). Clear **Max rows** 
 - Use totals in the query to group the rows on the server, so fewer rows travel.
 - Set **Max rows** in the dataset settings to cap the run.
 - Use **Ask at run** filters so users load only what they need.
-- Turn on **Only read committed entries** (under **Advanced** in dataset settings) when you want a query—especially in a scheduled snapshot—to skip uncommitted rows from an in-progress posting.
+- Turn on **Only read committed entries** (under **Advanced** in dataset settings) when you want a query, especially in a scheduled snapshot, to skip uncommitted rows from an in-progress posting.
 
 ## Permissions
 

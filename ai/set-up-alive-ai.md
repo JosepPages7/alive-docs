@@ -5,7 +5,7 @@ description: Step-by-step setup of ALive AI on the ALive AI Setup page, from the
 
 # Set up ALive AI
 
-An ALive AI administrator sets up ALive AI once per environment on the **ALive AI Setup** page—or by running the **Set up ALive AI** guide from Business Central's **Assisted Setup** page.
+An ALive AI administrator sets up ALive AI once per environment on the **ALive AI Setup** page, or by running the **Set up ALive AI** guide from Business Central's **Assisted Setup** page.
 
 ## Before you start
 
