@@ -102,12 +102,11 @@ The new dataset is named after the output and shows a link icon. A second line u
 
 ### How the datasets work together
 
-- **One script.** A dataset that takes an output has no script of its own. Its pencil, **Edit the script of "\<name\>"…**, opens the script of the dataset that owns it.
-- **One run.** The script runs once per run, or per **Refresh**, and feeds every dataset that takes one of its outputs. A script error fails all of them.
-- **One request page.** The datasets share the request page and the saved answers.
-- **Deleting.** Deleting the script's dataset also deletes the datasets that take its outputs. The confirmation names them.
-- **Max rows.** The **Max rows** of the script's dataset caps every output. An output that reaches it keeps its first rows, and the other outputs aren't cut.
-- **Discovering the columns.** When the Studio discovers the columns of one output, the script still runs through the outputs before it. Use `Dataset.IsPreview()` to skip slow work while it does.
+- A dataset that takes an output has no script of its own. Its pencil, **Edit the script of "\<name\>"…**, opens the script of the dataset that owns it.
+- The script runs once per run (or per **Refresh**) and feeds every dataset that takes one of its outputs; a script error fails all of them. The datasets also share one request page and its saved answers.
+- Deleting the script's dataset also deletes the datasets that take its outputs. The confirmation names them.
+- The **Max rows** of the script's dataset caps every output. An output that reaches it keeps its first rows, and the other outputs aren't cut.
+- When the Studio discovers the columns of one output, the script still runs through the outputs before it. Use `Dataset.IsPreview()` to skip slow work while it does.
 
 If the script doesn't write an output a dataset takes, the run fails. See [Troubleshoot running workspaces](workspace-troubleshooting-run.md).
 

@@ -5,9 +5,7 @@ description: The messages ALive AI shows when its setup stops a request or a set
 
 # Troubleshoot ALive AI setup
 
-This article lists the messages ALive AI shows when its setup stops a request, or when a change on the setup page is refused, with their cause and fix.
-
-To see what is missing, open the **ALive AI Setup** page and read the **Status** field. It shows the first problem that stops a request, or "Ready: requests are sent to the chosen provider."
+When ALive AI's setup blocks a request or refuses a setup change, open the **ALive AI Setup** page and read the **Status** field first. It shows the first problem that stops a request, or "Ready: requests are sent to the chosen provider."
 
 ## Nothing is sent
 

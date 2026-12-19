@@ -29,7 +29,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 - An ALive AI administrator who sets it up and agrees to the provider's notice. To learn more, see [Set up ALive AI](set-up-alive-ai.md).
 - The right permission sets. To learn more, see [ALive AI permissions](permissions.md).
 
-## You stay in control
+## Review and control
 
 - Each feature starts only when you ask, and opens a Copilot dialog where you see the result first. You keep it or discard it.
 - A result you keep opens unsaved in the Studio or editor (one undo brings the old script back); in the viewer, kept **Suggest views** are saved only as your own personal views until an administrator chooses **Save as default views for all users…** from a Studio run.

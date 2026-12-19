@@ -5,7 +5,7 @@ description: The messages users and administrators can get when opening, sharing
 
 # Troubleshoot opening and saving workspaces
 
-This page explains the messages about access, opening from records, saving and importing workspaces; in the messages, the parts in angle brackets change.
+Find the message you see, then follow the fix. Parts in angle brackets, such as <name>, are replaced by the names from your workspace.
 
 For messages while a workspace runs, see [Troubleshoot running workspaces](workspace-troubleshooting-run.md).
 

@@ -5,9 +5,7 @@ description: What to do when the AI model of ALive AI answers without a result, 
 
 # Troubleshoot unfinished AI answers
 
-This article explains the messages ALive AI shows when the AI model doesn't finish a workspace, a script, views or an explanation, and what to do.
-
-When a run fails, the dialog keeps its previous result. The requests the run sent stay in the request log and count toward the monthly caps. In the messages, `<n>` is a number of requests or attempts.
+When the AI model stops without finishing a workspace, script, views, or explanation, the dialog keeps its previous result. The requests the run sent stay in the request log and count toward the monthly caps. In the messages below, `<n>` is a number of requests or attempts.
 
 ## The model answered without a result
 
@@ -25,7 +23,7 @@ When a run fails, the dialog keeps its previous result. The requests the run sen
 |---|---|
 | The AI model's answer was cut off at its output token limit. Raise Max Output Tokens of the provider on the ALive AI Setup page, or ask for a smaller workspace. | Raise **Max Output Tokens** of the provider in the **Providers** list, or ask for less. The script and views dialogs show the same message without "or ask for a smaller workspace". |
 
-With the Azure OpenAI provider, truncated tool-call arguments are detected and trigger this message, while cut-off plain-text answers cannot be detected. If plain-text results look incomplete, raise **Max Output Tokens** or set it to 0.
+With the Azure OpenAI provider, Business Central's AI module detects truncated tool-call arguments and triggers this message, but it can't detect cut-off plain-text answers. If plain-text results look incomplete, raise **Max Output Tokens** or set it to 0.
 
 ## The model ran out of requests
 
