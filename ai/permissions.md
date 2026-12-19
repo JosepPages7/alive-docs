@@ -18,7 +18,7 @@ Having write permission on the ALive AI setup is what makes a user an ALive AI a
 
 ## Combining with ALive Analysis roles
 
-- **Designing workspaces and scripts** (**Describe a workspace**, **Improve this workspace**, **Explain this workspace**, **Write / Fix / Explain a script**) requires **ALV Workspace Admin** (ALive Workspaces Admin) alongside **ALV AI User** (or **ALV AI Admin**).
+- Designing workspaces and scripts (**Describe a workspace**, **Improve this workspace**, **Explain this workspace**, **Write / Fix / Explain a script**) requires **ALV Workspace Admin** (ALive Workspaces Admin) alongside **ALV AI User** (or **ALV AI Admin**).
 - **Suggest views…** in the workspace viewer works in any run for:
   - workspace administrators (**ALV Workspace Admin** + **ALV AI User**), or
   - workspace users who hold **ALV Workspace User** (with access to the workspace) + **ALV WS Suggest Views** (ALive Workspaces Suggest Views, assigned directly or through a security group) + **ALV AI User**. Suggested views stay personal to that user.

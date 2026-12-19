@@ -5,9 +5,7 @@ description: The messages ALive AI shows when the AI provider can't be reached o
 
 # Troubleshoot AI provider errors
 
-This article lists the messages ALive AI shows when a request left Business Central but the AI provider didn't answer as expected, with their cause and fix.
-
-Every request that left is in the request log, whether it succeeded or not. Open the **ALive AI Requests** page and the entry to see the **HTTP Status**, the **Error Message** and the **Text Received**. **Test Connection** on the **ALive AI Setup** page is the quickest way to check a fix.
+When a request leaves Business Central and the AI provider doesn't answer as expected, ALive AI still logs it. Open the **ALive AI Requests** page and select the entry to see **HTTP Status**, **Error Message**, and **Text Received**. **Test Connection** on the **ALive AI Setup** page is the quickest way to check a fix.
 
 ## Messages
 

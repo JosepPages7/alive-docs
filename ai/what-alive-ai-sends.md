@@ -46,8 +46,6 @@ The names and definitions of tables, fields and reports are sent, custom ones in
 - For a new design, those of the tables on the **Tables for New Designs** list. To learn more, see [Set up ALive AI](set-up-alive-ai.md#tables-for-new-designs).
 - For a workspace or script you ask the assistant to improve, explain or fix, those it already uses, in the list or not.
 
-Never a record value.
-
 ## Where data goes and is stored
 
 - Requests go over HTTPS only to the provider your administrator chose, under your organization's agreement with it. They may be processed outside your environment's geography.

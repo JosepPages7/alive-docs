@@ -5,7 +5,7 @@ description: The messages that report and financial report datasets can show in 
 
 # Troubleshoot report and financial report datasets
 
-This page explains the messages of report and financial report datasets; in the messages, the parts in angle brackets change.
+Find the message you see, then follow the fix. Parts in angle brackets, such as <name>, are replaced by the names from your workspace.
 
 For other messages while a workspace runs, see [Troubleshoot running workspaces](workspace-troubleshooting-run.md).
 

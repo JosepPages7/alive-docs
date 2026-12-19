@@ -5,7 +5,7 @@ description: Why the assistant's actions might not show in the Workspace Studio,
 
 # Troubleshoot the assistant
 
-This article explains why the assistant's actions might not show, and what the messages you can get before the assistant gives a result mean.
+If the assistant's actions don't show or a message appears before you get a result, check the setup conditions and messages below.
 
 ## The assistant's actions don't show
 
