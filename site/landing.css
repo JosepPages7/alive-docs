@@ -637,6 +637,7 @@ h2 {
   color: var(--ink);
   margin-bottom: 10px;
 }
+.count-up { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
 .sub {
   font-size: var(--fs-body);
   color: var(--muted);

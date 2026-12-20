@@ -1168,6 +1168,37 @@
       if (lastVideoTrigger) lastVideoTrigger.focus();
     });
   }
+
+  // Templates heading: count the leading number up once, the first time it scrolls into view.
+  // The served HTML keeps the final number (no JS, crawlers, reduced motion see it as is).
+  const tplTitle = document.querySelector('#templates h2');
+  const tplMatch = tplTitle && !still.matches && tplTitle.firstChild?.nodeType === 3 && /^\d+/.exec(tplTitle.firstChild.data);
+  if (tplMatch) {
+    const target = +tplMatch[0];
+    const num = document.createElement('span');
+    num.className = 'count-up';
+    num.textContent = tplMatch[0];
+    tplTitle.firstChild.data = tplTitle.firstChild.data.slice(tplMatch[0].length);
+    tplTitle.prepend(num);
+    num.style.minWidth = num.getBoundingClientRect().width + 'px'; // the title never reflows while counting
+    tplTitle.setAttribute('aria-label', tplTitle.textContent);
+    num.textContent = '0';
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now(), ms = 1200;
+      const step = now => {
+        const t = Math.min(1, (now - start) / ms);
+        num.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    // Watch only once the page has loaded and the browser restored the scroll (refresh, #templates link),
+    // so a reader who lands on the section sees the count instead of its end.
+    const watch = () => setTimeout(() => io.observe(tplTitle), 300);
+    if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
+  }
 })();
 </script>
 </body>
