@@ -5,7 +5,7 @@ description: The messages that can appear when a workspace or one of its dataset
 
 # Troubleshoot running workspaces
 
-Find the message you see, then follow the fix. Parts in angle brackets, such as <name>, are replaced by the names from your workspace.
+Find the message you see, then follow the fix. Parts in angle brackets, such as \<name\>, are replaced by the names from your workspace.
 
 When one dataset fails, its views show the error and the other datasets still load. Fix the cause, then choose **Refresh** (F5) or **Refresh this dataset** on the view tab.
 
