@@ -15,7 +15,7 @@ When one dataset fails, its views show the error and the other datasets still lo
 
 Also shown as **This workspace has no dataset yet. Add one in the Workspace Studio.** An administrator adds a dataset. See [Add and manage datasets](workspace-datasets.md).
 
-### The dataset "\<name\>" has no data source yet: design a query, write the code or pick a report or a financial report first.
+### The dataset "\<name\>" has no data source yet: design a query, write the code, type a table or pick a report or a financial report first.
 
 Choose the pencil on the dataset in the Studio and set up its source.
 
@@ -66,6 +66,10 @@ In an online production environment, custom workspaces require the **ALive Pro**
 ## Reports and financial reports
 
 For messages of report and financial report datasets, see [Troubleshoot report and financial report datasets](workspace-troubleshooting-reports.md).
+
+## Typed tables
+
+For messages of typed table datasets, see [Typed table datasets](workspace-typed-table-dataset.md#messages-when-the-workspace-runs).
 
 ## Run dialog
 

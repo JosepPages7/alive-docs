@@ -9,7 +9,7 @@ Help for ALive Analysis and ALive AI for Microsoft Dynamics 365 Business Central
 
 | App | What it does | Start here |
 | --- | --- | --- |
-| ALive Analysis | Interactive workspaces (lists, pivots, charts, KPIs, slicers, and a spreadsheet view) inside Business Central, built from visual queries, read-only AL scripts, Business Central reports, and financial reports. | [ALive Analysis documentation](../analysis/) |
+| ALive Analysis | Interactive workspaces (lists, pivots, charts, KPIs, slicers, and a spreadsheet view) inside Business Central, built from visual queries, read-only AL scripts, Business Central reports, financial reports, and tables you type or paste from Excel. | [ALive Analysis documentation](../analysis/) |
 | ALive AI | An optional AI assistant for ALive Analysis that designs workspaces, writes and fixes scripts, and suggests views. It sends schema metadata only to your chosen AI provider, never record values. | [ALive AI documentation](../ai/) |
 
 ## Quick links

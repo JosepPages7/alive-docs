@@ -17,13 +17,14 @@ In the **ALive Workspace Studio**, choose **Add** in the **Datasets** panel and 
 | **Code dataset** | **Write a script…** | A script that reads data and adds rows. See [Code datasets (scripts)](workspace-script-dataset.md). |
 | **Report dataset** | **Use a report…** | The data of a Business Central report. See [Report datasets](workspace-report-dataset.md). |
 | **Financial report dataset** | **Use a financial report…** | A financial report statement calculated by Business Central. See [Financial report datasets](workspace-financial-report-dataset.md). |
+| **Typed table dataset** | **Type or paste a table…** | Rows you type or paste from Excel, such as targets that aren't in Business Central. See [Typed table datasets](workspace-typed-table-dataset.md). |
 | **Combined dataset** | **Append datasets…** | The rows of two or more other datasets of the workspace, one after the other. See [Append datasets](workspace-append-dataset.md). |
 
 The kind of a dataset can't be changed after you add it. To use another source, add a new dataset.
 
 ## Edit a dataset's source
 
-Choose the pencil on the dataset, or double-click it. Depending on the kind, the pencil is **Edit the query…**, **Edit the code…**, **Report options…**, **Financial report options…** or **Pick the datasets…**. On a dataset that takes an output of another dataset's script, the pencil is **Edit the script of "\<name\>"…** and opens that script.
+Choose the pencil on the dataset, or double-click it. Depending on the kind, the pencil is **Edit the query…**, **Edit the code…**, **Report options…**, **Financial report options…**, **Edit the rows…** or **Pick the datasets…**. On a dataset that takes an output of another dataset's script, the pencil is **Edit the script of "\<name\>"…** and opens that script.
 
 When a source change brings new fields, the Studio offers to add them to the layout: choose **Add columns** or **Not now**. Columns you removed earlier aren't offered again.
 

@@ -47,6 +47,7 @@ The viewer heading names the record, and a chip in the filter bar shows it. If a
 | Report | The report's data items that have a field related to the record are filtered to it, in addition to the report's own filters. |
 | Code (script) | The script reads the record's filter with `Dataset.Context()` and applies it itself. |
 | Financial report | Not filtered: it shows every record. |
+| Typed table | Not filtered: it shows every row. |
 
 For a G/L total account, the filter is the account's totaling range. A heading account has no entries, so no workspace opens for it.
 

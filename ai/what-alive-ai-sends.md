@@ -19,7 +19,7 @@ ALive AI sends the AI provider definitions of your data and the text you type, n
 
 ## What a request never contains
 
-- A record value: no field value, and no row that a query, report or script returns.
+- A record value: no field value, no row that a query, report or script returns, and no row of a typed table.
 - Your user name or the company name. ALive AI doesn't add them.
 - The provider key. It travels only in an HTTP header and is never part of the text sent.
 
@@ -31,7 +31,7 @@ A workspace or script can hold values someone typed in, such as a customer numbe
 
 - Hidden: filter values, the texts and numbers in a script, the values in a calculated column's formula, and dimension codes.
 - Not hidden: date formulas such as `<-CY>..<CY>`, date words such as `WORKDATE`, option and Boolean values, whole numbers from 0 to 100 in scripts and formulas, and the names you gave things (workspace title, dataset, view and page names, column titles).
-- Never sent: report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats, **Sheet** view workbooks (cells and formulas), **Text** view contents, workspace translations, and query diagram geometry.
+- Never sent: the rows of a [typed table dataset](../analysis/workspace-typed-table-dataset.md) (only the names and types of its columns), report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats, **Sheet** view workbooks (cells and formulas), **Text** view contents, workspace translations, and query diagram geometry.
 
 For a script, you can choose **Send as written** in the **Values** option of the dialog. The default is **Hide values**. To learn more, see [Write, fix or explain a script](script-assistant.md).
 

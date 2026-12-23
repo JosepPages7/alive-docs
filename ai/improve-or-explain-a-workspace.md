@@ -30,6 +30,7 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 
 - Only the datasets the assistant changes or adds. The other datasets, with their layouts and views, stay as they are.
 - A changed dataset keeps its layout, settings and views. A report or financial report dataset that keeps the same report keeps its options.
+- The assistant can't create or change a [typed table dataset](../analysis/workspace-typed-table-dataset.md). It sees the names and types of its columns, never its rows.
 - An added dataset runs once a view of the viewer shows it.
 - The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Existing **Sheet** and **Text** views are always preserved as-is, and the assistant can add a new **Sheet** view when you explicitly ask for one (if none exists yet). Review the views before you save: other views the assistant leaves out are removed.
 - The assistant can also remove datasets you no longer need (together with their views and translations), while always keeping at least one dataset and preserving any dataset that another kept append or script-output dataset depends on.

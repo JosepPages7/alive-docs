@@ -33,6 +33,7 @@ description: How to have ALive AI design a new workspace from a description in t
 
 - It prefers queries over the FlowFields of master tables, which Business Central calculates efficiently. It writes a script dataset only when a query can't express what you ask, uses an **Append** dataset to stack compatible datasets when needed, and uses a report or financial report only when you ask for one.
 - Every proposal goes through the same checks as a workspace you design by hand. When a check fails, the model gets the errors and tries again, up to three times.
+- It can't create a [typed table dataset](../analysis/workspace-typed-table-dataset.md). When the analysis needs figures you keep outside Business Central, such as targets, add that dataset yourself in the Workspace Studio.
 - It designs views (lists, pivots, charts, KPIs and slicers) and arranges them on pages. When you explicitly ask for a spreadsheet / Sheet view in your prompt, it can also add one **Sheet** view with `=DATASET.HEADERS` and `=DATASET.ROWS` formulas.
 
 ## Before you save

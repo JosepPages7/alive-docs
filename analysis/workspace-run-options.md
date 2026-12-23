@@ -16,7 +16,7 @@ A workspace can ask users for filters and options each time it runs, such as the
 | Report | **Ask for the report options at run** is on in its dataset settings | The report's request page |
 | Financial report | **Ask for these options at run** is on in its **Financial report options** dialog in the Studio (on for a new dataset) | The **Financial report options** dialog |
 
-A dataset that doesn't ask always runs with the filters and options its designer set.
+A dataset that doesn't ask always runs with the filters and options its designer set. A [typed table dataset](workspace-typed-table-dataset.md) never asks and always runs with all its rows.
 
 ## The Run the workspace dialog
 
