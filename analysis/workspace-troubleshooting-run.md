@@ -9,6 +9,8 @@ Find the message you see, then follow the fix. Parts in angle brackets, such as 
 
 When one dataset fails, its views show the error and the other datasets still load. Fix the cause, then choose **Refresh** (F5) or **Refresh this dataset** on the view tab.
 
+Administrators can look for problems in every saved workspace at once. See [Check all workspaces](workspace-manage.md#check-all-workspaces).
+
 ## The workspace or a dataset isn't ready
 
 ### The workspace has no dataset yet: add one in the Workspace Studio.

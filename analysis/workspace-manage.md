@@ -1,11 +1,11 @@
 ---
 title: Manage workspaces
-description: How to rename, copy, delete, export, import and translate workspaces in the ALive Workspace Studio.
+description: How to rename, copy, delete, export, import, check and translate workspaces in the ALive Workspace Studio.
 ---
 
 # Manage workspaces
 
-Workspace administrators rename, copy, delete, export, import and translate workspaces from the **Workspaces** panel of the **ALive Workspace Studio**.
+Workspace administrators rename, copy, delete, export, import, check and translate workspaces from the **Workspaces** panel of the **ALive Workspace Studio**.
 
 The actions are on the workspace menu: the **…** button of the open workspace (both in the **Workspaces** panel and next to **Run** in the toolbar). Right-click any other workspace for **Rename**, **Delete**, **Permissions…** and **Export…**.
 
@@ -40,6 +40,35 @@ You get a .zip file named after the workspace, or **ALiveWorkspaces** followed b
 3. If a workspace with the same name exists, you're asked whether to overwrite it. With several existing names, choose **Overwrite all**, **Skip existing (import only new)** or **Ask for each**.
 
 A message reports how many workspaces were inserted, modified and skipped. A newly imported workspace has no permissions, so share it before users can run it. An overwritten workspace keeps its permissions, and its users start again from the imported default views.
+
+## Check all workspaces
+
+A workspace can stop working without anyone changing it, for example when an extension is uninstalled or an update removes a field or a report. Check all workspaces at once to find the problems before your users do.
+
+1. Choose **Check all workspaces…** in the workspace menu.
+2. The **Workspaces with problems** list shows each problem with its workspace and dataset. A blank dataset means the problem is in the workspace itself.
+3. To fix a problem, select its line and choose **OK**. The Studio opens that workspace. If you have unsaved changes, you're asked whether to save them first. Save the workspace after the fix.
+
+If nothing is wrong, you see **No problems found. Workspaces checked: \<n\>.** instead of the list.
+
+The check doesn't run the workspaces and doesn't read your business data, so it doesn't need the **ALive Pro** plan. Keep in mind:
+
+- It checks the saved workspaces, without your unsaved changes.
+- It uses the current company and your own permissions. A financial report that exists only in another company is listed as missing.
+- It doesn't find wrong figures, errors that appear only when a workspace runs, or views and calculated columns that use a column that no longer exists.
+
+| Problem | What to do |
+| --- | --- |
+| **Table \<number\> of data item \<name\> does not exist (anymore) or is not a normal table.** **Field \<number\> of data item \<name\> no longer exists in table \<table\>.** | Choose the pencil on the dataset and remove or replace the table or field, or install the missing extension again. For other query messages, see [Query errors](query-run-errors.md). |
+| **Line \<n\>: \<message\>** | The script has an error on that line. Choose the pencil on the dataset and correct it. See [Troubleshoot scripts](script-troubleshooting.md). |
+| **Report \<number\> does not exist or returns no data (a processing-only report).** | Install the missing extension again, or delete the dataset and add one with another report. |
+| **There is no financial report \<name\>.** | It was deleted or renamed, or it exists only in another company. If it's gone, delete the dataset and add one with another financial report. |
+| **The dataset has no query.** **The dataset has no script.** **The dataset has no report.** **The dataset has no financial report.** | The dataset was never set up. Choose its pencil to finish it, or delete the dataset. |
+| **An Append dataset stacks two or more datasets of the workspace (and no other Append dataset).** | Choose the pencil on the dataset and pick at least two datasets. |
+| **The dataset takes an output of dataset "\<dataset\>", which is not a code dataset with its own script.** | The dataset whose script it used is gone. Delete this dataset, or add it again from another code dataset. |
+| Messages about a typed table | See [Typed table datasets](workspace-typed-table-dataset.md#messages-when-the-workspace-runs). |
+| **A workspace has at most one Sheet view.** | Open the workspace and save it. The Studio keeps the first Sheet view. |
+| **The workspace definition is not valid JSON.** | The workspace can't be opened. Delete it, and then import it again or create a new one. |
 
 ## Translate a workspace
 
