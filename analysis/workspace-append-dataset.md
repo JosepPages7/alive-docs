@@ -33,5 +33,6 @@ If one of the appended datasets fails, the append dataset shows the rows of the 
 ## Related information
 
 - [Add and manage datasets](workspace-datasets.md)
+- [Typed table datasets](workspace-typed-table-dataset.md): type or paste targets to stack with actuals.
 - [Chart, KPI and slicer views](workspace-charts-kpis-slicers.md)
 - [Troubleshoot running workspaces](workspace-troubleshooting-run.md)

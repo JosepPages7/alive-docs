@@ -11,7 +11,7 @@ ALive Analysis adds interactive workspaces and a visual query designer to Busine
 
 | Feature | What it does |
 | --- | --- |
-| ALive Workspaces | Analysis dashboards built from one or more datasets. A dataset gets its rows from a query, a script, a Business Central report, a financial report, or an append of other datasets. Users explore the rows as lists, pivots, charts, KPI tiles, slicers, and a spreadsheet view arranged in panes and pages. |
+| ALive Workspaces | Analysis dashboards built from one or more datasets. A dataset gets its rows from a query, a script, a Business Central report, a financial report, a table typed or pasted from Excel, or an append of other datasets. Users explore the rows as lists, pivots, charts, KPI tiles, slicers, and a spreadsheet view arranged in panes and pages. |
 | Query Designer | A visual designer for the queries that feed workspaces. See [Query Designer](query-designer.md). |
 
 ALive Analysis is a standalone Business Central extension. When the optional **ALive AI** extension is also installed, it adds an AI assistant to the Workspace Studio, the script editor, and the workspace viewer. See [ALive AI](../ai/).
@@ -42,7 +42,7 @@ A user who only has a user permission set sees nothing until an administrator sh
 ## Plans
 
 - **Free:** Every user can run all 53 starter templates (including adapting their views, layout, and settings) and preview queries in the Query Designer (first 1,000 rows).
-- **Pro:** Required in online production environments to run your own custom workspaces (custom queries, scripts, reports, financial reports, multi-company queries, and extension tables) and full query runs.
+- **Pro:** Required in online production environments to run your own custom workspaces (custom queries, scripts, reports, financial reports, typed tables, multi-company queries, and extension tables) and full query runs.
 - **Pro + AI:** Adds the optional [ALive AI](../ai/) assistant. Sandboxes are open for evaluation without a paid plan.
 
 ## Your data stays protected

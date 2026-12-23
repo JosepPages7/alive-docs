@@ -49,6 +49,8 @@ analysis:
         url: /analysis/workspace-report-dataset.html
       - title: Financial report datasets
         url: /analysis/workspace-financial-report-dataset.html
+      - title: Typed table datasets
+        url: /analysis/workspace-typed-table-dataset.html
       - title: Append datasets
         url: /analysis/workspace-append-dataset.html
       - title: Layout columns

@@ -36,6 +36,7 @@ ALive Analysis adds workspaces and a visual query designer to Business Central, 
 - [Code datasets (scripts)](workspace-script-dataset.md)
 - [Report datasets](workspace-report-dataset.md)
 - [Financial report datasets](workspace-financial-report-dataset.md)
+- [Typed table datasets](workspace-typed-table-dataset.md): rows you type or paste from Excel, such as targets.
 - [Append datasets](workspace-append-dataset.md)
 - [Design the layout columns of a dataset](workspace-layout-columns.md)
 - [Add calculated columns](workspace-calculated-columns.md)

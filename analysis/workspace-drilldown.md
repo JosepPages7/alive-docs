@@ -34,7 +34,7 @@ What a cell opens depends on its column:
 | **A page…** | A page the designer chose, with filters built from the row. Works for any dataset. |
 | **Nothing** | The designer turned the drilldown off. |
 
-FlowFields, totals, generated date columns, scripts and reports have no automatic drilldown. A multi-company query or financial report has no drilldown, because the rows span companies.
+FlowFields, totals, generated date columns, scripts, reports and typed tables have no automatic drilldown. A multi-company query or financial report has no drilldown, because the rows span companies.
 
 To open another page of the workspace filtered to a cell instead, use **Drill through**. See [Drill through to another page](workspace-views-and-pages.md#drill-through-to-another-page).
 
