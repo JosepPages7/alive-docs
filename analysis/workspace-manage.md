@@ -45,9 +45,9 @@ A message reports how many workspaces were inserted, modified and skipped. A new
 
 A workspace can stop working without anyone changing it, for example when an extension is uninstalled or an update removes a field or a report. Check all workspaces at once to find the problems before your users do.
 
-1. Choose **Check all workspaces…** in the workspace menu.
+1. Choose **Check all workspaces…** in the workspace menu. A window shows which workspace is being checked.
 2. The **Workspaces with problems** list shows each problem with its workspace and dataset. A blank dataset means the problem is in the workspace itself.
-3. To fix a problem, select its line and choose **OK**. The Studio opens that workspace. If you have unsaved changes, you're asked whether to save them first. Save the workspace after the fix.
+3. To fix a problem, select its line and choose **OK**. The Studio opens that workspace and selects the dataset with the problem. If you have unsaved changes, you're asked whether to save them first. Save the workspace after the fix.
 
 If nothing is wrong, you see **No problems found. Workspaces checked: \<n\>.** instead of the list.
 
