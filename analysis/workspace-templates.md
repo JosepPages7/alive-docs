@@ -5,7 +5,7 @@ description: The ready-made workspaces that ship with ALive Analysis, grouped by
 
 # Starter templates
 
-ALive Analysis includes 53 ready-made workspaces, called templates, that you can create in one step and then adapt.
+ALive Analysis includes 55 ready-made workspaces, called templates, that you can create in one step and then adapt.
 
 ## Create a workspace from a template
 
@@ -38,7 +38,7 @@ For a template that reads entries:
 - Run it for a short period. See [Ask for filters at run](workspace-run-options.md).
 - Or schedule it, so it runs in the background and opens at once with that data. You schedule a workspace on the **ALive Workspaces** page, and a scheduled run is personal. See [Schedule a workspace to run in the background](workspace-schedule.md).
 
-Fourteen templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Customer delivery performance**, **Daily sales**, **G/L activity detail**, **Inventory aging**, **Item sales by customer**, **Payment behaviour**, **Project usage and invoicing by type**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 39 are fast.
+Sixteen templates read entries: **Receivables & payables aging**, **Cash flow forecast**, **Customer and vendor ledger detail**, **Customer delivery performance**, **Daily sales**, **G/L activity detail**, **Inventory aging**, **Item sales by customer**, **Payment behaviour**, **Production output and scrap**, **Project usage and invoicing by type**, **Reminders**, **Returns**, **Stock by lot and serial number**, **System health** and **Vendor delivery performance**. The other 39 are fast.
 
 ## The templates
 
@@ -60,6 +60,7 @@ Most templates ask for the period when they run and start from a default period,
 | **G/L by period** | The general ledger by account and month: the income statement with its monthly result as a bridge, and the balance sheet as each account's balance at the end of every month. | Fast | This fiscal year |
 | **Payment behaviour** | How many days customers take to pay, and how many days you take to pay vendors: the closed invoices of the period, with the days from posting to closing and the days late against the due date. | Reads entries | Last 12 months |
 | **Receivables & payables aging** | Open customer and vendor entries in aging buckets at the work date (not due, 1-30, 31-60, 61-90 and over 90 days), with the total and the overdue amount, and the net position by bucket. | Reads entries | None |
+| **Reminders** | The overdue customer entries with no reminder yet, and why; the reminders issued in the period, level by level, with what happened to each invoice afterwards (settled, reminded again or still open) and the days it took to settle; and the fees and interest charged against what customers paid of them. The open entries are the ones open today, whatever the period. | Reads entries | Last 12 months |
 | **Return orders not invoiced** | The sales return order lines received and not yet credited, and the purchase return order lines shipped and not yet credited: the credit memos you owe your customers and the ones you expect from your vendors. The amount includes VAT. | Fast | None |
 | **Shipped & received not invoiced** | The sales order lines shipped and not invoiced, and the purchase order lines received and not invoiced, with their amount excluding and including VAT: what to accrue at month end. Return orders aren't included. | Fast | None |
 | **Working capital** | Receivables, inventory and payables today against the sales, purchases and cost of goods sold of the period, in a [Sheet view](workspace-sheet-view.md): net working capital, DSO, DIO, DPO and the cash conversion cycle. | Fast | Last 12 months |
@@ -110,6 +111,7 @@ Most templates ask for the period when they run and start from a default period,
 | Template | What it shows | Mark | Default period |
 | --- | --- | --- | --- |
 | **Production orders** | The open production orders (planned, firm planned and released): remaining quantity, expected cost and progress by status and due date, the components still to consume, and the load of the work centers against their capacity. | Fast | This year |
+| **Production output and scrap** | What production finished in the period and what it cost, by category, item and order; what each operation scrapped and why; and the setup, run and stop time of each work center. Output and scrap are counted per operation, so they don't add up to the finished output. | Reads entries | Last 12 months |
 | **Work center and machine center load** | Each work center and machine center month by month: the effective capacity of its shop calendar against the time the production orders need, with the load % and the free capacity. A work center's need includes its machine centers', so the two are on separate pages. | Fast | This fiscal year |
 
 ### Projects
@@ -148,7 +150,7 @@ Every template includes a **How to read** panel that explains its figures, for e
 
 ## Open a template's workspace from a record
 
-Many templates open directly from a card or list, already filtered to that record — covering every standard context table: for example **Sales analysis**, **Customer credit & exposure** and **Customer retention** from a customer, **Purchase analysis** and **Rising and falling vendors** from a vendor, **Item sales & margin**, **Inventory aging** and **Supply and demand** from an item, **Actual vs budget**, **G/L by period**, **G/L by dimension** and **G/L activity detail** from a G/L account, **Cash position** and **Cash flow forecast** from a bank account, **Projects** and **Project usage and invoicing by type** from a project, **Resource utilization & profitability** from a resource, **Sales by salesperson** and **Sales pipeline** from a salesperson, **Inventory by location** and **Stock by lot and serial number** from a location, **Fixed assets** from a fixed asset, and **Service orders** and **Service contracts and items** from a customer. See [Open a workspace from a card or list](workspace-open-in-context.md).
+Many templates open directly from a card or list, already filtered to that record — covering every standard context table: for example **Sales analysis**, **Customer credit & exposure**, **Customer retention** and **Reminders** from a customer, **Purchase analysis** and **Rising and falling vendors** from a vendor, **Item sales & margin**, **Inventory aging**, **Supply and demand** and **Production output and scrap** from an item, **Actual vs budget**, **G/L by period**, **G/L by dimension** and **G/L activity detail** from a G/L account, **Cash position** and **Cash flow forecast** from a bank account, **Projects** and **Project usage and invoicing by type** from a project, **Resource utilization & profitability** from a resource, **Sales by salesperson** and **Sales pipeline** from a salesperson, **Inventory by location** and **Stock by lot and serial number** from a location, **Fixed assets** from a fixed asset, and **Service orders** and **Service contracts and items** from a customer. See [Open a workspace from a card or list](workspace-open-in-context.md).
 
 ## Adapt a template
 
