@@ -29,7 +29,7 @@ You tried to run **Suggest views…** (with ALive AI) without being a workspace 
 
 ### This is a custom workspace, and running it needs the ALive Pro plan. The workspaces made from a template run without it.
 
-In an online production environment, running a custom workspace (or setting up a report dataset, which runs the report) requires the **ALive Pro** plan. Workspaces created from the 53 starter templates run on the **Free** plan while their data sources stay unchanged; in the Studio, choose **Restore the template** to revert edited sources if needed.
+In an online production environment, running a custom workspace (or setting up a report dataset, which runs the report) requires the **ALive Pro** plan. Workspaces created from the 55 starter templates run on the **Free** plan while their data sources stay unchanged; in the Studio, choose **Restore the template** to revert edited sources if needed.
 
 ### Several permission sets named "\<permission set\>" exist (in different scopes or extensions). Use the lookup to pick the exact one.
 
