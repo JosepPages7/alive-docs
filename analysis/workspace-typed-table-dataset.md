@@ -12,7 +12,7 @@ A typed table dataset holds rows that you type or paste from Excel, such as targ
 
 ## Add a typed table dataset
 
-1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Typed table dataset** > **Type or paste a table…**.
+1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Typed table…**.
 2. In the **Rows of \<dataset\>** dialog, enter the column names in the header, and then type the rows or paste them from Excel.
 3. Check the type under each column name.
 4. Choose **OK**, and then save the workspace with Ctrl+S.

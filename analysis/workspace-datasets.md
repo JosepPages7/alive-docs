@@ -11,14 +11,14 @@ A dataset is one set of rows in a workspace; each dataset gets its rows from exa
 
 In the **ALive Workspace Studio**, choose **Add** in the **Datasets** panel and pick one of these:
 
-| Menu | Starts with | Gets its rows from |
-| --- | --- | --- |
-| **Query dataset** | **Design a new query…** or **Start from an existing query…** | A query over Business Central tables. See [Query datasets](workspace-query-dataset.md). |
-| **Code dataset** | **Write a script…** | A script that reads data and adds rows. See [Code datasets (scripts)](workspace-script-dataset.md). |
-| **Report dataset** | **Use a report…** | The data of a Business Central report. See [Report datasets](workspace-report-dataset.md). |
-| **Financial report dataset** | **Use a financial report…** | A financial report statement calculated by Business Central. See [Financial report datasets](workspace-financial-report-dataset.md). |
-| **Typed table dataset** | **Type or paste a table…** | Rows you type or paste from Excel, such as targets that aren't in Business Central. See [Typed table datasets](workspace-typed-table-dataset.md). |
-| **Combined dataset** | **Append datasets…** | The rows of two or more other datasets of the workspace, one after the other. See [Append datasets](workspace-append-dataset.md). |
+| Menu | Gets its rows from |
+| --- | --- |
+| **Query…** | A query over Business Central tables. See [Query datasets](workspace-query-dataset.md). |
+| **Report…** | The data of a Business Central report. See [Report datasets](workspace-report-dataset.md). |
+| **Financial report…** | A financial report statement calculated by Business Central. See [Financial report datasets](workspace-financial-report-dataset.md). |
+| **Typed table…** | Rows you type or paste from Excel, such as targets that aren't in Business Central. See [Typed table datasets](workspace-typed-table-dataset.md). |
+| **Script…** | A script that reads data and adds rows. See [Code datasets (scripts)](workspace-script-dataset.md). |
+| **Append…** | The rows of two or more other datasets of the workspace, one after the other. See [Append datasets](workspace-append-dataset.md). |
 
 The kind of a dataset can't be changed after you add it. To use another source, add a new dataset.
 
@@ -36,6 +36,7 @@ Open the dataset's **⋯** menu (Dataset actions), or right-click the dataset:
 | --- | --- |
 | **Add a dataset from an output…** | Code datasets only. Adds a dataset that shows another output of the same script. See [Several datasets from one script](workspace-script-dataset.md#several-datasets-from-one-script). |
 | **Rename…** | Renames the dataset. Dataset names must be unique in the workspace. |
+| **Duplicate** | Adds a copy of the dataset right after it, named "\<name\> (copy)", with the same source, layout columns, settings and translated texts. The default views that show the dataset aren't copied. To copy the whole workspace, use **Save as…** in the workspace menu. |
 | **Settings…** | Opens the dataset settings described below. |
 | **Move up** / **Move down** | Changes the order of the datasets. |
 | **Delete** | Deletes the dataset and the default views that show it. Deleting a script's dataset also deletes the datasets that take its outputs. An append dataset stops appending a deleted dataset. |

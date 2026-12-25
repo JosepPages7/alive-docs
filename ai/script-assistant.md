@@ -9,7 +9,7 @@ The script assistant writes the script of a code dataset from a description, fix
 
 ## Open the script assistant
 
-1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Edit the code…** on a code dataset. To start a new one, choose **Add**, and then **Write a script…** under **Code dataset**.
+1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Edit the code…** on a code dataset. To start a new one, choose **Add** > **Script…**.
 2. In the **Workspace Code** editor, choose the assistant button (the spark icon, "Write, fix or explain this script with the assistant").
 3. On the **Assistant** menu, choose **Write a script…**, **Fix this script…** or **Explain this script…**. Fix and explain need a script in the editor.
 

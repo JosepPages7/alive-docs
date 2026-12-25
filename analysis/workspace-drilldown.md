@@ -41,7 +41,7 @@ To open another page of the workspace filtered to a cell instead, use **Drill th
 ## Set what a column opens (designers)
 
 1. In the **ALive Workspace Studio**, select the layout column.
-2. In the **Properties** panel, under **Drill-down**, set **Opens**.
+2. In the **Column properties** panel, under **Drill-down**, set **Opens**.
 3. To open a page of your choice, choose **A page…**. In the dialog:
    - In **Page**, type to search for the page, such as **Posted Sales Invoice**. **Table** shows the page's own table.
    - Under **Filters**, choose **Add filter**, then pick a field and its value. Pick a dataset column from the suggestions, such as `{{data.<column>}}`, or a filter the dataset ran with, such as `{{filters.<key>}}`. Wrap a column in `{{filterText(data.<column>)}}` if its values may contain Business Central filter characters such as `&`, `|`, `..`, or `*`. Business Central filter syntax around them works too.

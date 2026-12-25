@@ -10,11 +10,11 @@ An append dataset stacks the rows of two or more other datasets of the workspace
 ## Add an append dataset
 
 1. In the **ALive Workspace Studio**, add the datasets you want to combine first, for example a **Sales** query and a **Budget** query.
-2. In the **Datasets** panel, choose **Add** > **Combined dataset** > **Append datasets…**.
-3. Choose the pencil (**Pick the datasets…**) on the new dataset. Select at least two datasets, and then choose **OK**. An append dataset can't append another append dataset.
+2. In the **Datasets** panel, choose **Add** > **Append…**.
+3. Select at least two datasets, and then choose **OK**. An append dataset can't append another append dataset.
 4. The layout columns of the append dataset appear. Design its views like any other dataset.
 
-To change which datasets it appends, choose the pencil again.
+To change which datasets it appends, choose the pencil (**Pick the datasets…**) on the dataset.
 
 ## How the columns are matched
 

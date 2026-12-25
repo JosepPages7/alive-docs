@@ -9,7 +9,7 @@ A report dataset takes its rows from the data of a Business Central report, what
 
 ## Add a report dataset
 
-1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Report dataset** > **Use a report…**.
+1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Report…**.
 2. In the **Pick a report** list, choose the report. Only reports that return data are listed; processing-only reports aren't.
 3. The report's own request page opens. Set its options and filters, and then choose **OK**.
 4. The Studio runs the report once to detect its columns and creates the layout columns. The dataset takes the report's name.
