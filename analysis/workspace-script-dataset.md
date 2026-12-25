@@ -9,7 +9,7 @@ A code dataset gets its rows from a script written in ALive's sandboxed AL scrip
 
 ## Add a code dataset
 
-1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Code dataset** > **Write a script…**.
+1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Script…**.
 2. Write the script in the code editor. Use **Samples** for ready-made examples; the **Workspaces** samples show the basics.
 3. Choose **Compile** (Ctrl+Shift+B) to check the script, then **Compile, save and close** (F4).
 

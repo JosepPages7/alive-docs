@@ -34,7 +34,7 @@ Like any new workspace, only administrators can run it until you share it. See [
 
 To add a financial report to a workspace you already have:
 
-1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Financial report dataset** > **Use a financial report…**.
+1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Financial report…**.
 2. In the **Pick a financial report** list, choose the financial report.
 3. The **Financial report options** dialog opens, filled in from the financial report. Set the options, and then choose **OK**.
 4. A **Starter views** message asks whether to add the **Financial statement** and **Waterfall** views of the new dataset. Choose **Add views** or **Not now**. The message isn't shown while the workspace has other datasets and no saved views.

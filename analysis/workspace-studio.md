@@ -17,7 +17,7 @@ You need the **ALive Workspaces Admin** permission set (or SUPER) to open the St
 | Toolbar | The green **Run** button, the open workspace's **…** (Workspace actions) button, the workspace name (a dot means unsaved changes), problem warnings, full screen, and **?** (Help). |
 | **Datasets** panel | The datasets of the open workspace. |
 | Layout columns | The columns of the selected dataset. |
-| **Properties** panel (right) | The properties of the selected layout column. |
+| **Column properties** panel (right) | The properties of the selected layout column. |
 
 ## Create a workspace
 

@@ -25,7 +25,7 @@ How a view starts (which columns are visible, grouped, pinned or sorted) isn't s
 
 ## Column properties
 
-Select a column to edit it in the **Properties** panel.
+Select a column to edit it in the **Column properties** panel.
 
 | Property | What it does |
 | --- | --- |
