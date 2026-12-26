@@ -47,7 +47,8 @@ To fix or explain a script, the **Values** option decides how the script is sent
 ## After you keep a script
 
 - The new script replaces the editor's script as one unsaved change. Press Ctrl+Z to bring the old one back.
-- Run the script in the editor to check its result. Nothing is saved until you save the workspace.
+- The workspace doesn't change until you save the script. If you close the editor without saving, you're asked whether to discard the changes.
+- The editor doesn't run the script. After you save it, run the workspace to check its result.
 
 ## Things to know
 

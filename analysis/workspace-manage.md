@@ -17,7 +17,7 @@ A name can't contain any of these characters: `\ / : * ? " < > |`, and no two wo
 
 ## Copy a workspace
 
-Choose **Save as…** (Ctrl+Shift+S) in the workspace menu and enter a name. The Studio saves what's on screen, including unsaved changes, as a new workspace and opens it. The original keeps its last saved version.
+Choose **Save as…** (Ctrl+Shift+S) in the workspace menu and enter a name. The Studio creates a new workspace from the one on screen and opens it. What you change from then on is saved in the copy, and the original stays as it is.
 
 The copy has no permissions, so only administrators can run it until you share it. Its title is cleared, so it shows its own name. Users' saved views stay with the original.
 
@@ -47,13 +47,12 @@ A workspace can stop working without anyone changing it, for example when an ext
 
 1. Choose **Check all workspaces…** in the workspace menu. A window shows which workspace is being checked.
 2. The **Workspaces with problems** list shows each problem with its workspace and dataset. A blank dataset means the problem is in the workspace itself.
-3. To fix a problem, select its line and choose **OK**. The Studio opens that workspace and selects the dataset with the problem. If you have unsaved changes, you're asked whether to save them first. Save the workspace after the fix.
+3. To fix a problem, select its line and choose **OK**. The Studio opens that workspace and selects the dataset with the problem. The fix is saved as you make it.
 
 If nothing is wrong, you see **No problems found. Workspaces checked: \<n\>.** instead of the list.
 
 The check doesn't run the workspaces and doesn't read your business data, so it doesn't need the **ALive Pro** plan. Keep in mind:
 
-- It checks the saved workspaces, without your unsaved changes.
 - It uses the current company and your own permissions. A financial report that exists only in another company is listed as missing.
 - It doesn't find wrong figures, errors that appear only when a workspace runs, or views and calculated columns that use a column that no longer exists.
 
@@ -67,7 +66,7 @@ The check doesn't run the workspaces and doesn't read your business data, so it 
 | **An Append dataset stacks two or more datasets of the workspace (and no other Append dataset).** | Choose the pencil on the dataset and pick at least two datasets. |
 | **The dataset takes an output of dataset "\<dataset\>", which is not a code dataset with its own script.** | The dataset whose script it used is gone. Delete this dataset, or add it again from another code dataset. |
 | Messages about a typed table | See [Typed table datasets](workspace-typed-table-dataset.md#messages-when-the-workspace-runs). |
-| **A workspace has at most one Sheet view.** | Open the workspace and save it. The Studio keeps the first Sheet view. |
+| **A workspace has at most one Sheet view.** | Open the workspace and change something in it, such as its description. The Studio keeps the first Sheet view and saves the workspace. |
 | **The workspace definition is not valid JSON.** | The workspace can't be opened. Delete it, and then import it again or create a new one. |
 
 ## Translate a workspace
@@ -77,7 +76,9 @@ The texts you write in a workspace can be shown in each user's Business Central 
 1. Choose **Translations…** in the workspace menu.
 2. Choose **Add language** and enter a language code such as **es**, **de** or **fr-CA**. The code **es** also covers regional variants such as es-MX.
 3. Enter the translations of the title, description, group, dataset names, column titles, default view and page names, Text view content, Sheet view tab names and typed cell labels, calculated and script text column values (use **Add value…** for script outputs), script request page captions, and script message/error texts. A blank cell shows the text as written.
-4. Choose **OK**, and then save the workspace.
+4. Choose **OK**. This saves the workspace.
+
+If you close the dialog another way after a change, you're asked **Discard changes?** Choose **Discard** to lose the changes, or **Keep** to save them with the workspace.
 
 The workspace name, Business Central's own captions, and users' own views aren't translated.
 

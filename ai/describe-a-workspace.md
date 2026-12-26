@@ -1,6 +1,6 @@
 ---
 title: Describe a workspace
-description: How to have ALive AI design a new workspace from a description in the Workspace Studio, and what to check before you save it.
+description: How to have ALive AI design a new workspace from a description in the Workspace Studio, and what to check before you share it.
 ---
 
 # Describe a workspace
@@ -27,7 +27,7 @@ description: How to have ALive AI design a new workspace from a description in t
 | **Query Advisor Tips** | The Query Advisor tips the workspace still has. The model saw them and kept its design. Review them in the Query Designer. |
 | **Sent to the AI Provider** | How many requests the workspace took and their tokens. Choose the value to see the exact text of the last request. |
 
-**Keep it** opens the workspace in the Workspace Studio as a new, unsaved workspace. Nothing is saved until you save it there.
+**Keep it** saves the result as a new workspace and opens it in the Workspace Studio. Only administrators can run it until you share it. If you don't want it after all, delete it.
 
 ## How the assistant designs
 
@@ -36,7 +36,7 @@ description: How to have ALive AI design a new workspace from a description in t
 - It can't create a [typed table dataset](../analysis/workspace-typed-table-dataset.md). When the analysis needs figures you keep outside Business Central, such as targets, add that dataset yourself in the Workspace Studio.
 - It designs views (lists, pivots, charts, KPIs and slicers) and arranges them on pages. When you explicitly ask for a spreadsheet / Sheet view in your prompt, it can also add one **Sheet** view with `=DATASET.HEADERS` and `=DATASET.ROWS` formulas.
 
-## Before you save
+## Before you share it
 
 - **Report and financial report datasets**: the assistant doesn't set their options. The dataset line says to choose them with **Report options…** or **Financial report options…** before the first run.
 - **Script, report and financial report datasets** have no columns until they run, so the assistant designs no view for them. Run the workspace and add their views.

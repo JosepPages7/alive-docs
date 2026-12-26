@@ -12,6 +12,8 @@ A query dataset reads Business Central tables through a query that you design in
 1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Query…**. The Query Designer opens on an empty query.
 2. Design the query, then save it with Ctrl+S, or save and close the designer with the back arrow (F4). To learn how, see [Query Designer](query-designer.md).
 
+If you close the designer another way with unsaved changes, you're asked **Discard the changes to the query of dataset "\<dataset\>"?** Choose **Yes** to lose them, or **No** to keep them and save the workspace.
+
 The Studio then creates one layout column per field of the query. A dataset that still has its default name takes the name of the query's main data item.
 
 To make a variant of a query you already have in the workspace, choose **Duplicate** in the dataset's **⋯** menu, and then edit the copy.

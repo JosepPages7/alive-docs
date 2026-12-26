@@ -15,7 +15,7 @@ A typed table dataset holds rows that you type or paste from Excel, such as targ
 1. In the **ALive Workspace Studio**, in the **Datasets** panel, choose **Add** > **Typed table…**.
 2. In the **Rows of \<dataset\>** dialog, enter the column names in the header, and then type the rows or paste them from Excel.
 3. Check the type under each column name.
-4. Choose **OK**, and then save the workspace with Ctrl+S.
+4. Choose **OK**. This saves the workspace.
 
 To change the rows later, choose the pencil (**Edit the rows…**) on the dataset. If you rename a column, its layout and the formulas that use it keep working.
 
@@ -85,7 +85,7 @@ Rows you left blank, unticked checkboxes included, aren't saved. Neither is a co
 | **Row \<n\>, \<column\>: "\<value\>" is not a date.** | Enter the day, month and year in numbers, in your region's order or as `2026-12-31`, or change the column's type to **Text**. |
 | **Row \<n\>, \<column\>: "\<value\>" is not Yes or No.** | Enter Yes or No, or change the column's type to **Text**. |
 | **\<n\> cells to correct.** | Follows the first message when there is more to correct. The cells are marked in the table. |
-| **Discard changes?** **The unsaved changes will be lost.** | You're closing the dialog without **OK**. Choose **Discard** to lose the changes, or **Cancel** to go on editing. |
+| **Discard changes?** **Keep saves them with the workspace.** | You're closing the dialog without **OK**. Choose **Discard** to lose the changes, or **Keep** to keep them and save the workspace. |
 
 ## Messages when the workspace runs
 
@@ -94,8 +94,8 @@ Rows you left blank, unticked checkboxes included, aren't saved. Neither is a co
 | **The dataset "\<name\>" has no data source yet: design a query, write the code, type a table or pick a report or a financial report first.** | The typed table is empty. An administrator chooses the pencil on the dataset in the Studio and enters its columns and rows. |
 | **The typed table has no columns yet.** | As above. |
 | **Column \<n\> of the typed table needs a name, a key of its own and one of the types text, number, date or boolean.** | The workspace was probably imported from a file that was changed by hand. In the Studio, open the rows with the pencil, name the column and pick its type. If the message stays, remove the column and add it again. |
-| **Row \<n\> of the typed table does not match its columns.** | Same cause. Open the rows with the pencil, check that row, choose **OK** and save the workspace. |
-| **Row \<n\> of the typed table has a value that does not fit the type of the column "\<column\>".** | Same cause. Open the rows with the pencil, correct the cell or change the column's type, choose **OK** and save the workspace. |
+| **Row \<n\> of the typed table does not match its columns.** | Same cause. Open the rows with the pencil, check that row, and choose **OK**. |
+| **Row \<n\> of the typed table has a value that does not fit the type of the column "\<column\>".** | Same cause. Open the rows with the pencil, correct the cell or change the column's type, and choose **OK**. |
 | **Cannot run: a column references a missing source column - \<column\>. Delete it or pick another source column.** | You removed a column that the layout still shows. Delete the layout column marked **(missing)**, or pick another **Source column**. |
 | **This is a custom workspace, and running it needs the ALive Pro plan. The workspaces made from a template run without it.** | See [Troubleshoot opening and saving workspaces](workspace-troubleshooting-access.md). |
 

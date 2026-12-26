@@ -22,6 +22,7 @@ This page explains common messages about access, programs, and exporting and imp
 | "A program named "*name*" already exists. Please use a different name." | Program names must be unique, and upper and lower case count as the same name. |
 | "The file "*name*" has unsaved changes." | You're about to open another program, export or import while the open program has unsaved changes. Choose **Save** or **Don't save**, or cancel. |
 | "You have unsaved changes. Do you want to save them before closing?" | You're closing the editor with unsaved changes. Choose **Yes** to save them. |
+| "You left this program with unsaved changes (*date and time*)." | The page closed before you saved the program. Choose **Restore the changes** to get them back in the editor, or **Discard the changes** to open the saved program. To learn more, go to [Close the editor](code-editor.md#close-the-editor). |
 | "Delete program "*name*"?" | Confirms a delete. The program and its saved request page values are deleted for all users. |
 
 Programs are shared, so another user may have renamed or deleted a program while you had the editor open. Close and reopen the page to see the current list.

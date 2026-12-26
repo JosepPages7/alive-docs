@@ -15,7 +15,6 @@ Financial reports are your company's own, so no starter template can include the
 2. In the **Workspaces** panel, choose **+**, and then choose **From a financial report…** (or open a workspace's **…** menu and choose **From a financial report…**).
 3. In the **Pick the financial reports** dialog, turn on **Include** for every financial report you want, and then choose **OK**.
 4. If you included one financial report, the **Financial report options** dialog opens. Set the options, and then choose **OK**. If you included several, each one starts with the options of its financial report in Business Central.
-5. Choose **Save**.
 
 The Studio creates the workspace with one dataset per financial report and opens it. With one financial report, the workspace takes its name. With several, the workspace is named **Financial reports**. A number is added, such as **Financial reports (2)**, when the name is taken. If you choose **Cancel** or include nothing, no workspace is created.
 
