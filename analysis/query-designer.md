@@ -15,7 +15,7 @@ An ALive query reads data from one table, or from several tables that are joined
 
 The Query Designer opens from the **ALive Workspace Studio**, on a workspace dataset that is a query. Only workspace administrators can use it, and the query is stored in that workspace dataset. See [Query datasets](workspace-query-dataset.md).
 
-The designer opens in its own window. The back arrow in its toolbar saves the query and closes the designer (F4). Ctrl+S saves without closing.
+The designer opens in its own window. The back arrow in its toolbar saves the query and closes the designer (F4). Ctrl+S saves without closing. If you close the window another way with unsaved changes, you're asked whether to discard them. Choose **No** to keep them and save the workspace.
 
 ## The parts of the designer
 

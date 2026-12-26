@@ -32,7 +32,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 ## Review and control
 
 - Each feature starts only when you ask, and opens a Copilot dialog where you see the result first. You keep it or discard it.
-- A result you keep opens unsaved in the Studio or editor (one undo brings the old script back); in the viewer, kept **Suggest views** are saved only as your own personal views until an administrator chooses **Save as default views for all users…** from a Studio run.
+- A new workspace you keep is saved, and only administrators see it until you share it. An improvement you keep replaces the workspace after a confirmation, and **Undo all changes since opening…** brings the old one back until you leave the workspace. A script you keep opens unsaved in the editor (one undo brings the old script back). In the viewer, kept **Suggest views** are saved only as your own personal views until an administrator chooses **Save as default views for all users…** from a Studio run.
 - The assistant compiles scripts but never runs them. Workspace scripts run in a sandbox that can't change data.
 - Each dialog shows **Sent to the AI Provider**, which opens the exact text of the last request. Administrators see every request in the request log.
 
@@ -40,7 +40,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 
 - It doesn't answer questions about your figures. It never sees them, so it can't tell you a total or a trend, or notice that a result looks wrong.
 - It doesn't post documents or change data, and workspace users don't see it unless an administrator assigns them **ALV AI User** and **ALive Workspaces Suggest Views** (which grants **Suggest views…** in the viewer only).
-- A proposal can be wrong: a table that doesn't answer your question, a filter that is too broad, a period you didn't mean. Review the datasets and run the workspace before you save and share it.
+- A proposal can be wrong: a table that doesn't answer your question, a filter that is too broad, a period you didn't mean. Review the datasets and run the workspace before you share it.
 - It designs with the tables an administrator lists (27 standard tables by default), plus the tables a workspace or script already uses when you ask to improve, explain or fix it.
 - Results, speed and cost depend on the provider and model your administrator chose.
 

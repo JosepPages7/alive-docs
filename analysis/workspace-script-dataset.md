@@ -13,6 +13,8 @@ A code dataset gets its rows from a script written in ALive's sandboxed AL scrip
 2. Write the script in the code editor. Use **Samples** for ready-made examples; the **Workspaces** samples show the basics.
 3. Choose **Compile** (Ctrl+Shift+B) to check the script, then **Compile, save and close** (F4).
 
+If you close the editor another way with unsaved changes, you're asked **Discard the changes to the code of dataset "\<dataset\>"?** Choose **Yes** to lose them, or **No** to keep them and save the workspace.
+
 The editor doesn't run the script. The Studio runs it with a small row limit to discover its columns (**Rows read to discover the columns** in the dataset settings), and the viewer runs it in full.
 
 ## Dataset functions

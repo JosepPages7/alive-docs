@@ -7,7 +7,7 @@ description: How to have ALive AI propose improvements to the workspace open in 
 
 **Improve this workspace** proposes changes to the workspace open in the Workspace Studio, and **Explain this workspace** explains what it shows and how.
 
-Both work on the workspace as it is on screen, unsaved changes included. Before the workspace is sent, its filter values, script values and report options are hidden from the AI model. To learn more, see [What ALive AI sends to the AI provider](what-alive-ai-sends.md).
+Both work on the workspace as it is on screen. Before the workspace is sent, its filter values, script values and report options are hidden from the AI model. To learn more, see [What ALive AI sends to the AI provider](what-alive-ai-sends.md).
 
 ## Improve a workspace
 
@@ -24,7 +24,9 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 | **Query Advisor Tips** | The Query Advisor tips the changed datasets still have. Review them in the Query Designer. |
 | **Sent to the AI Provider** | How many requests the improvement took and their tokens. Choose the value to see the exact text of the last request, with the hidden values as placeholders. |
 
-**Keep it** loads the improved workspace in the Studio as unsaved changes. Nothing is saved until you save it. **Discard it** leaves the workspace as it was.
+When you choose **Keep it**, you're asked **Replace the workspace "\<name\>" with the improved version? It is saved at once, and users who run the workspace see it.** Choose **Yes** to replace it, or **No** to leave the workspace as it was. **Discard it** also leaves the workspace as it was.
+
+To go back after you replaced it, choose **Undo all changes since opening…** in the workspace menu (**…**) before you leave the workspace. It also undoes everything else you changed since you opened the workspace.
 
 ### What an improvement changes
 
@@ -32,7 +34,7 @@ Both work on the workspace as it is on screen, unsaved changes included. Before 
 - A changed dataset keeps its layout, settings and views. A report or financial report dataset that keeps the same report keeps its options.
 - The assistant can't create or change a [typed table dataset](../analysis/workspace-typed-table-dataset.md). It sees the names and types of its columns, never its rows.
 - An added dataset runs once a view of the viewer shows it.
-- The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Existing **Sheet** and **Text** views are always preserved as-is, and the assistant can add a new **Sheet** view when you explicitly ask for one (if none exists yet). Review the views before you save: other views the assistant leaves out are removed.
+- The assistant can also rework the views and pages. A view it keeps stays as it is, and a view it rebuilds keeps its filters, column widths and formats. Existing **Sheet** and **Text** views are always preserved as-is, and the assistant can add a new **Sheet** view when you explicitly ask for one (if none exists yet). Review the views before you leave the workspace, while you can still undo: other views the assistant leaves out are removed.
 - The assistant can also remove datasets you no longer need (together with their views and translations), while always keeping at least one dataset and preserving any dataset that another kept append or script-output dataset depends on.
 - Besides the tables for new designs, the assistant can use the tables the workspace already reads, custom ones included. The workspace is sent with all its datasets.
 

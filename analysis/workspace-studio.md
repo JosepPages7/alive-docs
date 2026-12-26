@@ -1,6 +1,6 @@
 ---
 title: Create a workspace in the Workspace Studio
-description: How workspace administrators create, save, set up and run a workspace in the ALive Workspace Studio.
+description: How workspace administrators create, set up and run a workspace in the ALive Workspace Studio.
 ---
 
 # Create a workspace in the Workspace Studio
@@ -14,7 +14,7 @@ You need the **ALive Workspaces Admin** permission set (or SUPER) to open the St
 | Part | What it's for |
 | --- | --- |
 | **Workspaces** panel (left) | Lists every workspace, grouped under foldable headers when any workspace has a **Group**. Select one to open it. When no workspace exists yet, the Studio shows a welcome card pointing to **+**. The open workspace has a **…** button with all its actions; right-click another workspace for its actions. |
-| Toolbar | The green **Run** button, the open workspace's **…** (Workspace actions) button, the workspace name (a dot means unsaved changes), problem warnings, full screen, and **?** (Help). |
+| Toolbar | The green **Run** button, the open workspace's **…** (Workspace actions) button, the workspace name (a dot means the last change couldn't be saved), problem warnings, full screen, and **?** (Help). |
 | **Datasets** panel | The datasets of the open workspace. |
 | Layout columns | The columns of the selected dataset. |
 | **Column properties** panel (right) | The properties of the selected layout column. |
@@ -27,10 +27,11 @@ You need the **ALive Workspaces Admin** permission set (or SUPER) to open the St
 4. In the **Datasets** panel, choose **Add** and pick the kind of dataset: a query, a script, a report, a financial report, a table you type or paste, or an append of other datasets. See [Add and manage datasets](workspace-datasets.md).
 5. Adjust the layout columns of each dataset. See [Design the layout columns of a dataset](workspace-layout-columns.md).
 6. Open the workspace menu (**…**), choose **Settings…**, and fill in the workspace settings described below.
-7. Press Ctrl+S, or choose **Save** in the workspace menu.
-8. Choose **Run** (F5). Run always saves the workspace first and then opens it in the viewer.
-9. In the viewer, arrange the views. Then open the **Views** menu at the bottom of the right edge and choose **Save as default views for all users…**. See [Arrange views in panes and pages](workspace-views-and-pages.md).
-10. Share the workspace: in the workspace menu, choose **Permissions…**. See [Who can see and run workspaces](workspace-permissions.md).
+7. Choose **Run** (F5) to open the workspace in the viewer.
+8. In the viewer, arrange the views. Then open the **Views** menu at the bottom of the right edge and choose **Save as default views for all users…**. See [Arrange views in panes and pages](workspace-views-and-pages.md).
+9. Share the workspace: in the workspace menu, choose **Permissions…**. See [Who can see and run workspaces](workspace-permissions.md).
+
+There's no **Save** step: every change is saved as you make it. See [Changes are saved as you make them](#changes-are-saved-as-you-make-them).
 
 A new workspace can only be run by administrators until you share it.
 
@@ -51,11 +52,26 @@ Open the workspace menu (**…**) and choose **Settings…**. Choosing **OK** sa
 
 When you edit a template workspace's data sources on the Free plan, the Studio shows a plan notice; choose **Restore the template** to revert its data sources back to the shipped template if needed.
 
-## Unsaved changes
+## Changes are saved as you make them
 
-If you switch to another workspace with unsaved changes, you're asked to **Save** or **Don't save**. If you close the Studio with unsaved changes, you're asked whether to save them first.
+The Studio saves every change to the workspace right away. You can switch to another workspace or close the page at any time. Press Ctrl+S, and the Studio confirms it: **Changes are saved as you make them.**
 
-If another administrator, or **Save as default views for all users** in the viewer, changed the workspace after you opened it, saving asks for confirmation before it replaces those changes.
+> [!IMPORTANT]
+> Users who run the workspace get your changes the next time they run it. To rework a workspace that people use, choose **Save as…** in the workspace menu first and work on the copy.
+
+Some windows keep your changes to themselves until you save or choose **OK**: the Query Designer, the code editor, and the typed table and **Translations** dialogs. If you close one of them with changes, you're asked whether to discard them. If you don't discard them, they're kept and the workspace is saved.
+
+### Undo your changes
+
+To go back to the workspace as it was when you opened it, open the workspace menu (**…**), choose **Undo all changes since opening…**, and confirm. Users who run the workspace get that version back.
+
+You can undo only until you close the Studio or open another workspace. If there's nothing to undo, you see **The workspace has not changed since you opened it.**
+
+### If a change can't be saved
+
+A message under the toolbar says why, and a dot appears before the workspace name. The Studio tries again with your next change. If you leave the workspace before that, you're asked whether to continue without your last changes.
+
+You're also asked what to do when someone else changed, renamed or deleted the workspace after you opened it. See [Troubleshoot opening and saving workspaces](workspace-troubleshooting-access.md#saving-and-naming).
 
 ## With the ALive AI app
 

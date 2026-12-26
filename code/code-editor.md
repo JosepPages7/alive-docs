@@ -78,3 +78,7 @@ The browser reload keys Ctrl+F5, Ctrl+R and F9 are blocked on this page, so you 
 ## Close the editor
 
 Close the page as you close any Business Central page. If there are unsaved changes, you're asked "You have unsaved changes. Do you want to save them before closing?". If you close or refresh the browser tab with unsaved changes, the browser warns you first.
+
+If the page closes without asking, for example when you follow a link to another Business Central page, ALive Code offers your changes the next time you open the program: "You left this program with unsaved changes (*date and time*)." Choose **Restore the changes** to put them back in the editor, still unsaved, or **Discard the changes** to open the saved program.
+
+The changes are kept only in the browser you used, not in Business Central. They're removed when you save or discard them, and after 30 days.

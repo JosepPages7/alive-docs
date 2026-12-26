@@ -55,9 +55,27 @@ An extension added the action to a page whose records have a key of several fiel
 
 ## Saving and naming
 
-### The workspace "\<name\>" was changed since you opened it here (in another Studio, or by "Save as default views for all users" in the viewer). Saving replaces those changes with yours. Save anyway?
+The Studio saves every change as you make it, so these messages can appear while you work. See [Changes are saved as you make them](workspace-studio.md#changes-are-saved-as-you-make-them).
 
-Someone saved the workspace after you opened it. Choose **No**, then reopen the workspace to get the latest version. Choose **Yes** only if your version should replace theirs.
+### The workspace "\<name\>" was changed since you opened it here (in another Studio, or by "Save as default views for all users" in the viewer). Replace that version with yours? If you choose No, that version opens here and your last change is lost.
+
+Someone changed the workspace after you opened it. Choose **No** to open their version, and then make your last change again. Choose **Yes** only if your version should replace theirs.
+
+### The workspace "\<name\>" does not exist any more: it was renamed or deleted since you opened it here. Create it again with your version? If you choose No, another workspace opens here.
+
+Someone renamed or deleted the workspace after you opened it. Choose **No** if it was renamed, and then open it under its new name and make your last change again. Choose **Yes** to create it again under the old name. The new one has no permissions, so share it before users can run it.
+
+### The workspace "\<name\>" could not be saved: \<reason\>
+
+Your last change isn't saved, and the message says why. Correct the cause, and then make another change: the Studio saves everything on screen.
+
+### Your last changes to the workspace "\<name\>" could not be saved: \<reason\> Continue without them?
+
+You're leaving the workspace, or doing something that needs it saved, after a change that couldn't be saved. Choose **No** to stay and correct the cause. Choose **Yes** to go on and lose those changes.
+
+### Undo all changes made to the workspace "\<name\>" since you opened it here? Users who run it get that version back.
+
+You chose **Undo all changes since opening…**. Choose **Yes** to go back to the workspace as it was when you opened it. You lose everything you changed since then.
 
 ### The workspace name is not valid. It cannot contain any of the following characters: \ / : * ? " < > |
 
