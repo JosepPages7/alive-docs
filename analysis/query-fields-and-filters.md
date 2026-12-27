@@ -22,7 +22,7 @@ The field grid under the tables decides which columns the query returns, which r
 | **Total** | Shown only when **Totals** is on. See [Group and total rows in a query](query-totals.md). |
 | **Sort** | **Ascending** or **Descending** |
 | **Show** | Selected: the field is a column of the result. Cleared: the field is still read and its filter still applies, but it's not shown. |
-| **Filter** | A Business Central filter, such as `A*\|B*`, `>1000` or `100..200` |
+| **Filter** | A Business Central filter, such as `A*|B*`, `>1000` or `100..200` |
 | **Ask at run** | The Business Central filter dialog asks for a filter on this field every time the query runs. A field has either a **Filter** or **Ask at run**, not both. |
 
 ## Write filters

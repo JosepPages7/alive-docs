@@ -65,7 +65,7 @@ The choice isn't shown when:
 2. In the **Column properties** panel, under **Drill-down**, set **Opens**.
 3. To open a page of your choice, choose **A page…**. In the dialog:
    - In **Page**, type to search for the page, such as **Posted Sales Invoice**. **Table** shows the page's own table.
-   - Under **Filters**, choose **Add filter**, then pick a field and its value. Pick a dataset column from the suggestions, such as `{{data.<column>}}`, or a filter the dataset ran with, such as `{{filters.<key>}}`. Wrap a column in `{{filterText(data.<column>)}}` if its values may contain Business Central filter characters such as `&`, `|`, `..`, or `*`. Business Central filter syntax around them works too.
+   - Under **Filters**, choose **Add filter**, then pick a field and its value. Pick a dataset column from the suggestions, such as <code>&#123;&#123;data.&lt;column&gt;&#125;&#125;</code>, or a filter the dataset ran with, such as <code>&#123;&#123;filters.&lt;key&gt;&#125;&#125;</code>. Wrap a column in <code>&#123;&#123;filterText(data.&lt;column&gt;)&#125;&#125;</code> if its values may contain Business Central filter characters such as `&`, `|`, `..`, or `*`. Business Central filter syntax around them works too.
    - Under each value, the dialog shows what it becomes on a sample row.
 4. Choose **OK**.
 

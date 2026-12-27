@@ -35,7 +35,7 @@ Useful functions:
 | `roundTo`, `round`, `abs`, `min`, `max` | `roundTo(data.Amount * 1.21, 2)` |
 | `band` | `band(data.Amount, 0, 100, 500)` gives the range of the amount: `< 0`, `0 – 100`, `100 – 500` or `≥ 500`. |
 | `text`, `left`, `right`, `mid`, `len`, `upper`, `lower`, `trim`, `substitute`, `contains` | `left(data.No, 3)` |
-| `filterText` | `filterText(data.Name)` (escapes `&`, `\|`, `..`, `*` for drilldown filters) |
+| `filterText` | `filterText(data.Name)` (escapes `&`, `|`, `..`, `*` for drilldown filters) |
 | `year`, `quarter`, `month`, `day`, `weekday`, `date` | `year(data.PostingDate)` |
 | `dateDiff`, `dateAdd`, `startOf`, `endOf` | `dateDiff(data.DueDate, data.PostingDate, "days")` |
 | `workDate`, `calcDate`, `fiscalYearStart`, `fiscalYearEnd` | `calcDate("<-CM>", workDate())` uses Business Central date formulas and accounting periods. |
