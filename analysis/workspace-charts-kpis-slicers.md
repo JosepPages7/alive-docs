@@ -1,6 +1,6 @@
 ---
 title: Chart, KPI and slicer views
-description: How to build charts (Graphics mode), drill down a chart level by level, KPI tiles and slicers in the workspace viewer, and how clicking them filters the other views.
+description: How to build charts (Graphics mode) including timelines and Pareto charts, drill down a chart level by level, compare KPI tiles with last year, and set up slicers with date ranges or a dropdown in the workspace viewer.
 ---
 
 # Chart, KPI and slicer views
@@ -19,6 +19,7 @@ Pick a chart type, then add fields to the wells:
 | **Series** | Splits each category into series, for example one per year. |
 | **Values** | The numbers to draw, each with its aggregation. Without a value, the chart counts rows. |
 | **Split by** | Bar, line, area and pie charts: one small chart per member of this field. |
+| **Start**, **End** | Timeline only: the date columns where the bars begin and end. |
 
 | Chart type | Notes |
 | --- | --- |
@@ -30,8 +31,36 @@ Pick a chart type, then add fields to the wells:
 | **Heatmap** | Needs a **Category** field (down) and a **Series** field (across); the first value sets the color. |
 | **Treemap** | One nesting level per **Category** field, sized by the first value; positive values only. |
 | **Funnel** | The stages of the first **Category** field; positive values only. |
+| **Timeline** | One horizontal bar per **Category** member, from its **Start** date to its **End** date. See [Timeline charts](#timeline-charts). |
 
 **Chart options** depend on the type and include **Drill down level by level**, **Legend**, **Value labels**, **Sort**, **Colors**, **Average line**, **Target**, **Max / min**, **Trend line**, **Zoom slider**, **Independent scales** and **Big numbers**. **Show value as** and the Top / Bottom limit work as in a pivot. See [List and pivot views](workspace-list-and-pivot.md).
+
+### Timeline charts
+
+A timeline shows when things start and end, for example projects, or orders from their order date to their shipment date.
+
+1. Choose **Timeline** as the chart type.
+2. Under **Category**, add the field that gets a bar per member, such as the project.
+3. Under **Start**, add a date column. Under **End**, add the date column where the bars finish.
+
+Each bar runs from the earliest **Start** to the latest **End** of its rows:
+
+- A bar is still open while one of its rows has a **Start** but no **End**. It then runs to today, or to a later date among its rows.
+- Without an **End** field, a bar ends at its last **Start** date.
+- A **Series** field gives each of its members a bar with its own color. Bars that overlap in time are drawn on separate lines.
+- A member without a **Start** isn't drawn; a note on the chart names it.
+
+The **Today** line marks the Business Central work date. **Values** are optional and show when you point at a bar. In **Chart options**, **Value labels** writes how long each bar lasts, and **Sort** orders the bars by category or by start date.
+
+### Pareto charts
+
+A Pareto chart shows which few members make up most of a total, for example the items that bring in 80 % of the sales.
+
+1. Choose **Bar + line** as the chart type and add the field, such as the item, under **Category**.
+2. Under **Values**, add the amount. Then add the same column again and set its **Show value as** to **% running total**. The last value is drawn as the line.
+3. In **Chart options**, set **Sort** to **Value, largest first**.
+
+The bars show each member's amount, and the line shows the share reached so far, up to 100 %.
 
 ### Drill down level by level
 
@@ -42,17 +71,27 @@ With two or more **Category** fields, a bar, line, area, pie, funnel or Bar + li
 | Setting | What it does |
 | --- | --- |
 | **Tiles by** | One tile per member, for example per country. Empty means one tile per value over all rows. |
-| **Compare by** | Usually a period field. Each tile shows the last member's value and its change from the previous one. |
+| **Compare by** | Usually a period field. Each tile shows the last member's value and its change. |
+| **Compare with** | What the change is measured against: **Previous member**, such as the month before, or **Last year**, the same days a year earlier. |
 | **Values** | The measures, each with its aggregation. |
 | **Target** | Per value: **No target**, another column aggregated like the value, or **Fixed value…**. The tile shows progress toward it. |
 | **Lower is better** | Per value: for costs or overdue amounts, a fall shows as good news. |
 | **KPI options** | **Sparkline** (a small trend over the Compare by members) and **Big numbers**. |
 
+**Last year** needs last year's rows in the dataset, so run the workspace for a period that includes them. When a filter sets the period, such as **This year**, you don't need a **Compare by** field. The rules are those of [Compare with last year](workspace-list-and-pivot.md#compare-with-last-year) in a pivot.
+
 More than 500 tiles shows **Too many tiles** instead; pick a coarser **Tiles by** field.
 
 ## Slicers
 
-Add one field to the slicer's **Field** well. The slicer lists the field's values with their row counts; tick values to filter the other views on the page, or choose **Clear** to show everything. A date field shows period choices such as **This year** instead of single days. In **Slicer options**, **Filter every page** applies the selection to every page.
+Add one field to the slicer's **Field** well. The slicer lists the field's values with their row counts; tick values to filter the other views on the page, or choose **Clear** to show everything. A date field shows period choices such as **This year** instead of single days. For a period of your own, set the **From** and **To** dates below them. Both days are included, and if you leave one empty, that side stays open.
+
+Under **Slicer options**:
+
+| Option | What it does |
+| --- | --- |
+| **Filter every page** | Applies the selection to every page. |
+| **Dropdown** | Shows the slicer as one button with the current selection. Choose it to open the list or the dates. Use it when the page has little room. |
 
 ## Click to filter the page
 

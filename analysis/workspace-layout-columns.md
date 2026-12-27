@@ -33,14 +33,14 @@ Select a column to edit it in the **Column properties** panel.
 | **Kind** | **Dataset column** shows a source column. **Calculated column** shows the result of a formula. |
 | **Source column** / **Formula** | The source column it shows, or its formula. |
 | **Data type** | **Text**, **Number**, **Boolean**, **Date**, **Date/Time**, **Time** or **Enum**. |
-| **Totals** | How the column totals in group rows and the grand total, and the starting aggregation in a pivot: **Sum**, **Average**, **Min**, **Max**, **Count**, **First**, **Last period** or none. **Last period** is for a balance in a dataset split by period: its total is the last period, not the periods added up, and across accounts it still adds up. A new column starts on it when the Business Central field is a balance, such as Balance at Date. A calculated column can also use **Formula on totals**. |
+| **Totals** | How the column totals in group rows and the grand total, and the starting aggregation in a pivot: **Sum**, **Average**, **Min**, **Max**, **Count**, **Distinct count** (how many different values), **First**, **Last period** or none. **Last period** is for a balance in a dataset split by period: its total is the last period, not the periods added up, and across accounts it still adds up. A new column starts on it when the Business Central field is a balance, such as Balance at Date. A calculated column can also use **Formula on totals**. |
 | **Format** | **Text**, **Decimal** or **Date/Time**. |
 | **Decimals** | Number columns: 0 to 6, or **All**. |
 | **Blank zero** | Number columns: shows zero as an empty cell. |
 | **Currency symbol** | Number columns: a symbol shown with the value. |
 | **Negative** | Number columns: a minus sign or parentheses. |
 | **Date/time format** | Date columns: a pattern such as `dd/MM/yyyy`. Empty means the user's locale format. |
-| **Add Year / Quarter / Month columns** | Date columns: adds extra Year, Quarter, Month and Year-Month columns that users can show, group, filter or pivot. When your accounting periods aren't calendar months, Fiscal Year, Fiscal Period and Fiscal Year-Period columns are added too. They stay hidden until a user picks them. |
+| **Add Year / Quarter / Month columns** | Date columns: adds extra Year, Quarter, Month, Year-Month, Week and Weekday columns that users can show, group, filter or pivot. When your accounting periods aren't calendar months, Fiscal Year, Fiscal Period and Fiscal Year-Period columns are added too. They stay hidden until a user picks them. |
 | **Alignment** | **Default**, **Left**, **Center** or **Right**. |
 | **Opens** (**Drill-down**) | What a click on a cell opens in Business Central. See [Drill down to source rows and Business Central pages](workspace-drilldown.md). |
 

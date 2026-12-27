@@ -1,6 +1,6 @@
 ---
 title: Use the workspace viewer
-description: How the workspace viewer is laid out, how to work with view tabs, the side panel, Refresh, the Views menu, export and the status bar.
+description: How the workspace viewer is laid out, how to work with view tabs, the side panel, Find, Refresh, the Views menu, export and the status bar.
 ---
 
 # Use the workspace viewer
@@ -41,12 +41,23 @@ Choose the active tab, or right-click any tab:
 | **Maximize** / **Restore** | Temporarily fills the viewer with this pane (shown when a page has two or more panes; never saved). |
 | **Rename** / **Duplicate** | Renames or copies the view (available while the side panel is open; you can also double-click the active tab to rename it then). |
 | **Panes** / **Pages** | Moves the view to another pane or page (available while the side panel is open). See [Arrange views in panes and pages](workspace-views-and-pages.md). |
+| **Find…** | Lists and pivots: searches the view. See [Find a value in a list or pivot](#find-a-value-in-a-list-or-pivot). |
 | **Expand all groups** / **Collapse all groups** | For a grouped list. |
 | **Reset this view** | Clears the view's settings: it becomes a plain list of the dataset's layout columns, as designed. |
 | **Export** | **To Excel** or **To CSV** (requires Business Central's `EXCEL EXPORT ACTION` permission set); a chart also **As an image (PNG)**. |
 | **Delete** | Deletes the view (available while the side panel is open; the last view can't be deleted). |
 
 The tab menu of a Sheet view is shown only while the side panel is open and offers **Rename**, **Panes**, **Pages** and **Delete**.
+
+## Find a value in a list or pivot
+
+1. Press Ctrl+F, or choose **Find…** in the view's tab menu.
+2. Type the text you're looking for. The first match is selected, and the bar shows its place, such as **1 of 7**.
+3. Press Enter for the next match, Shift+Enter for the previous one and Esc to close the bar.
+
+Find looks at the texts as they're shown and ignores case and accents. It also finds rows inside closed groups; press Enter to open the group. It moves the selection and never filters the rows. To show only some rows, use a [filter](workspace-filters.md).
+
+Find doesn't look in a list's column titles and grand total, or in the values of a pivot's closed rows.
 
 ## The Views menu
 
@@ -74,6 +85,7 @@ When the designer turned on **Show the status bar** in the workspace settings, a
 | Key | Action |
 | --- | --- |
 | F5 | Refresh. |
+| Ctrl+F | Find in the active list or pivot. |
 | Esc | Restores a maximized Details pane or maximized view pane first; otherwise closes the viewer (unless a field, dialog, or menu has the focus). |
 
 ## On a phone
@@ -83,7 +95,7 @@ On a phone, or in any narrow window, the viewer adapts:
 - Each page shows its views in one pane, one view at a time. Choose a view's tab to switch. The panes you set up on a wider screen come back there.
 - Sheet views are desktop-only and show a message to open the workspace on a wider screen.
 - The side panel opens over the views. Choose the arrow at its top to close it.
-- Touch and hold a pivot value, a group row, a chart mark or a KPI tile to open its menu, as a right-click does on a computer.
+- Touch and hold a list cell, a pivot value, a group row, a chart mark or a KPI tile to open its menu, as a right-click does on a computer.
 
 ## Related information
 

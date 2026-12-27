@@ -1,6 +1,6 @@
 ---
 title: List and pivot views
-description: How to group, sort, total and format a list view (data bars, color scales, icons by rule), and how to build a pivot with rows, columns, values, calculations and Top N in the workspace viewer.
+description: How to group, sort, total, highlight and format a list view, how to build a pivot with rows, columns, values, calculations, last year comparisons and Top N, and how to count distinct values and group by week or number range in the workspace viewer.
 ---
 
 # List and pivot views
@@ -24,10 +24,12 @@ Point at a column header and choose its arrow, or right-click the header, for th
 | **Filter…** | Opens the column's filter. See [Filter views and pages](workspace-filters.md). |
 | **Filter the page by** *column*… | Adds a page filter on the column. |
 | **Pin Column** | Keeps the column at the left or right edge while you scroll. |
-| **Value Aggregation** | Number columns: **Sum**, **Average**, **Min**, **Max**, **Count**, **Last period** (a balance in a dataset split by period: the total is its last period) or **None** for the totals. |
+| **Value Aggregation** | How the column totals. Any column: **Count**, **Distinct count** (see [Distinct count](#distinct-count)) or **None**. Number columns also: **Sum**, **Average**, **Min**, **Max** and **Last period** (a balance in a dataset split by period: the total is its last period). |
 | **Show As** | Number columns: draws the cells as a **Data Bar**, a **Color Scale** or **Icons by rule**. See [Icons by rule](#icons-by-rule). |
+| **Highlight…** | Colors the cells or rows that meet a condition. See [Highlight rules](#highlight-rules). |
 | **Autosize This Column** / **Autosize All Columns** | Fits the column widths to their content. |
 | **Group by** / **Ungroup by** *column* | Groups or ungroups by the column. |
+| **Group into ranges…** | Number columns: groups the list by ranges of the number. See [Group by number ranges](#group-by-number-ranges). |
 | **Choose Columns** | Opens the **Columns** list of the **View** panel. |
 | **Reset Columns** | Resets order, visibility, widths, pins and aggregations. |
 
@@ -44,13 +46,26 @@ Add fields to the wells of the **View** panel with each well's **Add**:
 | **Values** | The numbers to summarize, each with its aggregation, such as **Sum** or **Count**. |
 | **Trend by** | Adds a small trend line next to each value across one field, such as the months. |
 
-Under each value, **Show value as** turns it into a share or a change: **% of grand total**, **% of column total**, **% of row total**, **% of parent row total**, **% of parent column total**, **Difference from previous**, **% difference from previous**, **Running total** or **Rank (largest = 1)**. A **Base** field chooses the field the calculation runs along. You can add the same column twice, for example the amount and its share.
+Under each value, **Show value as** turns it into a share or a change: **% of grand total**, **% of column total**, **% of row total**, **% of parent row total**, **% of parent column total**, **Difference from previous**, **% difference from previous**, **Difference from last year**, **% difference from last year**, **Running total**, **% running total** or **Rank (largest = 1)**. For some of them, a **Base** field chooses the field the calculation runs along. You can add the same column twice, for example the amount and its share.
+
+A running total adds up in the order shown, so it follows the sort. **% running total** shows the share reached so far and ends at 100 %.
 
 The limit button on a Rows or Columns field keeps only the **Top** or **Bottom** members, ranked by a value. **Group the rest as Others** keeps the remaining rows in an **Others** member, so the totals stay complete.
 
 Click a header's sort icon to sort by it, and drag headers to reorder members or values.
 
 The chart button next to a value sets how its cells are drawn, as in a list: **Data Bar**, **Color Scale** or **Icons by rule**. In a pivot, totals stay plain unless **Color the totals** is on.
+
+### Compare with last year
+
+**Difference from last year** and **% difference from last year** compare each number with the same period one year earlier. They work in pivots and charts, and need two things:
+
+- **A date in the view**: a date field, one of its parts such as Year and Month, or a date filter such as **This year**.
+- **Last year's rows in the dataset**: run the workspace for a period that includes them.
+
+A period that isn't over yet, such as the current month, is compared with the same days of last year. If the dataset has only one row per month, the whole month is compared. If the view uses the Week or Weekday part of a date, each day is compared with the same weekday of the same week a year earlier.
+
+The result is blank when last year wasn't loaded, and when a number covers both years, such as a month shown without its year.
 
 ## Icons by rule
 
@@ -59,6 +74,51 @@ The chart button next to a value sets how its cells are drawn, as in a list: **D
 To set the values, choose **Show As** > **Rule…** after you choose **Icons by rule**. For a percentage, such as **% of grand total**, type the values in percent: 10 means 10 %.
 
 Export gives the numbers to Excel, not the icons.
+
+## Highlight rules
+
+A highlight rule colors the cells that meet a condition, or their whole rows, for example overdue documents in red. Highlight rules work in list views only.
+
+1. Choose the arrow of a column header, then **Highlight…**. Or, in the **View** panel, choose **Add** under **Highlight** and pick a column.
+2. Pick an operator and enter a value. The operators are those of a filter, for numbers, texts, dates and options. For a due date, **Before today** and **Next 7 days** are useful. See [Filter views and pages](workspace-filters.md#add-a-filter).
+3. Choose a color: **Red**, **Yellow**, **Green**, **Blue** or **Grey**.
+4. To color the row instead of the cell, turn on **Whole row**.
+
+When several rules match, a rule on the cell wins over a rule on the whole row. Otherwise, the first rule in the list wins; use **Move up** to change the order. A rule has one condition. For two, such as overdue and still open, add a [calculated column](workspace-calculated-columns.md) that tests both and set the rule on it.
+
+Group rows and the grand total aren't colored. Export to Excel keeps the colors.
+
+## Distinct count
+
+**Distinct count** shows how many different values a column has, while **Count** shows the number of rows. Use it to see, for example, how many customers bought each item. Blank values aren't counted.
+
+- **In a list**: choose **Value Aggregation** > **Distinct count** in the column menu. Any column can have it.
+- **In a pivot, a chart or KPI tiles**: under **Values**, choose **Add** > **Distinct count of** and pick the column. For a number column, add the column and change its aggregation to **Distinct count**.
+
+The parts can add up to more than the total. A customer who bought two items counts once for each item, and once in the total.
+
+## Group by week or weekday
+
+A date column can bring extra columns for its parts: Year, Quarter, Month, Year-Month, Week and Weekday, named after the date, such as **Posting Date (Week)**. Use them like any other field: to group a list, as pivot rows or columns, or as a chart category.
+
+- **Week** reads like 2026-W05. Weeks run from Monday to Sunday and follow the ISO numbering, so 29 December 2025 belongs to 2026-W01.
+- **Weekday** shows the name of the day, with Monday first.
+
+If you don't find them, the designer turned off **Add Year / Quarter / Month columns** for that date. See [Design the layout columns of a dataset](workspace-layout-columns.md).
+
+## Group by number ranges
+
+Group a list by the size of a number, for example orders of 0 – 100, 100 – 500 and more:
+
+1. Choose the arrow of a number column, then **Group into ranges…**.
+2. In the **Group into ranges** dialog, keep the proposed limits or type your own in **Limits, separated by semicolons**. The dialog shows the ranges they make. Each limit belongs to the range it starts: with the limits 0; 100; 500, the number 100 falls in 100 – 500.
+3. Choose **Add**.
+
+The ranges are a calculated column, so you can also use them in your pivots and charts. The item isn't shown when the dataset doesn't let users add calculated columns. See [Group a number into ranges](workspace-calculated-columns.md#group-a-number-into-ranges).
+
+## Totals of the selected cells
+
+Select two or more cells with a value in a list or a pivot to see their **Sum**, **Average** and **Count** at the bottom right of the view. Texts and dates show only the **Count**. Blank cells aren't counted. If your selection includes a total and the cells it adds up, the total isn't added again.
 
 ## Table and pivot options
 
@@ -81,3 +141,4 @@ Under **Pivot options** (pivot views):
 - [Chart, KPI and slicer views](workspace-charts-kpis-slicers.md)
 - [Drill down to source rows and Business Central pages](workspace-drilldown.md)
 - [Add calculated columns](workspace-calculated-columns.md)
+- [Find a value in a list or pivot](workspace-viewer.md#find-a-value-in-a-list-or-pivot)
