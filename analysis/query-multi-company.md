@@ -20,7 +20,7 @@ The **Company** column has two choices:
 | Setting | What it does |
 |---|---|
 | **Ask at run** | The default. When the query runs, the filter dialog starts with a **Company** section. Leave it blank to run in every company. |
-| **Filter** | A filter on the company name, such as `CRONUS*\|Contoso`. Leave it blank to run in every company that you can read. |
+| **Filter** | A filter on the company name, such as `CRONUS*|Contoso`. Leave it blank to run in every company that you can read. |
 
 The **Sort**, **Show** and **Total** cells of the Company column can't be changed: companies always come in name order, the column is always shown, and it's always a Group By.
 

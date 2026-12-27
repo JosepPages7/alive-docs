@@ -169,23 +169,25 @@
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
   const highlight = (text, terms) => {
-    let out = escHtml(text);
-    for (const term of terms) {
-      if (term.length < 2) continue;
-      const re = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    }
-    return out;
+    const words = terms.filter(t => t.length > 1).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length) return escHtml(text);
+    // One pass, so that a term never matches inside the <mark> of another one
+    return String(text)
+      .split(new RegExp(`(${words.join('|')})`, 'gi'))
+      .map((part, i) => (i % 2 ? `<mark>${escHtml(part)}</mark>` : escHtml(part)))
+      .join('');
   };
 
   const makeSnippet = (doc, terms) => {
     const source = doc.description || doc.content || '';
     const content = doc.content || '';
     const lower = content.toLowerCase();
-    let bestPos = -1;
-    for (const t of terms) {
-      const pos = lower.indexOf(t);
-      if (pos !== -1 && (bestPos === -1 || pos < bestPos)) bestPos = pos;
+    let bestPos = lower.indexOf(terms.join(' '));
+    if (bestPos === -1) {
+      for (const t of terms) {
+        const pos = lower.indexOf(t);
+        if (pos !== -1 && (bestPos === -1 || pos < bestPos)) bestPos = pos;
+      }
     }
     if (bestPos === -1) return source.slice(0, 150);
     const start = Math.max(0, bestPos - 48);
@@ -204,6 +206,12 @@
       if (!res.ok) return [];
       const data = await res.json();
       searchDocs = Array.isArray(data) ? data : [];
+      // The index holds HTML text: read &lt; as <
+      const decoder = document.createElement('textarea');
+      for (const doc of searchDocs) {
+        decoder.innerHTML = doc.content;
+        doc.content = decoder.value;
+      }
       return searchDocs;
     } catch {
       return [];
@@ -245,6 +253,7 @@
       }
       if (matchedAll) {
         if (titleL.includes(query)) score += 60;
+        if (terms.length > 1 && bodyL.includes(terms.join(' '))) score += 40;
         scored.push({ doc, score });
       }
     }

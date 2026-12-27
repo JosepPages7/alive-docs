@@ -99,8 +99,8 @@ When a workspace asks for a **Period** or **Dimensions** in the shared Run dialo
 | Global variable name | Required type | What the Run dialog passes |
 | --- | --- | --- |
 | `DateFilter` | `Text` or `Code` | The selected Period as a Business Central date filter expression (for example `01/01/26..31/12/26`). |
-| `StartDate` | `Date` | The first date of the selected Period (when the period is a single continuous range without `\|`). |
-| `EndDate` | `Date` | The last date of the selected Period (when the period is a single continuous range without `\|`). |
+| `StartDate` | `Date` | The first date of the selected Period (when the period is a single continuous range without `|`). |
+| `EndDate` | `Date` | The last date of the selected Period (when the period is a single continuous range without `|`). |
 | `GlobalDim1Filter` | `Text` or `Code` | Global Dimension 1 filter (when configured in General Ledger Setup). |
 | `GlobalDim2Filter` | `Text` or `Code` | Global Dimension 2 filter (when configured in General Ledger Setup). |
 | `ShortcutDim3Filter` … `ShortcutDim8Filter` | `Text` or `Code` | Shortcut Dimension 3 through 8 filters (when configured in General Ledger Setup). |

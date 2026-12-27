@@ -50,7 +50,7 @@ Workspace scripts are read-only. If you adapt AL code from elsewhere, these mess
 | `The script declared no columns (Dataset.AddColumn) and added no rows.` | Call `Dataset.AddColumn(...)` before exiting, including when `Dataset.IsPreview()` is `true`. |
 | `Dataset.AddColumn: declare all columns before the first row is added` | Declare every column for an output before calling `Dataset.AddRow` or `Dataset.SetValue` on that output. |
 | `Dataset.AddColumn: "<Name>" is not a valid column name` | Column names must be 1–100 characters of letters, digits, and `_`, and can't start with a digit or `$`. Put spaces or symbols in the `Caption` (second argument) instead. |
-| `Dataset.AddColumn: aggregation sum\|avg needs a Number column` | Use `'Number'` (or an alias like `'Decimal'` or `'Integer'`) as the column type, or use `'count'`, `'min'`, `'max'`, or `''`. |
+| `Dataset.AddColumn: aggregation sum|avg needs a Number column` | Use `'Number'` (or an alias like `'Decimal'` or `'Integer'`) as the column type, or use `'count'`, `'min'`, `'max'`, or `''`. |
 | `Dataset.AddRow expects <N> value(s) ... but got <M>` | Pass one argument to `Dataset.AddRow` for each `Dataset.AddColumn` call on the current output. |
 | `Dataset.SetValue: unknown column "<Name>"` | Pass the column's internal `Name` (first argument of `AddColumn`), not its Caption. |
 | `Dataset.AddRow` / `Dataset.SetOutput: finish the row started with Dataset.SetValue by calling Dataset.NextRow() first` | Call `Dataset.NextRow()` to commit the pending row before calling `AddRow` or switching outputs with `SetOutput`. |
