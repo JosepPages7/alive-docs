@@ -1,6 +1,6 @@
 ---
 title: Add calculated columns
-description: How designers and users add formula columns to a workspace dataset, which functions formulas can use, and how calculated columns total.
+description: How designers and users add formula columns to a workspace dataset, group a number into ranges, which functions formulas can use, and how calculated columns total.
 ---
 
 # Add calculated columns
@@ -33,6 +33,7 @@ Useful functions:
 | `coalesce` | `coalesce(data.Name2, data.Name, "-")` |
 | `isBlank` | `isBlank(data.Email)` |
 | `roundTo`, `round`, `abs`, `min`, `max` | `roundTo(data.Amount * 1.21, 2)` |
+| `band` | `band(data.Amount, 0, 100, 500)` gives the range of the amount: `< 0`, `0 – 100`, `100 – 500` or `≥ 500`. |
 | `text`, `left`, `right`, `mid`, `len`, `upper`, `lower`, `trim`, `substitute`, `contains` | `left(data.No, 3)` |
 | `filterText` | `filterText(data.Name)` (escapes `&`, `\|`, `..`, `*` for drilldown filters) |
 | `year`, `quarter`, `month`, `day`, `weekday`, `date` | `year(data.PostingDate)` |
@@ -45,6 +46,18 @@ Operators: arithmetic `+ - * / % ^` (or `**`), text concatenation `&` (`+` adds 
 In a query or report dataset, a formula can also read the filters the dataset ran with: `filters.<key>` gives the filter text, and `ranges.<key>.from` and `ranges.<key>.to` give the start and end of a filter that is one range. For example, the end of the run's posting date range lets you calculate days overdue at the end of the period instead of today.
 
 A row where the formula fails shows **#ERROR**.
+
+## Group a number into ranges
+
+Ranges turn a number into groups, such as orders by size. In the viewer you don't need to write the formula:
+
+1. In the **Calculated** panel, choose **Ranges** and pick a number column.
+2. In the **Group into ranges** dialog, change the **Title** if you want, and keep the proposed limits or type your own in **Limits, separated by semicolons**, from the smallest to the largest. The dialog shows the ranges they make. Each limit belongs to the range it starts.
+3. Choose **Add**, then use the new column as a pivot row, a chart category or a slicer.
+
+The ranges are listed from the smallest to the largest, and a blank number has no range. **Edit** opens the ranges again. To group a list in one step, use **Group into ranges…** in the menu of its column. See [Group by number ranges](workspace-list-and-pivot.md#group-by-number-ranges).
+
+The result is a calculated column with the `band` function, which you can also write yourself, for example in the Workspace Studio.
 
 ## Totals of a calculated column
 

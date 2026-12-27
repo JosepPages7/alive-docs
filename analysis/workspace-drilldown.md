@@ -1,6 +1,6 @@
 ---
 title: Drill down to source rows and Business Central pages
-description: How to see the rows behind a total in the Details pane, how cells open Business Central pages, and how designers set what a column opens.
+description: How to see the rows behind a total in the Details pane, how cells open Business Central pages or another workspace, and how designers set what a column opens.
 ---
 
 # Drill down to source rows and Business Central pages
@@ -17,6 +17,8 @@ The **Details pane** shows the dataset rows behind a number. Open it in any of t
 | Grouped list | Double-click a group row, or right-click it and choose **Show source rows**. |
 | Chart | Double-click or right-click a bar, slice or point. |
 | KPI tile | Double-click the tile, or right-click it. |
+
+When a chart mark or KPI tile has more to offer, such as **Drill through** or another workspace, a right-click opens a menu instead. Choose **Show source rows** there.
 
 The pane opens below the page and names the view and the cell it came from, with a summary such as the total and the row count. It has its own **Export** to Excel or CSV. Choose **Dock on the right** or **Dock at the bottom** to move it, **Maximize** to give it the whole page, and close it when you're done. A new run of the dataset closes it.
 
@@ -38,6 +40,25 @@ FlowFields, totals, generated date columns, scripts, reports and typed tables ha
 
 To open another page of the workspace filtered to a cell instead, use **Drill through**. See [Drill through to another page](workspace-views-and-pages.md#drill-through-to-another-page).
 
+## Open another workspace from a cell
+
+When a cell belongs to a record such as a customer or an item, you can open another workspace filtered to that record.
+
+1. Right-click the cell. On a phone, touch and hold it.
+2. Choose **Open … in another workspace**, for example **Open Customer 10000 in another workspace**. If the rows behind the cell belong to several records, choose **Open in another workspace** and pick the record.
+
+If one other workspace opens from that kind of record, it opens at once. If several do, the **ALive Workspaces** list opens so that you can choose one.
+
+You can do this from the cells of a list, group rows, pivot members and values, chart marks, KPI tiles and the rows of the Details pane. The other workspace takes only the record: not the period, and not the filters of the workspace you came from.
+
+The choice isn't shown when:
+
+- No other workspace that you can run opens from that kind of record. See [Open a workspace from a card or list](workspace-open-in-context.md).
+- The dataset is a script, a report, a financial report, a typed table or an Append dataset.
+- The column can hold different kinds of records, such as Source No., which is a customer or a vendor.
+- The query runs for several companies.
+- The view is a Sheet view.
+
 ## Set what a column opens (designers)
 
 1. In the **ALive Workspace Studio**, select the layout column.
@@ -53,4 +74,5 @@ To open another page of the workspace filtered to a cell instead, use **Drill th
 ## Related information
 
 - [List and pivot views](workspace-list-and-pivot.md)
+- [Open a workspace from a card or list](workspace-open-in-context.md)
 - [Design the layout columns of a dataset](workspace-layout-columns.md)

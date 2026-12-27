@@ -28,12 +28,12 @@ Choose **Filters** on the right edge of the viewer. You can also choose **Filter
 | Column type | Operators |
 | --- | --- |
 | Number | is any of, is not, =, ≠, >, ≥, <, ≤, is blank, is not blank |
-| Date | A period first (**This year**, **Last year**, **Year to date**, **Last 12 months**, **Last 24 months**, **This month**, **Last month**, and with fiscal periods **This fiscal year**, **Fiscal year to date**, **Last fiscal year**, **This accounting period**), then the number operators |
+| Date | A period first (**Before today**, **Today**, **Next 7 days**, **Next 30 days**, **This year**, **Last year**, **Year to date**, **Last 12 months**, **Last 24 months**, **This month**, **Last month**, and with fiscal periods **This fiscal year**, **Fiscal year to date**, **Last fiscal year**, **This accounting period**), then the number operators |
 | Text and others | is any of, is not, =, ≠, contains, is blank, is not blank |
 
-**is any of** and **is not** open a list of the column's values with their row counts. Periods are worked out from the Business Central work date each time the view is built.
+**is any of** and **is not** open a list of the column's values with their row counts. Periods are worked out from the Business Central work date each time the view is built. **Next 7 days** and **Next 30 days** start with today. **is blank** also finds an option field left on its blank value.
 
-Add the same column twice to filter a range, for example amount ≥ 1000 and amount < 5000.
+Add the same column twice to filter a range, for example amount ≥ 1000 and amount < 5000. For a range of dates, you can also use a slicer with its **From** and **To** dates. See [Slicers](workspace-charts-kpis-slicers.md#slicers).
 
 ## Page filters across datasets
 
