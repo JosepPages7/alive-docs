@@ -1960,7 +1960,7 @@ html:has(.video-modal[open]) nav.top {
           </div>
           <div class="sec-arch-item">
             <dt>Optional AI, kept in a separate app</dt>
-            <dd>ALive AI installs as its own extension so ALive Analysis alone never makes an outbound call. When installed, it sends schema metadata only using your own AI provider key.</dd>
+            <dd>ALive AI installs as its own extension so ALive Analysis alone never makes an outbound call. When installed, it sends schema metadata only, using your own AI provider key, plus the pictures users attach if your administrator allows them.</dd>
           </div>
         </dl>
       </div>
@@ -1972,13 +1972,13 @@ html:has(.video-modal[open]) nav.top {
   <div class="inner">
     <div class="split ai-split">
       <div>
-        <h2>ALive AI: optional assistant that never sees your figures</h2>
+        <h2>ALive AI: optional assistant that never reads your records</h2>
         <p class="sub">Describe the analysis you need and ALive AI designs workspaces, writes or fixes AL scripts, and suggests views using metadata only.</p>
         <div class="ai-callout">
           <p class="ai-callout-title">Separate optional Business Central extension · Pro + AI plan only</p>
           <p>Requires the Pro + AI plan and your company's own AI provider key (Anthropic, Azure OpenAI, Google Gemini, Mistral, or OpenAI and any endpoint compatible with its API). Installing ALive Analysis alone never contacts any AI service.</p>
         </div>
-        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Works from table and field definitions only, never a row that a query, report or script returns.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Builds, refines and explains workspaces, suggests views, and writes, fixes or explains AL scripts, compiling every script from metadata alone.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Values inside an existing workspace or script are hidden behind placeholders before anything is sent, unless the user chooses to send a script as written.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Your administrator chooses the provider, sets monthly caps, and keeps a readable request log; you review every generated workspace before you keep it.</span></li></ul>
+        <ul class="checks"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Works from table and field definitions only, never a row that a query, report or script returns.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Builds, refines and explains workspaces, suggests views, and writes, fixes or explains AL scripts, compiling every script from metadata alone.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Values inside an existing workspace or script are hidden behind placeholders before anything is sent, unless the user chooses to send a script as written.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Pictures of a sample are off until your administrator allows them: a picture goes to your AI provider as it is, with any data it shows.</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Your administrator chooses the provider, sets monthly caps, and keeps a readable request log; you review every generated workspace before you keep it.</span></li></ul>
         <div class="ai-actions">
           <button type="button" class="btn-sec" data-video-src="./assets/landing/video/ai.mp4" data-video-poster="./assets/landing/video/ai.webp" data-video-caption="Visual queries: one prompt generates two BC queries (Customers and Open Entries) with joins, KPIs, charts, and drilldown to Business Central."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: visual queries</span></button>
           <button type="button" class="btn-sec" data-video-src="./assets/landing/video/ai-script.mp4" data-video-poster="./assets/landing/video/ai-script.webp" data-video-caption="AL script: for entry-by-entry running balances that a query cannot express, ALive AI writes and compiles a read-only AL script from metadata only."><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span>Demo: AL script</span></button>

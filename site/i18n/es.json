@@ -170,11 +170,11 @@
   "scripts.watch": "Ver a ALive AI escribir un script AL",
   "scripts.shot": "Un Dataset de script en el editor del Studio.",
 
-  "ai.title": "ALive AI: asistente opcional que nunca ve sus cifras",
+  "ai.title": "ALive AI: asistente opcional que nunca lee sus registros",
   "ai.lead": "Describa el análisis que necesita y ALive AI diseña Workspaces, escribe o corrige scripts AL y sugiere vistas usando solo metadatos.",
   "ai.plan.lead": "Extensión aparte y opcional para Business Central · Solo en el plan Pro + AI",
   "ai.plan.body": "Requiere el plan Pro + AI y la clave propia de su empresa en el proveedor de IA (Anthropic, Azure OpenAI, Google Gemini, Mistral, u OpenAI y cualquier endpoint compatible con su API). Instalar ALive Analysis por sí sola nunca contacta con ningún servicio de IA.",
-  "ai.list": "Trabaja solo con definiciones de tablas y campos, nunca con una fila devuelta por una consulta, informe o script.|Crea, mejora y explica Workspaces, sugiere vistas y escribe, corrige o explica scripts AL compilándolos únicamente a partir de metadatos.|Los valores de un Workspace o script existentes se ocultan tras marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual.|Su administrador elige el proveedor, fija límites mensuales y conserva un registro legible; usted revisa cada Workspace generado antes de conservarlo.",
+  "ai.list": "Trabaja solo con definiciones de tablas y campos, nunca con una fila devuelta por una consulta, informe o script.|Crea, mejora y explica Workspaces, sugiere vistas y escribe, corrige o explica scripts AL compilándolos únicamente a partir de metadatos.|Los valores de un Workspace o script existentes se ocultan tras marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual.|Las imágenes de una muestra están desactivadas hasta que su administrador las permita: una imagen va a su proveedor de IA tal cual, con los datos que muestre.|Su administrador elige el proveedor, fija límites mensuales y conserva un registro legible; usted revisa cada Workspace generado antes de conservarlo.",
   "ai.watch.query": "Demo: consultas visuales",
   "ai.watch.script": "Demo: script AL",
   "ai.shot.query": "Consultas visuales: una sola frase genera dos consultas de BC (Customers y Open Entries) con combinaciones, KPI, gráficos y navegación a Business Central.",
@@ -252,7 +252,7 @@
   "sec.arch.5.title": "API AL pública; los objetos internos siguen internos",
   "sec.arch.5.text": "Otras extensiones pueden conectar sus propias páginas a Abrir en contexto mediante una API AL pública ligera, mientras ALive Analysis mantiene internos su motor y su almacenamiento. Las tablas y los campos marcados con Access = Internal en cualquier extensión nunca se ofrecen ni se ejecutan en consultas ni en scripts.",
   "sec.arch.6.title": "IA opcional, separada en otra aplicación",
-  "sec.arch.6.text": "ALive AI se instala como extensión independiente para que ALive Analysis por sí sola nunca haga llamadas salientes. Al instalarla, envía solo metadatos de esquema con su propia clave de proveedor de IA.",
+  "sec.arch.6.text": "ALive AI se instala como extensión independiente para que ALive Analysis por sí sola nunca haga llamadas salientes. Al instalarla, envía solo metadatos de esquema con su propia clave de proveedor de IA, más las imágenes que adjunten los usuarios si su administrador lo permite.",
 
   "prices.title": "Precios sencillos por usuario",
   "prices.sub": "Por usuario y mes, a través de Microsoft AppSource, que ofrecerá una prueba gratuita de un mes de cada plan de pago. Solo para Business Central online.",

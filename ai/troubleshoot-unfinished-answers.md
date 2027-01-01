@@ -16,12 +16,13 @@ When the AI model stops without finishing a workspace, script, views, or explana
 | The AI model answered without a script. Try again, or say it in other words. | Describe the script more precisely and choose **Regenerate**. |
 | The AI model answered without views. Try again, or say it in other words. | Choose **Regenerate**, or say what the views should show. |
 | The AI model gave no explanation. Try again. | Choose **Regenerate**. |
+| The AI model gave no description of the pictures. Try again. | The pictures stay attached. Choose **Describe the attached pictures** again, or attach clearer ones. |
 
 ## The answer was cut off
 
 | Message | Cause and fix |
 |---|---|
-| The AI model's answer was cut off at its output token limit. Raise Max Output Tokens of the provider on the ALive AI Setup page, or ask for a smaller workspace. | Raise **Max Output Tokens** of the provider in the **Providers** list, or ask for less. The script and views dialogs show the same message without "or ask for a smaller workspace". |
+| The AI model's answer was cut off at its output token limit. Raise Max Output Tokens of the provider on the ALive AI Setup page, or ask for a smaller workspace. | Raise **Max Output Tokens** of the provider in the **Providers** list, or ask for less. The script and views dialogs show the same message without "or ask for a smaller workspace". When you describe pictures, it ends with "or attach fewer pictures". |
 
 With the Azure OpenAI provider, Business Central's AI module detects truncated tool-call arguments and triggers this message, but it can't detect cut-off plain-text answers. If plain-text results look incomplete, raise **Max Output Tokens** or set it to 0.
 

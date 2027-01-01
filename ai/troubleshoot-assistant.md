@@ -20,6 +20,10 @@ The Studio checks when it opens: after a change to the setup, close the Studio a
 
 **Suggest views…** in the viewer requires either **ALV Workspace Admin** or **ALV WS Suggest Views** (assigned directly or through a security group, alongside **ALV Workspace User** and **ALV AI User**). It is available in any run of a workspace you can open.
 
+## The Attach a picture button isn't available
+
+**Attach a picture** is dimmed in the **Describe a workspace** dialog when **Allow Pictures** is off on the **ALive AI Setup** page, or when the provider is **Azure OpenAI**. To learn more, see [Allow pictures of a sample](set-up-alive-ai.md#allow-pictures-of-a-sample).
+
 ## A message instead of the dialog
 
 If the provider, model, endpoint, key, notice agreement or a monthly cap is missing, ALive AI shows a message instead of opening the dialog, for example "Enter the key of the Anthropic provider on the ALive AI Setup page." To fix it, see [Troubleshoot ALive AI setup](troubleshoot-setup.md).
@@ -31,6 +35,10 @@ If the provider, model, endpoint, key, notice agreement or a monthly cap is miss
 | Only a workspace administrator can design workspaces. | You need the **ALV Workspace Admin** permission set of ALive Analysis. |
 | You do not have permission to ask for suggested views. Ask your administrator for the "ALV WS Suggest Views" permission set. | Assign **ALV WS Suggest Views** (directly or via a security group) alongside **ALV Workspace User** and **ALV AI User**, or assign **ALV Workspace Admin**. |
 | Describe the analysis you need first. | Type a description, or choose a sample, before **Generate**. |
+| The attached pictures are not described yet. Choose the link below your text to describe or remove them first. | Choose **Describe the attached pictures**, and then **Send and describe them** or **Remove them**. Then choose **Generate**. |
+| You can attach up to 5 pictures. | Describe the attached pictures first, or remove them. Then attach more. |
+| Image is not in valid format | The file isn't a picture that Business Central can read. Save it as PNG or JPG and attach it again. |
+| Pictures cannot be sent: an administrator allows them on the ALive AI Setup page, and the Azure OpenAI provider does not take them. | **Allow Pictures** was turned off or the provider changed while the dialog was open. Ask your administrator, or describe the analysis in words. |
 | Describe what the script should show first. | Type what the script should show before **Generate**. |
 | The editor has no script yet. | Fix and explain need a script in the editor. Use **Write a script…** instead. |
 | Generate a workspace first. | You chose **Keep it** before a result came. Choose **Generate** first. |

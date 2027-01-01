@@ -53,7 +53,8 @@ exporting to Excel, an external BI platform or an Excel reporting add-in.
   extension tables, reports, financial reports, scripts, multi-company),
   Pro + AI (the separate ALive AI app). Business Central online only.
 - ALive AI is a separate, optional app that sends metadata only, never a
-  record value; "nothing leaves" claims are about ALive Analysis alone.
+  record value (one exception, off by default: the pictures of a sample a
+  user attaches, when an administrator allows them); "nothing leaves" claims are about ALive Analysis alone.
 - ALive Code (a full-trust developer tool that can write data) stays off
   this page.
 - No analytics, no cookies, no published email address.

@@ -1,6 +1,6 @@
 ---
 title: Describe a workspace
-description: How to have ALive AI design a new workspace from a description in the Workspace Studio, and what to check before you share it.
+description: How to have ALive AI design a new workspace from a description or from pictures of a sample in the Workspace Studio, and what to check before you share it.
 ---
 
 # Describe a workspace
@@ -17,6 +17,26 @@ description: How to have ALive AI design a new workspace from a description in t
 
 > [!IMPORTANT]
 > Name tables and fields, but never type customer names, amounts or other business data. The description is sent to the AI provider.
+
+## Start from pictures of a sample
+
+If you have an example of what you want, such as a screenshot of a report, a chart, a table, a data model or a drawing by hand, the AI model can describe it for you. You correct the description, and the workspace is designed from that text.
+
+Pictures are off by default. An administrator turns on **Allow Pictures** on the **ALive AI Setup** page. Until then, the link doesn't show and the **Attach a picture** button isn't available.
+
+1. In the **Describe a workspace** dialog, choose **Attach pictures of a sample** below the text box, or the **Attach a picture** button, and select a PNG or JPG file. Nothing is sent yet.
+2. To add another picture, choose **Attach a picture** again. You can attach up to 5, one at a time. When several pictures show the same report, such as its page, its data model and its formulas, attach them together: one explains another.
+3. Choose **Describe the attached pictures (`<n>`)**. A menu says which provider the pictures go to. Choose **Send and describe them**, or **Remove them** to send nothing.
+4. The description is added below the text you typed. Read it and correct it. What the model wasn't sure about is a question in square brackets: answer it or delete it. Replace the names of tables and fields that are different in Business Central.
+5. Choose **Generate**.
+
+> [!IMPORTANT]
+> The pictures go to the AI provider as they are, with any customer names, amounts or other business data they show. Blurring a name isn't always enough to hide it: cut it out of the picture. To learn more, see [What ALive AI sends to the AI provider](what-alive-ai-sends.md#pictures-of-a-sample).
+
+- The result isn't a copy of the picture. The assistant builds what the description says with your tables and the views ALive Workspaces has.
+- You can't paste a picture, and PDF and Power BI (.pbix) files aren't supported. Attach a screenshot instead.
+- Describing the pictures takes one request, whatever their number. It counts toward the monthly caps.
+- Pictures aren't available with the **Azure OpenAI** provider, and the model must be able to read images.
 
 ## What the result shows
 
@@ -53,6 +73,7 @@ If what you ask needs a table that isn't in the list, the assistant usually ends
 ## Limits
 
 - Up to 20 requests per **Generate**.
+- Up to 5 pictures of a sample at a time.
 - Up to 5 datasets per workspace, and up to 8 data items per query.
 - Up to 12 views on up to 6 pages.
 

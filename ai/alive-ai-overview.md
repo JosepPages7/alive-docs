@@ -5,17 +5,17 @@ description: What ALive AI is, what it does for workspace administrators, what i
 
 # ALive AI overview
 
-ALive AI is an add-on for ALive Analysis in Business Central that helps administrators design ALive Workspaces and scripts with an AI model, and lets authorized users get suggested views, without sending any business data to the model.
+ALive AI is an add-on for ALive Analysis in Business Central that helps administrators design ALive Workspaces and scripts with an AI model, and lets authorized users get suggested views. It never reads your business data.
 
 ALive AI is a separate, optional extension installed alongside [ALive Analysis](../analysis/). Without ALive AI, ALive Analysis works as usual and makes no outbound AI calls.
 
 ## What ALive AI does
 
-ALive AI adds an assistant to the ALive Workspace Studio. You describe what you need in your own words, and an AI model proposes the design. The model is told how your tables are defined (names, fields, relations, FlowField formulas), never what they contain. It can't read, count or sample a record, and it can't run a query, a report or a script.
+ALive AI adds an assistant to the ALive Workspace Studio. You describe what you need in your own words, and an AI model proposes the design. The model is told how your tables are defined (names, fields, relations, FlowField formulas), never what they contain. It can't read, count or sample a record, and it can't run a query, a report or a script. If an administrator allows it, you can also attach pictures of a sample, which go as they are. To learn more, see [What ALive AI sends to the AI provider](what-alive-ai-sends.md#pictures-of-a-sample).
 
 | Feature | Where you find it | What it does |
 |---|---|---|
-| [Describe a workspace](describe-a-workspace.md) | Workspace Studio, **+** menu and the open workspace's **…** menu | Designs a new workspace (datasets, views and pages) from your description. |
+| [Describe a workspace](describe-a-workspace.md) | Workspace Studio, **+** menu and the open workspace's **…** menu | Designs a new workspace (datasets, views and pages) from your description, or from a description of pictures you attach. |
 | [Improve or explain a workspace](improve-or-explain-a-workspace.md) | Workspace Studio, the open workspace's **…** menu | Proposes changes to the open workspace, or explains what it shows. |
 | [Write, fix or explain a script](script-assistant.md) | The code editor of a code dataset (**Assistant** menu), or **Fix with AI…** on a failed script in a Studio viewer run | Writes a dataset script, fixes one that doesn't compile or failed, or explains it. |
 | [Suggest views](suggest-views.md) | The workspace viewer, **Views** menu | Proposes list, pivot, chart, KPI and slicer views (arranged in panes) for one dataset from its columns. Available to workspace administrators and users with **ALive Workspaces Suggest Views**. |
@@ -38,7 +38,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 
 ## What ALive AI is not for, and its limits
 
-- It doesn't answer questions about your figures. It never sees them, so it can't tell you a total or a trend, or notice that a result looks wrong.
+- It doesn't answer questions about your figures. It can't read them, so it can't tell you a total or a trend, or notice that a result looks wrong.
 - It doesn't post documents or change data, and workspace users don't see it unless an administrator assigns them **ALV AI User** and **ALive Workspaces Suggest Views** (which grants **Suggest views…** in the viewer only).
 - A proposal can be wrong: a table that doesn't answer your question, a filter that is too broad, a period you didn't mean. Review the datasets and run the workspace before you share it.
 - It designs with the tables an administrator lists (28 standard tables by default), plus the tables a workspace or script already uses when you ask to improve, explain or fix it.

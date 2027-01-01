@@ -1,11 +1,11 @@
 ---
 title: What ALive AI sends to the AI provider
-description: What a request from ALive AI contains, what it never contains, how values in existing workspaces and scripts are hidden, and where data is stored.
+description: What a request from ALive AI contains, what it never contains, how values in existing workspaces and scripts are hidden, when pictures are sent, and where data is stored.
 ---
 
 # What ALive AI sends to the AI provider
 
-ALive AI sends the AI provider definitions of your data and the text you type, never record values.
+ALive AI sends the AI provider definitions of your data and the text you type. It never adds a record value to a request. Only a [picture you attach](#pictures-of-a-sample) can show your data, and pictures are off until an administrator allows them.
 
 ## What a request can contain
 
@@ -16,10 +16,11 @@ ALive AI sends the AI provider definitions of your data and the text you type, n
 - What compiling a script reports.
 - ALive AI's own instructions. Administrators can read them with **AI Instructions** on the **ALive AI Setup** page.
 - The text you type, and the model's earlier answers in the same conversation.
+- The pictures you attach in **Describe a workspace**, only while **Allow Pictures** is on. To learn more, see [Pictures of a sample](#pictures-of-a-sample).
 
 ## What a request never contains
 
-- A record value: no field value, no row that a query, report or script returns, and no row of a typed table.
+- A record value read from your database: no field value, no row that a query, report or script returns, and no row of a typed table.
 - Your user name or the company name. ALive AI doesn't add them.
 - The provider key. It travels only in an HTTP header and is never part of the text sent.
 
@@ -34,6 +35,17 @@ A workspace or script can hold values someone typed in, such as a customer numbe
 - Never sent: the rows of a [typed table dataset](../analysis/workspace-typed-table-dataset.md) (only the names and types of its columns), report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats, **Sheet** view workbooks (cells and formulas), **Text** view contents, workspace translations, and query diagram geometry.
 
 For a script, you can choose **Send as written** in the **Values** option of the dialog. The default is **Hide values**. To learn more, see [Write, fix or explain a script](script-assistant.md).
+
+## Pictures of a sample
+
+Users can attach pictures of a sample, such as a screenshot of a report, when they [describe a workspace](describe-a-workspace.md#start-from-pictures-of-a-sample). This is the one thing ALive AI can't check or hide values in, so it's off by default.
+
+- Pictures are sent only while an administrator has **Allow Pictures** turned on, on the **ALive AI Setup** page. ALive AI checks it before every request with pictures.
+- A picture goes to the provider as it is, with any customer names, amounts or other business data it shows. The dialog says so each time before it sends pictures, and offers to remove them instead.
+- Business Central doesn't keep the pictures. The request log and **Sent to the AI Provider** show only a marker with the size in place of each picture.
+- The description the model writes is text like any other: it's in the request log, and it's sent again when you choose **Generate**. The model is told to leave names and amounts out. Check it, and delete any it copied.
+- What a camera stores in the file, such as the place and the time, is left out.
+- The **Azure OpenAI** provider takes no pictures.
 
 ## Run errors go only when you agree
 
@@ -50,7 +62,7 @@ The names and definitions of tables, fields and reports are sent, custom ones in
 
 - Requests go over HTTPS only to the provider your administrator chose, under your organization's agreement with it. They may be processed outside your environment's geography.
 - The setup and the request log stay in your Business Central environment, and provider keys in its isolated storage. ALive AI sends no data and no telemetry to its publisher.
-- To see exactly what was sent, choose the value of **Sent to the AI Provider** in an assistant dialog. Administrators see every request on the **ALive AI Requests** page. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
+- To see what was sent, choose the value of **Sent to the AI Provider** in an assistant dialog. Administrators see every request on the **ALive AI Requests** page. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
 
 ## Related information
 

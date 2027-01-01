@@ -170,11 +170,11 @@
   "scripts.watch": "Watch ALive AI write an AL script",
   "scripts.shot": "A script dataset in the Studio's editor.",
 
-  "ai.title": "ALive AI: optional assistant that never sees your figures",
+  "ai.title": "ALive AI: optional assistant that never reads your records",
   "ai.lead": "Describe the analysis you need and ALive AI designs workspaces, writes or fixes AL scripts, and suggests views using metadata only.",
   "ai.plan.lead": "Separate optional Business Central extension · Pro + AI plan only",
   "ai.plan.body": "Requires the Pro + AI plan and your company's own AI provider key (Anthropic, Azure OpenAI, Google Gemini, Mistral, or OpenAI and any endpoint compatible with its API). Installing ALive Analysis alone never contacts any AI service.",
-  "ai.list": "Works from table and field definitions only, never a row that a query, report or script returns.|Builds, refines and explains workspaces, suggests views, and writes, fixes or explains AL scripts, compiling every script from metadata alone.|Values inside an existing workspace or script are hidden behind placeholders before anything is sent, unless the user chooses to send a script as written.|Your administrator chooses the provider, sets monthly caps, and keeps a readable request log; you review every generated workspace before you keep it.",
+  "ai.list": "Works from table and field definitions only, never a row that a query, report or script returns.|Builds, refines and explains workspaces, suggests views, and writes, fixes or explains AL scripts, compiling every script from metadata alone.|Values inside an existing workspace or script are hidden behind placeholders before anything is sent, unless the user chooses to send a script as written.|Pictures of a sample are off until your administrator allows them: a picture goes to your AI provider as it is, with any data it shows.|Your administrator chooses the provider, sets monthly caps, and keeps a readable request log; you review every generated workspace before you keep it.",
   "ai.watch.query": "Demo: visual queries",
   "ai.watch.script": "Demo: AL script",
   "ai.shot.query": "Visual queries: one prompt generates two BC queries (Customers and Open Entries) with joins, KPIs, charts, and drilldown to Business Central.",
@@ -252,7 +252,7 @@
   "sec.arch.5.title": "Public AL API; internal objects stay internal",
   "sec.arch.5.text": "Other extensions can wire their own pages into Open in context through a thin public AL API, while ALive Analysis keeps its own engine and storage internal. Tables and fields marked Access = Internal in any extension are never offered or run in queries or scripts.",
   "sec.arch.6.title": "Optional AI, kept in a separate app",
-  "sec.arch.6.text": "ALive AI installs as its own extension so ALive Analysis alone never makes an outbound call. When installed, it sends schema metadata only using your own AI provider key.",
+  "sec.arch.6.text": "ALive AI installs as its own extension so ALive Analysis alone never makes an outbound call. When installed, it sends schema metadata only, using your own AI provider key, plus the pictures users attach if your administrator allows them.",
 
   "prices.title": "Simple per-user pricing",
   "prices.sub": "Per user, per month, through Microsoft AppSource, which will give each paid plan a one-month free trial. Business Central online only.",
