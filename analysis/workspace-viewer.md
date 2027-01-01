@@ -45,6 +45,7 @@ Choose the active tab, or right-click any tab:
 | **Expand all groups** / **Collapse all groups** | For a grouped list. |
 | **Reset this view** | Clears the view's settings: it becomes a plain list of the dataset's layout columns, as designed. |
 | **Export** | **To Excel** or **To CSV** (requires Business Central's `EXCEL EXPORT ACTION` permission set); a chart also **As an image (PNG)**. |
+| **Share this view…** | Lets everyone who may open the workspace add a copy of this view to their own views. Not for slicer and Sheet views. See [Share a view](workspace-shared-views.md). |
 | **Delete** | Deletes the view (available while the side panel is open; the last view can't be deleted). |
 
 The tab menu of a Sheet view is shown only while the side panel is open and offers **Rename**, **Panes**, **Pages** and **Delete**.
@@ -68,6 +69,7 @@ Find doesn't look in a list's column titles and grand total, or in the values of
 | **Suggest views…** | Administrators, or users with **ALive Workspaces Suggest Views** + **ALive AI User** (when ALive AI is installed) | Asks ALive AI to propose list, pivot, chart, KPI, and slicer views for a dataset. See [Suggest views](../ai/suggest-views.md). |
 | **Save as default views for all users…** | Administrators, in a viewer opened from the Studio | Saves the current views, panes and pages as everyone's starting point. |
 | **New page** | Everyone | Adds a page with a new view. |
+| **Shared views…** | Everyone | Lists the views that users of this workspace share, and adds a copy of one to your own views. See [Share a view](workspace-shared-views.md). |
 | **Reset the pane layout** | Administrators, in a viewer opened from the Studio | Puts every view of the page back in one pane. |
 | **Reset my views…** | Everyone | Discards your own view changes and returns to the default views. |
 
@@ -102,3 +104,4 @@ On a phone, or in any narrow window, the viewer adapts:
 
 - [ALive Workspaces overview](workspaces-overview.md)
 - [Filter views and pages](workspace-filters.md)
+- [Share a view](workspace-shared-views.md)

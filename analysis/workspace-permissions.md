@@ -18,6 +18,8 @@ Access to ALive Workspaces has two levels: administrators design and share works
 | Share workspaces (**Permissions…**) | Yes | No |
 | Save default views for all users | Yes, from a viewer opened in the Studio | No |
 | Change their own views, filters and calculated columns | Yes | Yes |
+| [Share a view](workspace-shared-views.md) with everyone who may open the workspace, and add shared views | Yes | Yes |
+| Remove a shared view | Any | Only those they shared |
 | Export a view to Excel or CSV | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) |
 | Schedule workspaces in the background | Yes | With **ALive Workspaces Scheduler** |
 | Suggest views and ask questions in the viewer (with ALive AI) | Yes | With **ALive Workspaces Suggest Views** and **ALive AI User** |
