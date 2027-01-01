@@ -74,7 +74,7 @@ Your changes to views, panes and pages are saved for you automatically.
 
 ## Export
 
-**To Excel** and **To CSV** require Business Central's **`EXCEL EXPORT ACTION`** permission set. **To Excel** exports the view's values with their number formats, so Excel can calculate with them. **To CSV** exports the text as shown. A **Graphics** or **KPI** view exports the data it shows as a table: its fields, filters and Top / Bottom limits, one row per member. A **Graphics** view also exports **As an image (PNG)**. **Slicer**, **Text** and **Sheet** views have no export. The Details pane has its own **Export**. In an online sandbox without Pro, custom workspace exports include an evaluation note.
+**To Excel** and **To CSV** require Business Central's **`EXCEL EXPORT ACTION`** permission set. **To Excel** exports the view's values with their number formats, so Excel can calculate with them. **To CSV** exports the text as shown. A **Graphics** or **KPI** view exports the data it shows as a table: its fields, filters and Top / Bottom limits, one row per member. With **Show periods without data** on, the added periods are rows without values. A **Graphics** view also exports **As an image (PNG)**. **Slicer**, **Text** and **Sheet** views have no export. The Details pane has its own **Export**. In an online sandbox without Pro, custom workspace exports include an evaluation note.
 
 ## Status bar
 
