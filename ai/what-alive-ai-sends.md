@@ -13,6 +13,7 @@ ALive AI sends the AI provider definitions of your data and the text you type. I
 - Report names and the columns their definition declares (the report doesn't run), and the names and descriptions of your financial reports.
 - The workspaces and scripts the assistant designs, or that you ask it to improve, fix or explain.
 - For **Suggest views**, the column list of one dataset (without calculated column formulas; for script datasets and Append datasets over scripts, columns whose names or titles were computed dynamically are sent only by column ID).
+- For **Ask a question**, the same column list of every dataset that has run, your question with the names it found in the data hidden, and which columns hold them. To learn more, see [Names in a question](#names-in-a-question).
 - What compiling a script reports.
 - ALive AI's own instructions. Administrators can read them with **AI Instructions** on the **ALive AI Setup** page.
 - The text you type, and the model's earlier answers in the same conversation.
@@ -24,7 +25,7 @@ ALive AI sends the AI provider definitions of your data and the text you type. I
 - Your user name or the company name. ALive AI doesn't add them.
 - The provider key. It travels only in an HTTP header and is never part of the text sent.
 
-Each dialog tells you not to type business data. If you type a customer name or an amount, that text is sent.
+Each dialog tells you not to type business data. If you type a customer name or an amount, that text is sent. Only **Ask a question** looks for names in what you type.
 
 ## Values in existing workspaces and scripts are hidden
 
@@ -35,6 +36,12 @@ A workspace or script can hold values someone typed in, such as a customer numbe
 - Never sent: the rows of a [typed table dataset](../analysis/workspace-typed-table-dataset.md) (only the names and types of its columns), report and financial report options (only whether they are set), page filters, drill-downs, view widths and formats, **Sheet** view workbooks (cells and formulas), **Text** view contents, workspace translations, and query diagram geometry.
 
 For a script, you can choose **Send as written** in the **Values** option of the dialog. The default is **Hide values**. To learn more, see [Write, fix or explain a script](script-assistant.md).
+
+## Names in a question
+
+When you [ask a question](ask-a-question.md) in the viewer, each name that the loaded rows hold is replaced with a placeholder (`«v1»`) in your browser, before the question is sent. The provider learns which columns hold the name, never the name, and the viewer puts it back in the filter of the answer.
+
+What the loaded rows don't hold is sent as you type it, such as a misspelled name. So are everyday words and the words of column and dataset titles.
 
 ## Pictures of a sample
 
@@ -62,7 +69,7 @@ The names and definitions of tables, fields and reports are sent, custom ones in
 
 - Requests go over HTTPS only to the provider your administrator chose, under your organization's agreement with it. They may be processed outside your environment's geography.
 - The setup and the request log stay in your Business Central environment, and provider keys in its isolated storage. ALive AI sends no data and no telemetry to its publisher.
-- To see what was sent, choose the value of **Sent to the AI Provider** in an assistant dialog. Administrators see every request on the **ALive AI Requests** page. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
+- To see what was sent, choose the value of **Sent to the AI Provider** in an assistant dialog, or **What was sent** under a question. Administrators see every request on the **ALive AI Requests** page. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
 
 ## Related information
 

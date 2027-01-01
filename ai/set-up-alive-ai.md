@@ -25,7 +25,7 @@ An ALive AI administrator sets up ALive AI once per environment on the **ALive A
 7. Optionally, set the caps and **Log Retention (Days)**, and choose **Tables for New Designs** to change the tables the assistant designs with. To learn more, see [Usage caps and the request log](caps-and-request-log.md) and [Tables for new designs](#tables-for-new-designs).
 8. Choose **Test Connection**. ALive AI sends two short, fixed requests. When they succeed, a message names the model, the number of requests and the tokens.
 9. Check that the **Status** field shows: "Ready: requests are sent to the chosen provider."
-10. Give the users who design workspaces **ALV AI User** and **ALV Workspace Admin** (from ALive Analysis). To let non-admin workspace users use **Suggest views…** in the viewer, assign **ALV AI User**, **ALV Workspace User**, and **ALV WS Suggest Views**.
+10. Give the users who design workspaces **ALV AI User** and **ALV Workspace Admin** (from ALive Analysis). To let non-admin workspace users use **Suggest views…** and **Ask a question…** in the viewer, assign **ALV AI User**, **ALV Workspace User**, and **ALV WS Suggest Views**.
 
 Users who have the Workspace Studio open must close and reopen it to see the assistant's actions.
 

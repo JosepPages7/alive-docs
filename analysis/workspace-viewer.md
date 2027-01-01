@@ -64,6 +64,7 @@ Find doesn't look in a list's column titles and grand total, or in the values of
 | Item | Who | What it does |
 | --- | --- | --- |
 | **Run options…** | Everyone | Runs the workspace again and asks for its filters first. See [Ask for filters at run](workspace-run-options.md). |
+| **Ask a question…** | The same users as **Suggest views…** | Opens a box where you type a question about the loaded data. ALive AI answers with one filtered view. See [Ask a question](../ai/ask-a-question.md). |
 | **Suggest views…** | Administrators, or users with **ALive Workspaces Suggest Views** + **ALive AI User** (when ALive AI is installed) | Asks ALive AI to propose list, pivot, chart, KPI, and slicer views for a dataset. See [Suggest views](../ai/suggest-views.md). |
 | **Save as default views for all users…** | Administrators, in a viewer opened from the Studio | Saves the current views, panes and pages as everyone's starting point. |
 | **New page** | Everyone | Adds a page with a new view. |

@@ -22,7 +22,7 @@ Set the caps on the **ALive AI Setup** page. Before each request, ALive AI check
 Things to know:
 
 - The caps count the entries of the request log in the current calendar month. If **Log Retention (Days)** is shorter than 30 days, older entries of the month are deleted and the caps count fewer requests. While a cap is set with such a retention, the **ALive AI Setup** page shows: "The monthly caps count the requests in the request log, and the log keeps them for `<n>` days only." Keep the log for at least 30 days, or set 0.
-- A conversation with the assistant can take several requests: up to 20 to describe, improve or explain a workspace or to write, fix or explain a script, and up to 10 to suggest views. Describing the pictures of a sample takes one. **Test Connection** takes two.
+- A conversation with the assistant can take several requests: up to 20 to describe, improve or explain a workspace or to write, fix or explain a script, and up to 10 to suggest views or answer a question. Describing the pictures of a sample takes one. **Test Connection** takes two.
 - A request that a cap or any other check stops is not logged, and the provider isn't called.
 - When the provider answers that it's busy (HTTP 429, 503 or 529), ALive AI sends the request once more after two seconds. That retry is a request of its own: it's logged and counts toward the caps.
 
@@ -56,12 +56,13 @@ The **Feature** values are:
 | `improveWorkspace`, `explainWorkspace` | **Improve this workspace**, **Explain this workspace** |
 | `writeScript`, `fixScript`, `explainScript` | **Write a script**, **Fix this script**, **Explain this script** |
 | `suggestViews` | **Suggest views** |
+| `askQuestion` | **Ask a question** |
 
 ## Log retention
 
 **Log Retention (Days)** sets how many days the log keeps an entry. The default is 90. 0 keeps every entry. Older entries are deleted when the next request is logged.
 
-Only ALive AI administrators can read or delete entries in the log. Users see the last request of their own conversation with **Sent to the AI Provider** in each assistant dialog.
+Only ALive AI administrators can read or delete entries in the log. Users see the last request of their own conversation with **Sent to the AI Provider** in each assistant dialog, or **What was sent** under a question.
 
 ## Related information
 

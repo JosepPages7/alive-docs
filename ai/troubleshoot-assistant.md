@@ -9,7 +9,7 @@ If the assistant's actions don't show or a message appears before you get a resu
 
 ## The assistant's actions don't show
 
-**Describe a workspace…**, **Improve this workspace…** and **Explain this workspace…** in the Studio, the assistant button of the code editor, and **Suggest views…** in the viewer show only when all of these are true:
+**Describe a workspace…**, **Improve this workspace…** and **Explain this workspace…** in the Studio, the assistant button of the code editor, and **Suggest views…** and **Ask a question…** in the viewer show only when all of these are true:
 
 - ALive AI is installed and **Enabled** on the **ALive AI Setup** page.
 - In an online production environment, the user is covered by the **ALive Pro + AI** plan (sandboxes are open for evaluation).
@@ -18,7 +18,7 @@ If the assistant's actions don't show or a message appears before you get a resu
 
 The Studio checks when it opens: after a change to the setup, close the Studio and open it again.
 
-**Suggest views…** in the viewer requires either **ALV Workspace Admin** or **ALV WS Suggest Views** (assigned directly or through a security group, alongside **ALV Workspace User** and **ALV AI User**). It is available in any run of a workspace you can open.
+**Suggest views…** and **Ask a question…** in the viewer require either **ALV Workspace Admin** or **ALV WS Suggest Views** (assigned directly or through a security group, alongside **ALV Workspace User** and **ALV AI User**). They are available in any run of a workspace you can open.
 
 ## The Attach a picture button isn't available
 
@@ -26,7 +26,7 @@ The Studio checks when it opens: after a change to the setup, close the Studio a
 
 ## A message instead of the dialog
 
-If the provider, model, endpoint, key, notice agreement or a monthly cap is missing, ALive AI shows a message instead of opening the dialog, for example "Enter the key of the Anthropic provider on the ALive AI Setup page." To fix it, see [Troubleshoot ALive AI setup](troubleshoot-setup.md).
+If the provider, model, endpoint, key, notice agreement or a monthly cap is missing, ALive AI shows a message instead of opening the dialog (or under the question, for **Ask a question**), for example "Enter the key of the Anthropic provider on the ALive AI Setup page." To fix it, see [Troubleshoot ALive AI setup](troubleshoot-setup.md).
 
 ## Messages in the dialog
 
@@ -51,12 +51,16 @@ If the provider, model, endpoint, key, notice agreement or a monthly cap is miss
 
 | Message | Cause and fix |
 |---|---|
-| Show the dataset in a view and run it first: the assistant needs its columns. | Show the dataset in a view of the viewer, run it, and choose **Suggest views…** again. |
+| Show the dataset in a view and run it first: the assistant needs its columns. | Show the dataset in a view of the viewer, run it, and choose **Suggest views…** or ask your question again. |
 | The dataset has no columns to suggest views for. Run it first. | Run the workspace so the dataset has columns. |
+| Wait until the data has loaded, then ask. | The names in your question are looked up in the loaded rows, so a question waits until all of them are there. |
+| The assistant did not answer. Try again, or say it in other words. | No answer came back. Ask again, and name the figure and the period. |
+| Not found in the loaded data: … | A name or text of your question is in no loaded row. Check how it's written. |
+| No loaded row matches. Another period may need to be loaded: Run options… in the Views menu. | Load the period your question is about with **Run options…**, and ask again. |
 
 ## When a run fails
 
-When the AI model doesn't finish, the dialog keeps its previous result and shows why. The requests the run sent stay in the request log and count toward the monthly caps. To learn more, see [Troubleshoot unfinished AI answers](troubleshoot-unfinished-answers.md).
+When the AI model doesn't finish, the dialog keeps its previous result and shows why. For a question, the reason shows under the box and no view opens. The requests the run sent stay in the request log and count toward the monthly caps. To learn more, see [Troubleshoot unfinished AI answers](troubleshoot-unfinished-answers.md).
 
 ## Related information
 

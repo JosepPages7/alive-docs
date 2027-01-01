@@ -20,7 +20,7 @@ Access to ALive Workspaces has two levels: administrators design and share works
 | Change their own views, filters and calculated columns | Yes | Yes |
 | Export a view to Excel or CSV | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) | Yes (also needs Business Central's `EXCEL EXPORT ACTION`) |
 | Schedule workspaces in the background | Yes | With **ALive Workspaces Scheduler** |
-| Suggest views in the viewer (with ALive AI) | Yes | With **ALive Workspaces Suggest Views** and **ALive AI User** |
+| Suggest views and ask questions in the viewer (with ALive AI) | Yes | With **ALive Workspaces Suggest Views** and **ALive AI User** |
 
 Both base permission sets include what ALive Analysis itself needs to run every kind of dataset, including scripts. Access to the business data comes from the user's other permission sets.
 
