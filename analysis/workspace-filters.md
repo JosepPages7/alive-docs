@@ -55,7 +55,7 @@ Use the pin button on a page filter to switch between this page and every page.
 
 ## Saving filters
 
-View filters and page filters are saved with your views. When an administrator saves the default views for all users, their filters are included. Click filters on charts, pivots and KPI tiles are temporary.
+View filters and page filters are saved with your views. When an administrator saves the default views for all users, their filters are included. When you [share a view](workspace-shared-views.md), others can read the values in its filters. Click filters on charts, pivots and KPI tiles are temporary.
 
 ## Related information
 

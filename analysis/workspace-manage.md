@@ -13,17 +13,17 @@ The actions are on the workspace menu: the **…** button of the open workspace 
 
 Double-click the name, or select it and press F2, then type the new name and press Enter. You can also choose **Rename** in the workspace menu.
 
-A name can't contain any of these characters: `\ / : * ? " < > |`, and no two workspaces can have the same name, whatever the capitalization. The workspace keeps its permissions and every user's saved views when you rename it.
+A name can't contain any of these characters: `\ / : * ? " < > |`, and no two workspaces can have the same name, whatever the capitalization. The workspace keeps its permissions, its [shared views](workspace-shared-views.md) and every user's saved views when you rename it.
 
 ## Copy a workspace
 
 Choose **Save as…** (Ctrl+Shift+S) in the workspace menu and enter a name. The Studio creates a new workspace from the one on screen and opens it. What you change from then on is saved in the copy, and the original stays as it is.
 
-The copy has no permissions, so only administrators can run it until you share it. Its title is cleared, so it shows its own name. Users' saved views stay with the original.
+The copy has no permissions, so only administrators can run it until you share it. Its title is cleared, so it shows its own name. Shared views and users' saved views stay with the original.
 
 ## Delete a workspace
 
-Choose **Delete** and confirm. The workspace's permissions and every user's saved views of it are deleted too.
+Choose **Delete** and confirm. The workspace's permissions, its shared views and every user's saved views of it are deleted too.
 
 ## Export workspaces
 
@@ -31,7 +31,7 @@ Choose **Delete** and confirm. The workspace's permissions and every user's save
 2. In the **Export workspaces** dialog, select the workspaces. Use the filter box, **Select all** and **Select none** to pick them.
 3. Choose **Export**.
 
-You get a .zip file named after the workspace, or **ALiveWorkspaces** followed by the date and time for several workspaces. The file contains each workspace's design, including its default views and translations. Permissions and users' own views aren't exported.
+You get a .zip file named after the workspace, or **ALiveWorkspaces** followed by the date and time for several workspaces. The file contains each workspace's design, including its default views and translations. Permissions, shared views and users' own views aren't exported.
 
 ## Import workspaces
 

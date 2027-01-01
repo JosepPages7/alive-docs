@@ -18,6 +18,8 @@ analysis:
         url: /analysis/workspace-viewer.html
       - title: Panes and pages
         url: /analysis/workspace-views-and-pages.html
+      - title: Share a view
+        url: /analysis/workspace-shared-views.html
       - title: List and pivot views
         url: /analysis/workspace-list-and-pivot.html
       - title: Chart, KPI & slicer views

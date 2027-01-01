@@ -39,6 +39,24 @@ On the **Permissions** page, choose the permission set with the lookup instead o
 
 When no workspaces appear, a banner explains why: administrators see a link to **Open Workspace Studio** to create workspaces, and users see a notice that no workspace is shared with them yet. See [ALive Workspaces](alive-workspaces-page.md).
 
+## Shared views
+
+### The view cannot be shared: it needs a name and a dataset of this workspace.
+
+The dataset of the view was removed from the workspace after you opened it. Close the workspace, open it again, and share a view of a dataset it has now.
+
+### The view is too large to share (\<n\> characters, at most \<n\>).
+
+The view carries too much with it, usually a filter with thousands of selected values. Use a condition, such as **contains** or **≥**, instead of selecting the values one by one, and share it again.
+
+### Only \<user\> or a workspace administrator can remove this shared view.
+
+You can remove only the views you shared. Ask the person named in the message or an administrator. See [Share a view](workspace-shared-views.md#remove-a-shared-view).
+
+### This view is no longer shared.
+
+Someone removed the view while you had the list open. Ask its owner to share it again.
+
 ## Opening from a card or list
 
 ### No workspace opens from \<Customer\>. An administrator can add one in the Workspace Studio: Workspace settings, Open from.

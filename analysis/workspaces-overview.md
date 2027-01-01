@@ -32,7 +32,7 @@ Only datasets that at least one view shows are run. A workspace with a Sheet vie
 
 ## Default views and your own views
 
-The administrator saves a set of default views, panes and pages for everyone. Each user can then change the views freely: add views, change modes, filter and rearrange. Your changes are saved for you automatically and don't affect other users. In the **Views** menu, **Reset my views…** returns you to the default views. See [Arrange views in panes and pages](workspace-views-and-pages.md).
+The administrator saves a set of default views, panes and pages for everyone. Each user can then change the views freely: add views, change modes, filter and rearrange. Your changes are saved for you automatically and don't affect other users. You can also [share a view](workspace-shared-views.md) with them. In the **Views** menu, **Reset my views…** returns you to the default views. See [Arrange views in panes and pages](workspace-views-and-pages.md).
 
 ## Workspaces don't change your data
 

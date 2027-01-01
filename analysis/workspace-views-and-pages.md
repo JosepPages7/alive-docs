@@ -58,7 +58,7 @@ An administrator can add one **Sheet** view to a workspace: a spreadsheet with f
 
 ## Your views and the default views
 
-Every change you make to views, panes and pages is saved for you automatically, per workspace. Other users don't see your changes.
+Every change you make to views, panes and pages is saved for you automatically, per workspace. Other users don't see your changes. To give them one of your views, see [Share a view](workspace-shared-views.md).
 
 The first time you open a workspace, you start from its default views. If the designer saved none, you get one view per dataset in one pane.
 
@@ -78,4 +78,5 @@ The views and pane layout are saved in the workspace, and every user's own view 
 
 - [Use the workspace viewer](workspace-viewer.md)
 - [Filter views and pages](workspace-filters.md)
+- [Share a view](workspace-shared-views.md)
 - [The Sheet view](workspace-sheet-view.md)

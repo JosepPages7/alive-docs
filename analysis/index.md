@@ -18,6 +18,7 @@ ALive Analysis adds workspaces and a visual query designer to Business Central, 
 - [ALive Workspaces overview](workspaces-overview.md): datasets, layout columns, views, panes and pages.
 - [Use the workspace viewer](workspace-viewer.md): view tabs, the side panel, Refresh, the Views menu, export and the status bar.
 - [Arrange views in panes and pages](workspace-views-and-pages.md)
+- [Share a view](workspace-shared-views.md): give the other users of a workspace a copy of one of your views.
 - [List and pivot views](workspace-list-and-pivot.md)
 - [Chart, KPI and slicer views](workspace-charts-kpis-slicers.md)
 - [The Sheet view](workspace-sheet-view.md): a spreadsheet of formulas that read every dataset.
