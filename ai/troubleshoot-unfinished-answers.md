@@ -7,6 +7,8 @@ description: What to do when the AI model of ALive AI answers without a result, 
 
 When the AI model stops without finishing a workspace, script, views, or explanation, the dialog keeps its previous result. The requests the run sent stay in the request log and count toward the monthly caps. In the messages below, `<n>` is a number of requests or attempts.
 
+**Ask a question** shows the same messages as **Suggest views**, under the question. It has no **Regenerate**: ask again in other words.
+
 ## The model answered without a result
 
 | Message | Cause and fix |

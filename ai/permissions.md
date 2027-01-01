@@ -1,6 +1,6 @@
 ---
 title: ALive AI permissions
-description: Which permission sets ALive AI administrators, workspace designers, and users who ask for suggested views need, and what each one allows.
+description: Which permission sets ALive AI administrators, workspace designers, and users who ask for suggested views or ask questions need, and what each one allows.
 ---
 
 # ALive AI permissions
@@ -12,16 +12,16 @@ ALive AI has two permission sets: one for the administrator who sets it up, and 
 | Permission set | Name | What it allows |
 |---|---|---|
 | **ALV AI Admin** | ALive AI Admin | Everything in **ALV AI User**, plus: change the **ALive AI Setup** page and the **Providers** list, manage **Tables for New Designs** (adding a table also needs **ALV Workspace Admin**), set and delete provider keys, agree to a provider notice or withdraw the agreement, run **Test Connection**, read and delete entries in the **ALive AI Requests** log, and open **AI Instructions**. |
-| **ALV AI User** | ALive AI User | Use the assistant through the setup an administrator made: describe, improve and explain workspaces, write, fix and explain scripts (for workspace admins), and suggest views (for workspace admins or users with **ALV WS Suggest Views**). The setup is read-only, and the request log is written by ALive AI only. |
+| **ALV AI User** | ALive AI User | Use the assistant through the setup an administrator made: describe, improve and explain workspaces, write, fix and explain scripts (for workspace admins), and suggest views and answer questions (for workspace admins or users with **ALV WS Suggest Views**). The setup is read-only, and the request log is written by ALive AI only. |
 
 Having write permission on the ALive AI setup is what makes a user an ALive AI administrator. **ALV AI Admin** gives it, and so does SUPER.
 
 ## Combining with ALive Analysis roles
 
 - Designing workspaces and scripts (**Describe a workspace**, **Improve this workspace**, **Explain this workspace**, **Write / Fix / Explain a script**) requires **ALV Workspace Admin** (ALive Workspaces Admin) alongside **ALV AI User** (or **ALV AI Admin**).
-- **Suggest views…** in the workspace viewer works in any run for:
+- **Suggest views…** and **Ask a question…** in the workspace viewer work in any run for:
   - workspace administrators (**ALV Workspace Admin** + **ALV AI User**), or
-  - workspace users who hold **ALV Workspace User** (with access to the workspace) + **ALV WS Suggest Views** (ALive Workspaces Suggest Views, assigned directly or through a security group) + **ALV AI User**. Suggested views stay personal to that user.
+  - workspace users who hold **ALV Workspace User** (with access to the workspace) + **ALV WS Suggest Views** (ALive Workspaces Suggest Views, assigned directly or through a security group) + **ALV AI User**. Suggested views and answers stay personal to that user.
 
 ## Who needs what
 
@@ -30,7 +30,7 @@ Having write permission on the ALive AI setup is what makes a user an ALive AI a
 | Sets up ALive AI | **ALV AI Admin** (plus **ALV Workspace Admin** to add tables to **Tables for New Designs**) |
 | Designs workspaces with the assistant | **ALV AI User** and **ALV Workspace Admin** |
 | Sets up ALive AI and designs workspaces | **ALV AI Admin** and **ALV Workspace Admin** |
-| Runs workspaces and uses **Suggest views…** | **ALV AI User**, **ALV Workspace User**, and **ALV WS Suggest Views** (plus access to the workspace) |
+| Runs workspaces and uses **Suggest views…** and **Ask a question…** | **ALV AI User**, **ALV Workspace User**, and **ALV WS Suggest Views** (plus access to the workspace) |
 | Only runs workspaces | Nothing from ALive AI. These users never see the assistant. |
 
 ## The Copilot capability

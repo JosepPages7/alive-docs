@@ -155,6 +155,8 @@ ai:
         url: /ai/script-assistant.html
       - title: Suggest views
         url: /ai/suggest-views.html
+      - title: Ask a question
+        url: /ai/ask-a-question.html
 
   - group: Troubleshooting
     items:

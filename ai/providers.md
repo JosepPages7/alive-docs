@@ -46,7 +46,7 @@ Only an ALive AI administrator can set or delete a key.
 
 ## Cost
 
-Requests are billed by the provider to the account of the key. A single conversation with the assistant can take several requests (up to 20 for workspaces and scripts; up to 10 for Suggest views). To limit use, set the monthly caps. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
+Requests are billed by the provider to the account of the key. A single conversation with the assistant can take several requests (up to 20 for workspaces and scripts; up to 10 for Suggest views and Ask a question). To limit use, set the monthly caps. To learn more, see [Usage caps and the request log](caps-and-request-log.md).
 
 ## Related information
 

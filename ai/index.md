@@ -30,7 +30,7 @@ ALive AI is a separate, optional add-on extension for ALive Analysis in Business
 ## Administration
 
 - [Usage caps and the request log](caps-and-request-log.md): limit monthly requests and tokens, read the ALive AI Requests log, and set its retention.
-- [ALive AI permissions](permissions.md): which permission sets administrators, workspace designers, and users who ask for suggested views need.
+- [ALive AI permissions](permissions.md): which permission sets administrators, workspace designers, and users who ask for suggested views or ask questions need.
 
 ## Use the assistant
 
@@ -38,6 +38,7 @@ ALive AI is a separate, optional add-on extension for ALive Analysis in Business
 - [Improve or explain a workspace](improve-or-explain-a-workspace.md): have ALive AI improve the open workspace, or explain what it shows.
 - [Write, fix or explain a script](script-assistant.md): use ALive AI in the code editor, and how a script's values are hidden.
 - [Suggest views](suggest-views.md): get list, pivot, chart, KPI and slicer views (arranged in panes) of a dataset proposed in the workspace viewer.
+- [Ask a question](ask-a-question.md): ask about the loaded data in the workspace viewer and get one filtered view, with the names you type hidden.
 
 ## Troubleshooting
 

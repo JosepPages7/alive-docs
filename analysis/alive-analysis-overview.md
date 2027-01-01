@@ -35,7 +35,7 @@ Users also see the **ALive Workspaces** card on five standard Role Centers (Busi
 | ALive Workspaces Admin | People who design workspaces and decide who can run them. They can run every workspace. |
 | ALive Workspaces User | People who run workspaces. They also need access to each workspace they run. |
 | ALive Workspaces Scheduler | Workspace users who may schedule workspaces to run in the background, in addition to ALive Workspaces User. See [Schedule a workspace to run in the background](workspace-schedule.md). |
-| ALive Workspaces Suggest Views | Workspace users who may use **Suggest views…** in the viewer (when ALive AI is installed), in addition to ALive Workspaces User and ALive AI User. |
+| ALive Workspaces Suggest Views | Workspace users who may use **Suggest views…** and **Ask a question…** in the viewer (when ALive AI is installed), in addition to ALive Workspaces User and ALive AI User. |
 
 A user who only has a user permission set sees nothing until an administrator shares a workspace with one of the user's permission sets. See [Who can see and run workspaces](workspace-permissions.md).
 

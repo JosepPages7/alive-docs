@@ -50,5 +50,6 @@ Only the dataset's column metadata: the column titles, data types, field names, 
 
 ## Related information
 
+- [Ask a question](ask-a-question.md)
 - [Describe a workspace](describe-a-workspace.md)
 - [Troubleshoot the assistant](troubleshoot-assistant.md)

@@ -25,7 +25,7 @@ Default views can only be saved from a viewer opened with **Run** in the Studio.
 
 ### You do not have permission to ask for suggested views. Ask your administrator for the "ALV WS SUGGEST VIEWS" permission set.
 
-You tried to run **Suggest views…** (with ALive AI) without being a workspace administrator or holding **ALive Workspaces Suggest Views** (in addition to **ALive Workspaces User** and **ALive AI User**). Ask an administrator to assign it.
+You tried to use **Suggest views…** or **Ask a question…** (with ALive AI) without being a workspace administrator or holding **ALive Workspaces Suggest Views** (in addition to **ALive Workspaces User** and **ALive AI User**). Ask an administrator to assign it.
 
 ### This is a custom workspace, and running it needs the ALive Pro plan. The workspaces made from a template run without it.
 
