@@ -13,10 +13,10 @@ description: How to have ALive AI design a new workspace from a description or f
 2. In the **Workspaces** panel, choose **+** > **Describe a workspace…** (or open a workspace's **…** menu and choose **Describe a workspace…**).
 3. In the **Describe a workspace** dialog, describe the analysis: what to see, by what and over which period. Or choose one of the samples: **Sales per customer**, **Inventory per location**, **G/L accounts by month** or **Purchases per vendor**.
 4. Choose **Generate**. The assistant works for a while: it looks up table and field definitions, designs the datasets, checks them, and then designs the views and pages.
-5. Review the result, and then choose **Keep it**, **Regenerate** or **Discard it**.
+5. Review the result, and then choose **Keep it** or **Discard it**. To change something first, see [Change the result](#change-the-result).
 
 > [!IMPORTANT]
-> Name tables and fields, but never type customer names, amounts or other business data. The description is sent to the AI provider.
+> Name tables and fields, but never type customer names, amounts or other business data. The description, and what you type in **Change the Result**, are sent to the AI provider.
 
 ## Start from pictures of a sample
 
@@ -42,12 +42,28 @@ Pictures are off by default. An administrator turns on **Allow Pictures** on the
 
 | Field | What it shows |
 |---|---|
-| **Plan** | What the AI model built and why: the datasets, the tables and FlowFields they read, and what you enter when the workspace runs. |
+| **Plan** | What the AI model built and why: the datasets, the tables and FlowFields they read, and what you enter when the workspace runs. After you change the result, it says what changed. |
 | **Datasets** | Each dataset with its tables, fields, what is asked at run, fixed filters and period splits, and the views and pages. |
 | **Query Advisor Tips** | The Query Advisor tips the workspace still has. The model saw them and kept its design. Review them in the Query Designer. |
-| **Sent to the AI Provider** | How many requests the workspace took and their tokens. Choose the value to see the exact text of the last request. |
+| **Change the Result** | Empty. Type here what should be different. To learn more, see [Change the result](#change-the-result). |
+| **Sent to the AI Provider** | How many requests the workspace took and their tokens, its changes included. Choose the value to see the exact text of the last request. |
 
 **Keep it** saves the result as a new workspace and opens it in the Workspace Studio. Only administrators can run it until you share it. If you don't want it after all, delete it.
+
+## Change the result
+
+When the result is close to what you need, say what should be different instead of starting again.
+
+1. In **Change the Result**, describe the change, for example "the same, but by month", "add the salesperson" or "without the chart".
+2. Choose **Regenerate**.
+3. Review the result. **Plan** says what changed, and **Datasets** shows the whole workspace as it is now.
+
+You can change the result as often as you like, and then choose **Keep it** or **Discard it**.
+
+- The assistant continues from the result on screen and is told to change only what you ask. Check the datasets, views and pages before you keep it.
+- When **Change the Result** is empty, **Regenerate** designs a new workspace from your description, and the result on screen is lost.
+- You can't go back to the result before a change. To be safe, choose **Keep it** first, and then change the saved workspace with [Improve this workspace](improve-or-explain-a-workspace.md).
+- If a change doesn't succeed, the result and your text stay, so you can say it in other words.
 
 ## How the assistant designs
 
@@ -72,9 +88,9 @@ If what you ask needs a table that isn't in the list, the assistant usually ends
 
 ## Limits
 
-- Up to 20 requests per **Generate**.
+- Up to 20 requests each time you choose **Generate** or **Regenerate**.
 - Up to 5 pictures of a sample at a time.
-- Up to 5 datasets per workspace, and up to 8 data items per query.
+- Up to 5 datasets for a new workspace, up to 5 datasets changed or added per change, and up to 8 data items per query.
 - Up to 12 views on up to 6 pages.
 
 ## Related information

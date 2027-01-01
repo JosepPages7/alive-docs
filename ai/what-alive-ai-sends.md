@@ -29,7 +29,7 @@ Each dialog tells you not to type business data. If you type a customer name or 
 
 ## Values in existing workspaces and scripts are hidden
 
-A workspace or script can hold values someone typed in, such as a customer number in a filter. When you ask to improve or explain a workspace, or to fix or explain a script, ALive AI replaces each such value with a placeholder (`«v1»`, `«v2»`, …) before it sends the request, and puts the values back in the answer inside Business Central.
+A workspace or script can hold values someone typed in, such as a customer number in a filter. When you ask to improve or explain a workspace, to change a result with **Change the Result**, or to fix or explain a script, ALive AI replaces each such value with a placeholder (`«v1»`, `«v2»`, …) before it sends the request, and puts the values back in the answer inside Business Central.
 
 - Hidden: filter values, the texts and numbers in a script, the values in a calculated column's formula, and dimension codes.
 - Not hidden: date formulas such as `<-CY>..<CY>`, date words such as `WORKDATE`, option and Boolean values, whole numbers from 0 to 100 in scripts and formulas, and the names you gave things (workspace title, dataset, view and page names, column titles).

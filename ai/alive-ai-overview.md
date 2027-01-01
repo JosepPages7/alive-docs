@@ -15,7 +15,7 @@ ALive AI adds an assistant to the ALive Workspace Studio. You describe what you 
 
 | Feature | Where you find it | What it does |
 |---|---|---|
-| [Describe a workspace](describe-a-workspace.md) | Workspace Studio, **+** menu and the open workspace's **…** menu | Designs a new workspace (datasets, views and pages) from your description, or from a description of pictures you attach. |
+| [Describe a workspace](describe-a-workspace.md) | Workspace Studio, **+** menu and the open workspace's **…** menu | Designs a new workspace (datasets, views and pages) from your description, or from a description of pictures you attach, and changes the result as you ask. |
 | [Improve or explain a workspace](improve-or-explain-a-workspace.md) | Workspace Studio, the open workspace's **…** menu | Proposes changes to the open workspace, or explains what it shows. |
 | [Write, fix or explain a script](script-assistant.md) | The code editor of a code dataset (**Assistant** menu), or **Fix with AI…** on a failed script in a Studio viewer run | Writes a dataset script, fixes one that doesn't compile or failed, or explains it. |
 | [Suggest views](suggest-views.md) | The workspace viewer, **Views** menu | Proposes list, pivot, chart, KPI and slicer views (arranged in panes) for one dataset from its columns. Available to workspace administrators and users with **ALive Workspaces Suggest Views**. |

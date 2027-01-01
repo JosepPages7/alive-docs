@@ -22,7 +22,7 @@ Set the caps on the **ALive AI Setup** page. Before each request, ALive AI check
 Things to know:
 
 - The caps count the entries of the request log in the current calendar month. If **Log Retention (Days)** is shorter than 30 days, older entries of the month are deleted and the caps count fewer requests. While a cap is set with such a retention, the **ALive AI Setup** page shows: "The monthly caps count the requests in the request log, and the log keeps them for `<n>` days only." Keep the log for at least 30 days, or set 0.
-- A conversation with the assistant can take several requests: up to 20 to describe, improve or explain a workspace or to write, fix or explain a script, and up to 10 to suggest views or answer a question. Describing the pictures of a sample takes one. **Test Connection** takes two.
+- A conversation with the assistant can take several requests: up to 20 to describe, improve or explain a workspace or to write, fix or explain a script, and up to 10 to suggest views or answer a question. Describing the pictures of a sample takes one. Each time you choose **Regenerate**, also to change a result, a new conversation starts. **Test Connection** takes two.
 - A request that a cap or any other check stops is not logged, and the provider isn't called.
 - When the provider answers that it's busy (HTTP 429, 503 or 529), ALive AI sends the request once more after two seconds. That retry is a request of its own: it's logged and counts toward the caps.
 
@@ -53,7 +53,7 @@ The **Feature** values are:
 | `connectionTest` | **Test Connection** |
 | `describeWorkspace` | **Describe a workspace** |
 | `readPictures` | **Send and describe them**, for the pictures attached in **Describe a workspace** |
-| `improveWorkspace`, `explainWorkspace` | **Improve this workspace**, **Explain this workspace** |
+| `improveWorkspace`, `explainWorkspace` | **Improve this workspace**, **Explain this workspace**. `improveWorkspace` is also a change you ask for in **Change the Result** when you describe a workspace. |
 | `writeScript`, `fixScript`, `explainScript` | **Write a script**, **Fix this script**, **Explain this script** |
 | `suggestViews` | **Suggest views** |
 | `askQuestion` | **Ask a question** |
