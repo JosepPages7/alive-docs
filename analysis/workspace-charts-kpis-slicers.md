@@ -1,6 +1,6 @@
 ---
 title: Chart, KPI and slicer views
-description: How to build charts (Graphics mode) including timelines and Pareto charts, drill down a chart level by level, compare KPI tiles with last year, and set up slicers with date ranges or a dropdown in the workspace viewer.
+description: How to build charts (Graphics mode) including timelines and Pareto charts, show the months without data, drill down a chart level by level, compare KPI tiles with last year, and set up slicers with date ranges or a dropdown in the workspace viewer.
 ---
 
 # Chart, KPI and slicer views
@@ -61,6 +61,17 @@ A Pareto chart shows which few members make up most of a total, for example the 
 3. In **Chart options**, set **Sort** to **Value, largest first**.
 
 The bars show each member's amount, and the line shows the share reached so far, up to 100 %.
+
+### Periods without data in a chart
+
+A chart leaves out a month without rows, so a line goes straight from January to March. To show every month, turn on **Show periods without data** under **Category** in the **View** panel. It is available in bar, line, area, **Bar + line**, waterfall and heatmap charts; a heatmap also has it under **Series**.
+
+- A sum or a count is 0 in the added periods. Bars leave the place empty, and lines go down to 0.
+- An average, a percentage or a balance has no value there, so the line has a gap.
+- The **Average line** counts the added periods too, so it can change when you turn the option on.
+- Clicking an added period doesn't filter the page.
+
+Which periods are added, and when the option is available, is the same as in a pivot. See [Show periods without data](workspace-list-and-pivot.md#show-periods-without-data).
 
 ### Drill down level by level
 

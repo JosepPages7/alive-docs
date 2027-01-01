@@ -1,6 +1,6 @@
 ---
 title: List and pivot views
-description: How to group, sort, total, highlight and format a list view, how to build a pivot with rows, columns, values, calculations, last year comparisons and Top N, and how to count distinct values and group by week or number range in the workspace viewer.
+description: How to group, sort, total, highlight and format a list view, how to build a pivot with rows, columns, values, calculations, last year comparisons and Top N, how to show the months without data, and how to count distinct values and group by week or number range in the workspace viewer.
 ---
 
 # List and pivot views
@@ -66,6 +66,26 @@ The chart button next to a value sets how its cells are drawn, as in a list: **D
 A period that isn't over yet, such as the current month, is compared with the same days of last year. If the dataset has only one row per month, the whole month is compared. If the view uses the Week or Weekday part of a date, each day is compared with the same weekday of the same week a year earlier.
 
 The result is blank when last year wasn't loaded, and when a number covers both years, such as a month shown without its year.
+
+### Show periods without data
+
+A pivot or a chart shows only the periods that have rows, so a month without sales is missing. To see it, turn on **Show periods without data** in the **View** panel. It is off until you turn it on, and it works for days, weeks, months, quarters and years.
+
+- **In a pivot**: under **Rows** or **Columns**. The added periods are blank, and no total or average changes.
+- **In a chart**: under **Category**. See [Periods without data in a chart](workspace-charts-kpis-slicers.md#periods-without-data-in-a-chart).
+
+The option is there when everything in the well comes from one date: the date itself or its parts, such as Year and Month. It isn't there when the well also has another field, such as the customer, or for a calculated column.
+
+Which periods you see:
+
+- When the run filters that date with one range, such as 1 January to 31 December, the periods go from the start to the end of the range, but not past today (the Business Central work date), unless there is later data.
+- In any other case, and always in a script dataset, they go from the first to the last date with data.
+- A filter on the date, such as **This year**, leaves only its periods. Other filters, such as one on a customer, don't remove any.
+
+| What you see | Why |
+| --- | --- |
+| The option is greyed out | The field has a **Top** or **Bottom** limit. Choose **All members** in its menu to use the option. |
+| **More than 400 periods: only the ones with data are shown.** | Use a longer period, such as the month instead of the day, or run the workspace for fewer dates. |
 
 ## Icons by rule
 
