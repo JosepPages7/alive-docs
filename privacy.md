@@ -7,14 +7,14 @@ lang: en
 
 # Privacy statement
 
-Last updated: 8 December 2026 · [Español](../es/privacy/)
+Last updated: 1 January 2027 · [Español](../es/privacy/)
 
 This statement covers ALive Analysis and ALive AI, two apps for Microsoft Dynamics 365 Business Central published by Pages'7, and this website.
 
 ## In short
 
 - ALive Analysis sends none of your business data anywhere. Pages'7 never sees it.
-- ALive AI, an optional separate app, sends metadata to the AI provider your administrator chooses, with your company's own key. Pages'7 receives none of it.
+- ALive AI, an optional separate app, sends metadata to the AI provider your administrator chooses, with your company's own key. If your administrator allows it, users can also send pictures they attach. Pages'7 receives none of it.
 - This website sets no cookies, runs no analytics and has no forms.
 
 ## ALive Analysis
@@ -28,8 +28,9 @@ This statement covers ALive Analysis and ALive AI, two apps for Microsoft Dynami
 
 - ALive AI is a separate app. Without it, no AI service is ever contacted.
 - When a user asks the assistant for something, ALive AI sends a request to the provider your administrator has set up (Anthropic, Azure OpenAI, Google Gemini, Mistral, OpenAI or an endpoint compatible with its API), using your company's own key. The provider processes the request under its own terms and privacy statement.
-- A request holds metadata only: table and field definitions, workspace definitions, scripts, and the text the user types. It never holds a row that a query, report or script returns. Values inside an existing workspace or script are replaced by placeholders before anything is sent, unless the user chooses to send a script as written. Because the text the user types is sent as written, it should not include personal data.
-- Every request is logged in your Business Central (when, who, which provider, and what was sent and received), so your administrator can read it. Log entries are deleted after the retention period your administrator sets (90 days by default).
+- A request holds metadata: table and field definitions, workspace definitions, scripts, and the text the user types. It never holds a row that a query, report or script returns. Values inside an existing workspace or script are replaced by placeholders before anything is sent, unless the user chooses to send a script as written. Because the text the user types is sent as written, it should not include personal data.
+- Pictures are off by default. If your administrator allows them, users can attach pictures of a sample (such as a screenshot of a report) to describe a workspace. A picture is sent as it is, with any business or personal data it shows, and the user is told so each time before it is sent. ALive AI leaves out what a camera stores in the file, such as the place, and does not keep the picture in Business Central. The description that the provider returns is text, and it is logged like any other answer.
+- Every request is logged in your Business Central (when, who, which provider, and what was sent and received), so your administrator can read it. In place of a picture, the log has only its size. Log entries are deleted after the retention period your administrator sets (90 days by default).
 - The provider key is stored encrypted in Business Central's isolated storage. It is never written to a log or shown again.
 - Pages'7 receives no request, response or key.
 

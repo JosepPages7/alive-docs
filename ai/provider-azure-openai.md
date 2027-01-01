@@ -33,6 +33,7 @@ The **Azure OpenAI** provider sends ALive AI's requests to your own Azure OpenAI
 - Business Central itself sends the request, through its Azure OpenAI module, under the **ALive Workspace Assistant** capability. If the module refuses the request, its message is shown as the error.
 - Azure OpenAI doesn't return token counts to the module, so the tokens in the request log, **Tokens This Month** and the token cap are estimates.
 - The module detects and reports truncated tool-call arguments, but it can't detect plain-text answers cut off at the output token limit. If plain-text answers look incomplete, set **Max Output Tokens** to 0 or raise it.
+- It takes no [pictures of a sample](describe-a-workspace.md#start-from-pictures-of-a-sample): Business Central's module accepts files from Microsoft's own apps only.
 - The notice links to Microsoft's page on data, privacy and security for Azure OpenAI (`https://learn.microsoft.com/legal/cognitive-services/openai/data-privacy`).
 
 ## Azure OpenAI endpoints must use this provider

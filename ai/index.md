@@ -8,12 +8,12 @@ description: Help for ALive AI, the AI assistant that designs ALive Analysis wor
 ALive AI is a separate, optional add-on extension for ALive Analysis in Business Central. Without installing it, ALive Analysis works on its own and never contacts any AI service.
 
 > [!NOTE]
-> When installed, ALive AI sends schema metadata only (table and field definitions, never record values) to the AI provider your administrator chooses.
+> When installed, ALive AI sends schema metadata only (table and field definitions, never record values) to the AI provider your administrator chooses. The one exception is off by default: [pictures of a sample](what-alive-ai-sends.md#pictures-of-a-sample) that users attach, when an administrator allows them.
 
 ## Get started
 
 - [ALive AI overview](alive-ai-overview.md): what ALive AI is, what it does for workspace designers and authorized users, what it needs, and what it is not for.
-- [What ALive AI sends to the AI provider](what-alive-ai-sends.md): what a request contains and never contains, how values are hidden, and where data is stored.
+- [What ALive AI sends to the AI provider](what-alive-ai-sends.md): what a request contains and never contains, how values are hidden, when pictures are sent, and where data is stored.
 - [Set up ALive AI](set-up-alive-ai.md): step-by-step setup on the ALive AI Setup page, from the Copilot capability to a successful connection test, and the tables the assistant designs with.
 - [The provider notice](provider-notice.md): what the provider notice says, when it appears, and how an administrator agrees or withdraws.
 
@@ -34,7 +34,7 @@ ALive AI is a separate, optional add-on extension for ALive Analysis in Business
 
 ## Use the assistant
 
-- [Describe a workspace](describe-a-workspace.md): have ALive AI design a new workspace in the Workspace Studio, and what to check before saving.
+- [Describe a workspace](describe-a-workspace.md): have ALive AI design a new workspace in the Workspace Studio, from your words or from pictures of a sample, and what to check before saving.
 - [Improve or explain a workspace](improve-or-explain-a-workspace.md): have ALive AI improve the open workspace, or explain what it shows.
 - [Write, fix or explain a script](script-assistant.md): use ALive AI in the code editor, and how a script's values are hidden.
 - [Suggest views](suggest-views.md): get list, pivot, chart, KPI and slicer views (arranged in panes) of a dataset proposed in the workspace viewer.

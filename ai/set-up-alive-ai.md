@@ -39,6 +39,7 @@ Users who have the Workspace Studio open must close and reopen it to see the ass
 | **Status** | Shows whether a request would be sent now, or what is missing. |
 | **Tables for New Designs** | How many tables the assistant can find and design with. Choose the value to add or remove tables. To learn more, see [Tables for new designs](#tables-for-new-designs). |
 | **Extension Tables Not Listed** | How many tables of your installed extensions the assistant doesn't find yet. Choose the value to add some of them. Shows only when you also have the **ALV Workspace Admin** permission set. To learn more, see [Add tables from extensions](#add-tables-from-extensions). |
+| **Allow Pictures** | Whether users can attach pictures of a sample when they describe a workspace. Off by default. To learn more, see [Allow pictures of a sample](#allow-pictures-of-a-sample). |
 
 The caps, **Log Retention (Days)**, **Requests This Month** and **Tokens This Month** are described in [Usage caps and the request log](caps-and-request-log.md).
 
@@ -80,10 +81,23 @@ The assistant doesn't find the tables of your extensions until you add them. You
 - Custom fields that an extension adds to a table in the list, such as Customer, are already included.
 - After you install another extension, check **Extension Tables Not Listed** again.
 
+## Allow pictures of a sample
+
+With **Allow Pictures**, users can attach pictures of a sample, such as a screenshot of a report or a drawing, when they [describe a workspace](describe-a-workspace.md#start-from-pictures-of-a-sample). The AI provider describes the pictures, and the user corrects the description before the workspace is designed.
+
+1. On the **ALive AI Setup** page, in the **General** section, turn on **Allow Pictures**.
+2. Read the question: "The pictures users attach can show real business data, such as customer names and amounts. They go to the AI provider as they are: ALive AI hides nothing in them. Users are told so each time before they send them. Allow pictures on behalf of your organization?"
+3. Choose **Yes** to allow them. With **No**, the field stays off.
+
+- Business Central doesn't keep the pictures. The request log shows only their size. To learn more, see [What ALive AI sends to the AI provider](what-alive-ai-sends.md#pictures-of-a-sample).
+- The **Azure OpenAI** provider takes no pictures, even when **Allow Pictures** is on.
+- With the other providers, choose a model that can read images.
+- To stop, turn **Allow Pictures** off. No more pictures are sent, not even from a dialog that is already open.
+
 ## Sandbox environments
 
 - A sandbox blocks outbound calls from extensions until they are allowed. On the **Extension Management** page, select **ALive AI**, choose **Configure**, and turn on **Allow HttpClient Requests**. (The **Azure OpenAI** provider sends through Business Central's own Azure OpenAI module instead of `HttpClient`.)
-- In an environment copied into a sandbox, ALive AI is off, the keys are deleted and the notice agreements withdrawn. Endpoints, models, caps, the tables for new designs and the request log stay.
+- In an environment copied into a sandbox, ALive AI and **Allow Pictures** are off, the keys are deleted and the notice agreements withdrawn. Endpoints, models, caps, the tables for new designs and the request log stay.
 
 The setup applies to all companies in the environment.
 

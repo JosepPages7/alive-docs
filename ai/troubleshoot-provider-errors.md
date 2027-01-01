@@ -28,7 +28,7 @@ When the provider refuses a request, the message ends with the HTTP status code.
 | 404 | The endpoint or the model name is wrong. | Check **Endpoint** and **Model** against the provider's page. For Anthropic, enter the endpoint without `/v1`. |
 | 429 | A rate limit, or the account's quota or credit is used up. ALive AI already sent the request once more. | Wait and try again, or check the account at the provider. |
 | 503, 529 | The provider is overloaded. ALive AI already sent the request once more. | Try again later. |
-| 400 | The provider didn't accept the request, for example a model or an output token limit it doesn't support. OpenAI reasoning models (GPT-5, the o series) refuse an output token limit. | Check **Model**, and try **Max Output Tokens** 0. |
+| 400 | The provider didn't accept the request, for example a model or an output token limit it doesn't support. OpenAI reasoning models (GPT-5, the o series) refuse an output token limit. A model that can't read images refuses pictures of a sample. | Check **Model**, and try **Max Output Tokens** 0. For pictures, choose a model that can read images. |
 | Other 500 and above | A problem at the provider. | Try again later. |
 
 ## Related information

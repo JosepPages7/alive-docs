@@ -7,14 +7,14 @@ lang: es
 
 # Declaración de privacidad
 
-Última actualización: 8 de diciembre de 2026 · [English](../../privacy/)
+Última actualización: 1 de enero de 2027 · [English](../../privacy/)
 
 Esta declaración cubre ALive Analysis y ALive AI, dos aplicaciones para Microsoft Dynamics 365 Business Central publicadas por Pages'7, y este sitio web.
 
 ## En resumen
 
 - ALive Analysis no envía sus datos del negocio a ningún sitio. Pages'7 nunca los ve.
-- ALive AI, una aplicación aparte y opcional, envía metadatos al proveedor de IA que elija su administrador, con la clave propia de su empresa. Pages'7 no recibe nada de ello.
+- ALive AI, una aplicación aparte y opcional, envía metadatos al proveedor de IA que elija su administrador, con la clave propia de su empresa. Si su administrador lo permite, los usuarios también pueden enviar imágenes que adjunten. Pages'7 no recibe nada de ello.
 - Este sitio web no usa cookies, no tiene analítica ni formularios.
 
 ## ALive Analysis
@@ -28,8 +28,9 @@ Esta declaración cubre ALive Analysis y ALive AI, dos aplicaciones para Microso
 
 - ALive AI es una aplicación aparte. Sin ella, nunca se contacta con ningún servicio de IA.
 - Cuando un usuario pide algo al asistente, ALive AI envía una petición al proveedor que haya configurado su administrador (Anthropic, Azure OpenAI, Google Gemini, Mistral, OpenAI o un endpoint compatible con su API), con la clave propia de su empresa. El proveedor trata la petición según sus propias condiciones y su declaración de privacidad.
-- Una petición solo contiene metadatos: definiciones de tablas y campos, definiciones de Workspaces, scripts y el texto que escribe el usuario. Nunca contiene una fila devuelta por una consulta, un informe o un script. Los valores de un Workspace o script existente se sustituyen por marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual. Como el texto que escribe el usuario se envía tal cual, no debería incluir datos personales.
-- Cada petición queda registrada en su Business Central (cuándo, quién, qué proveedor y qué se envió y recibió), para que su administrador pueda leerla. Las entradas del registro se eliminan tras el periodo de retención que fije su administrador (90 días de forma predeterminada).
+- Una petición contiene metadatos: definiciones de tablas y campos, definiciones de Workspaces, scripts y el texto que escribe el usuario. Nunca contiene una fila devuelta por una consulta, un informe o un script. Los valores de un Workspace o script existente se sustituyen por marcadores antes de enviar nada, salvo que el usuario elija enviar un script tal cual. Como el texto que escribe el usuario se envía tal cual, no debería incluir datos personales.
+- Las imágenes están desactivadas de forma predeterminada. Si su administrador las permite, los usuarios pueden adjuntar imágenes de una muestra (como una captura de un informe) para describir un Workspace. Una imagen se envía tal cual, con los datos del negocio o personales que muestre, y se avisa al usuario cada vez antes de enviarla. ALive AI descarta lo que una cámara guarda en el archivo, como el lugar, y no conserva la imagen en Business Central. La descripción que devuelve el proveedor es texto y queda registrada como cualquier otra respuesta.
+- Cada petición queda registrada en su Business Central (cuándo, quién, qué proveedor y qué se envió y recibió), para que su administrador pueda leerla. En lugar de una imagen, el registro solo tiene su tamaño. Las entradas del registro se eliminan tras el periodo de retención que fije su administrador (90 días de forma predeterminada).
 - La clave del proveedor se guarda cifrada en el almacenamiento aislado de Business Central. Nunca se escribe en un registro ni se vuelve a mostrar.
 - Pages'7 no recibe ninguna petición, respuesta ni clave.
 
