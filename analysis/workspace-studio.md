@@ -47,6 +47,7 @@ Open the workspace menu (**…**) and choose **Settings…**. Choosing **OK** sa
 | **Default period at run** | The **Period** the run dialog starts with, such as **This fiscal year**. When set, the dialog opens even when only one dataset asks for dates. Each user's last choice wins. See [Ask for filters at run](workspace-run-options.md). |
 | **Show the status bar (rows, time, statistics)** | Shows a status bar in the viewer with the row counts, the run time and other statistics. Off by default. |
 | **Script statement limit** | Under **Viewer**: the maximum number of statements one run of a Code dataset's script may execute, to stop runaway loops. Leave blank for no limit. |
+| **Chart colors** | The colors of every chart in the workspace that has no colors of its own: **Default**, **Warm**, **Cool**, **Muted**, **Shades of one color** or **Color-blind safe**. See [Chart colors](workspace-charts-kpis-slicers.md#chart-colors). |
 | **Open from (card and list)** | One check box per kind of record, such as Customer or Item. When checked, the **ALive Workspaces** action on that card and list opens this workspace filtered to the record. See [Open a workspace from a card or list](workspace-open-in-context.md). |
 | **Snapshot size limit (MB)** | Under **Scheduled runs**: the most one user's scheduled result of this workspace may take, compressed. A larger one fails and the previous one stays. Blank means 50 MB. See [Schedule a workspace to run in the background](workspace-schedule.md). |
 
@@ -57,7 +58,7 @@ When you edit a template workspace's data sources on the Free plan, the Studio s
 The Studio saves every change to the workspace right away. You can switch to another workspace or close the page at any time. Press Ctrl+S, and the Studio confirms it: **Changes are saved as you make them.**
 
 > [!IMPORTANT]
-> Users who run the workspace get your changes the next time they run it. To rework a workspace that people use, choose **Save as…** in the workspace menu first and work on the copy.
+> Users who run the workspace get your changes the next time they run it. To rework a workspace that people use, choose **Duplicate…** in the workspace menu first and work on the copy.
 
 Some windows keep your changes to themselves until you save or choose **OK**: the Query Designer, the code editor, and the typed table and **Translations** dialogs. If you close one of them with changes, you're asked whether to discard them. If you don't discard them, they're kept and the workspace is saved.
 
