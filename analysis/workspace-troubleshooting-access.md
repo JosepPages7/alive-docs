@@ -113,6 +113,10 @@ Choose **Yes** to replace the workspace with the one in the file. It keeps its p
 
 The `.zip` file doesn't come from a workspace export. Export a workspace from the **ALive Workspace Studio** (**…** > **Export…** or **Export all…**) and import that file instead.
 
+### The file "\<file\>" does not contain a valid list of datasets. / Dataset \<n\> of the file "\<file\>" has an unknown source kind: "\<kind\>". The file may come from a newer version of ALive Analysis.
+
+Nothing was imported, and your workspaces are unchanged. The file was edited by hand or by another tool, or it comes from a newer version of ALive Analysis. Export the workspace again from the Studio, or update ALive Analysis here and import the file again.
+
 ## Related information
 
 - [Who can see and run workspaces](workspace-permissions.md)
