@@ -57,6 +57,16 @@ A financial report dataset has its switch, **Ask for these options at run**, in 
 
 Query and code datasets ask for filters at run on their own: a query asks when it has **Ask at run** fields, a script asks when it has a request page. See [Ask for filters at run](workspace-run-options.md).
 
+## Large datasets and memory
+
+The viewer keeps all the rows of a run in the memory of the user's browser, so that lists, pivots and charts respond without reading the data again. Most workspaces are small enough that nobody notices. A dataset with hundreds of thousands of rows, or several large datasets in one workspace, can make the browser slow. To keep a dataset small:
+
+- Filter it, or let users choose the period with **Ask at run**.
+- In a query, turn on [Totals](query-totals.md) when users don't need every entry.
+- Include only the fields users need.
+
+**Max rows** is a safety limit, not a filter. A run that reaches it leaves out the rest of the rows, so its totals are incomplete, and the status bar of the viewer shows **truncated**. Be careful when you leave it blank: a run then loads every row it finds.
+
 ## Related information
 
 - [Design the layout columns of a dataset](workspace-layout-columns.md)

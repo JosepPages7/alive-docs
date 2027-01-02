@@ -88,6 +88,7 @@ For messages of typed table datasets, see [Typed table datasets](workspace-typed
 | --- | --- |
 | **#ERROR** in a cell | A calculated column's formula fails on that row. Edit the formula. |
 | **Drill-down is not available for multi-company queries.** | Rows from several companies can't open one company's page. |
+| The browser is slow, or the page stops responding | The workspace loads more rows than the browser's memory can handle well. Run it for a shorter period or with more filters, and close browser tabs you don't need. If it keeps happening, ask your administrator to make the datasets smaller. See [Large datasets and memory](workspace-datasets.md#large-datasets-and-memory). |
 | **Too many tiles** | A KPI view would show over 500 tiles. Pick a coarser **Tiles by** field. |
 | **The workspace could not be started. Please try again, and contact your administrator if it keeps happening.** | Close the viewer and open the workspace again. |
 
