@@ -58,7 +58,7 @@ In **Shared views…**, choose the bin (**Remove**) next to the view and confirm
 - Shared views belong to the workspace, in all companies. A filter value from one company may find nothing in another.
 - A view whose dataset is no longer in the workspace stays in the list but can't be added.
 - If a column's type has changed since the view was shared, the copy opens without that column.
-- Renaming the workspace keeps its shared views, and deleting it deletes them. A copy made with **Save as…** and an exported workspace don't contain them.
+- Renaming the workspace keeps its shared views, and deleting it deletes them. A copy made with **Duplicate…** and an exported workspace don't contain them.
 
 ## Related information
 

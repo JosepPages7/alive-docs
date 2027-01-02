@@ -1,6 +1,6 @@
 ---
 title: Chart, KPI and slicer views
-description: How to build charts (Graphics mode) including timelines and Pareto charts, show the months without data, drill down a chart level by level, compare KPI tiles with last year, and set up slicers with date ranges or a dropdown in the workspace viewer.
+description: How to build charts (Graphics mode) including timelines and Pareto charts, choose the chart colors, show the months without data, drill down a chart level by level, compare KPI tiles with last year, and set up slicers with date ranges or a dropdown in the workspace viewer.
 ---
 
 # Chart, KPI and slicer views
@@ -34,6 +34,35 @@ Pick a chart type, then add fields to the wells:
 | **Timeline** | One horizontal bar per **Category** member, from its **Start** date to its **End** date. See [Timeline charts](#timeline-charts). |
 
 **Chart options** depend on the type and include **Drill down level by level**, **Legend**, **Value labels**, **Sort**, **Colors**, **Average line**, **Target**, **Max / min**, **Trend line**, **Zoom slider**, **Independent scales** and **Big numbers**. **Show value as** and the Top / Bottom limit work as in a pivot. See [List and pivot views](workspace-list-and-pivot.md).
+
+### Chart colors
+
+The charts of a workspace share one set of colors, and any chart can have its own.
+
+| Colors | What you get |
+| --- | --- |
+| **Default** | A mix of different colors that starts with teal. |
+| **Warm** | Oranges, reds and golds. |
+| **Cool** | Blues, greens and violets. |
+| **Muted** | Softer, greyer colors. |
+| **Shades of one color** | One color from light to dark. Use it for series with an order, such as years: the last one stands out most. |
+| **Color-blind safe** | Colors chosen for people with color blindness. |
+
+To set the colors of the whole workspace, a workspace administrator does this in the Studio:
+
+1. Open the workspace menu (**…**) and choose **Settings…**.
+2. Under **Chart colors**, choose a set, and then choose **OK**.
+
+Users see the new colors the next time they open the workspace.
+
+To give one chart its own colors, select the chart in the viewer and change **Colors** under **Chart options** in the **View** panel. That chart keeps its colors even if the workspace's colors change later. To make it follow the workspace again, choose **Workspace colors**.
+
+If a chart doesn't change with the workspace:
+
+- It has colors of its own. Some charts in the [starter templates](workspace-templates.md) are set to **Color-blind safe**.
+- It is a waterfall or a heatmap. Their colors have a meaning, so they have no **Colors** option.
+
+Tables, KPI tiles and the rest of the page don't use the chart colors. When a chart has more series than the set has colors, the colors repeat: after ten series in **Default**, and after eight in **Warm**, **Cool**, **Muted** and **Color-blind safe**.
 
 ### Timeline charts
 

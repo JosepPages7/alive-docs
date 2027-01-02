@@ -43,7 +43,7 @@ A permission set counts only when it is assigned to the user or to their securit
 | **Scope** | **System** for a set defined by an extension, **Tenant** for a set created by users. |
 | **Extension** | The extension that defines the permission set. |
 
-To stop sharing, delete the line. A workspace without lines can be run only by administrators. New workspaces, copies made with **Save as…**, imported workspaces and workspaces created from templates start without lines.
+To stop sharing, delete the line. A workspace without lines can be run only by administrators. New workspaces, copies made with **Duplicate…**, imported workspaces and workspaces created from templates start without lines.
 
 Tip: create one permission set per audience, such as a sales team set, assign it to the users or their security group, and share the relevant workspaces with it.
 
