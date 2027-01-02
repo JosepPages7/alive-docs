@@ -17,7 +17,7 @@ A name can't contain any of these characters: `\ / : * ? " < > |`, and no two wo
 
 ## Copy a workspace
 
-Choose **Save as…** (Ctrl+Shift+S) in the workspace menu and enter a name. The Studio creates a new workspace from the one on screen and opens it. What you change from then on is saved in the copy, and the original stays as it is.
+Choose **Duplicate…** in the workspace menu and enter a name. The Studio creates a new workspace from the one on screen and opens it. What you change from then on is saved in the copy, and the original stays as it is.
 
 The copy has no permissions, so only administrators can run it until you share it. Its title is cleared, so it shows its own name. Shared views and users' saved views stay with the original.
 
@@ -40,6 +40,8 @@ You get a .zip file named after the workspace, or **ALiveWorkspaces** followed b
 3. If a workspace with the same name exists, you're asked whether to overwrite it. With several existing names, choose **Overwrite all**, **Skip existing (import only new)** or **Ask for each**.
 
 A message reports how many workspaces were inserted, modified and skipped. A newly imported workspace has no permissions, so share it before users can run it. An overwritten workspace keeps its permissions, and its users start again from the imported default views.
+
+The Studio then checks the workspaces it imported, in the same way as [Check all workspaces](#check-all-workspaces). If one of them uses something this environment doesn't have, such as a table or a report of an extension that isn't installed, the **Workspaces with problems** list opens. The workspaces are imported all the same, so you can install what is missing afterwards, or select a line and choose **OK** to fix it.
 
 ## Check all workspaces
 
